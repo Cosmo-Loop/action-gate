@@ -35,7 +35,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "casbin": "^5.51.1",
-    "typescript": "6.0.2"
+    "typescript": "6.0.3"
   },
   "keywords": [
     "action-gate",

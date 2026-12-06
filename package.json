@@ -44,7 +44,7 @@
     "studio:kb-consumer": "node scripts/kb-consumer.mjs"
   },
   "devDependencies": {
-    "typescript": "6.0.2",
+    "typescript": "6.0.3",
     "tsx": "^4.23.15"
   },
   "engines": {
