@@ -1,0 +1,68 @@
+{
+  "id": "OM-08",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:24.621Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "40bbc74fd051f948",
+    "recordedAt": "2026-12-06T10:00:24.621Z"
+  },
+  "steps": [
+    {
+      "promptHash": "20cb9d39a089b715",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Mat.stock",
+        "input": {
+          "whouse": "WH-RAW"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 148,
+        "cacheRead": 2304,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "68021e6f22c5dc38",
+      "answerClaims": [
+        {
+          "text": "I can't give the HEPA filter count in WH-RAW. The stock lookup was refused because your account doesn't have permission to view materials stock (MAT_VIEW).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WH-RAW is the raw material warehouse, where HEPA filters would be held before use.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        },
+        {
+          "text": "The HEPA filter FILTER-H13 is inserted during AP-100 air purifier final assembly on line L1.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 45,
+        "output": 575,
+        "cacheRead": 2304,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

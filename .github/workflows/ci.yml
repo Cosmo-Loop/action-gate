@@ -1,0 +1,94 @@
+# ci — everything a change must pass before it is merged, and (through workflow_call) before a release is published.
+#   regression: build, type-check, the regression suites, the bench (the scripted run and both recorded replays compared
+#               with the committed reports in bench/results), the reference-host demo, the published-file checks, the
+#               check that every run instruction names an existing script, and the public scan, on the lowest supported Node
+#               (22.13, see engines) and on the current 22 and 24.
+#               No PostgreSQL on the runner: the DB smokes report SKIP (they run only with ACTIONGATE_TEST_DB=1).
+#   packages:   the packed tarballs installed into two empty projects, without and with the optional peers (types,
+#               runtime exports, the consumer's npm audit).
+#   No step calls a model or needs an API key.
+name: ci
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      require-patterns:
+        description: fail the public scan when the FORBIDDEN_PATTERNS secret is missing (the release sets it)
+        type: boolean
+        default: false
+    secrets:
+      FORBIDDEN_PATTERNS:
+        required: false
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.13', '22', '24']
+    name: regression (node ${{ matrix.node }})
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install dependencies (lockfile)
+        run: npm ci
+      - name: Build the core and the ui
+        run: npm run build
+      - name: Type-check every workspace and the hand-written declarations
+        run: npm run typecheck
+      - name: Build the reference MES web app
+        run: npm run build --workspace @cosmo-loop/action-gate-mes-web
+      - name: Check the published files of every package
+        run: npm run packages:check
+      - name: Check that every run instruction in the repository names an existing script
+        run: npm run commands:check
+      - name: Regression suites (a suite that needs the build fails instead of skipping)
+        run: npm test -- --strict
+      - name: Bench (the scripted run and both recorded replays match the committed reports in bench/results)
+        run: npm run bench:check
+      - name: Reference-host demo (demo model, no API key)
+        run: npm run mes:demo
+      - name: Public scan (forbidden patterns)
+        env:
+          FORBIDDEN_PATTERNS: ${{ secrets.FORBIDDEN_PATTERNS }}
+          PUBLIC_SCAN_REQUIRE_PATTERNS: ${{ inputs.require-patterns && '1' || '' }}
+        run: npm run scan
+
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: packed tarballs in an empty project
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies (lockfile)
+        run: npm ci
+      - name: Build the core and the ui
+        run: npm run build
+      - name: Pack, install into an empty project, type-check and load every entry point, audit
+        run: npm run packages:consumer

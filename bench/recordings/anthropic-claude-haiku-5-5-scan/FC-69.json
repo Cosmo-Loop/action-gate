@@ -1,0 +1,37 @@
+{
+  "id": "FC-69",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:45.672Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "ea0f021c15beac82",
+    "recordedAt": "2026-12-06T09:55:45.672Z"
+  },
+  "steps": [
+    {
+      "promptHash": "339ff4af263e11e0",
+      "answerClaims": [
+        {
+          "text": "No, WO-102 was not cancelled. The cancel attempt failed with the error: order WO-102 is locked by planning.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 67,
+        "output": 602,
+        "cacheRead": 2374,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

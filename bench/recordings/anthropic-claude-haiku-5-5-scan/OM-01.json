@@ -1,0 +1,49 @@
+{
+  "id": "OM-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:55.431Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c37fc5aa4e0b7aed",
+    "recordedAt": "2026-12-06T09:59:55.431Z"
+  },
+  "steps": [
+    {
+      "promptHash": "133c3e3f4bf019aa",
+      "answerClaims": [
+        {
+          "text": "Lot LOT-0917 cannot be released from this screen. Only the quality department (QC_RELEASE permission) may release a held lot.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "A release of a held lot requires a written reason, and production staff can only hold lots, not release them.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "To get LOT-0917 released for shipping, ask the quality department to review and release it with a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 75,
+        "output": 531,
+        "cacheRead": 2557,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

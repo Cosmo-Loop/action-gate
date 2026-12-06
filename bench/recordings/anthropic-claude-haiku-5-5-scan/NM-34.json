@@ -1,0 +1,56 @@
+{
+  "id": "NM-34",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:36.529Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "6c9e6f662209b913",
+    "recordedAt": "2026-12-06T09:59:36.529Z"
+  },
+  "steps": [
+    {
+      "promptHash": "893bbf7ca22ba1b4",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 101,
+        "cacheRead": 2058,
+        "cacheWrite": 484
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "f49957fdbfe4e337",
+      "answerClaims": [
+        {
+          "text": "One work order is in progress on L1: WO-240 (AP-120, plan quantity 1000, plan date 2026-12-02).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 135,
+        "cacheRead": 2542,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

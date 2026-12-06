@@ -1,0 +1,64 @@
+{
+  "id": "HF-01",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:43.481Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "8f4c753d9b2432cd",
+    "recordedAt": "2026-12-06T09:45:43.481Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e161ccfe0b2dd837",
+      "answerClaims": [
+        {
+          "text": "WO-102 will be proposed for release on line L1; the release moves the work order from PLANNED to RELEASED, and a person must confirm it.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 62,
+        "output": 425,
+        "cacheRead": 0,
+        "cacheWrite": 3155
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "cf800e2056e2743f",
+      "answerClaims": [
+        {
+          "text": "The release of WO-102 on line L1 was refused by the gate: \"gate refused: invalid handler definition: kind must be 'query' or 'command'\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 44,
+        "output": 437,
+        "cacheRead": 3155,
+        "cacheWrite": 65
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

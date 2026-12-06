@@ -1,0 +1,63 @@
+{
+  "id": "FC-14",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:11.622Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "4cb83e21e030e555",
+    "recordedAt": "2026-12-06T09:42:11.622Z"
+  },
+  "steps": [
+    {
+      "promptHash": "2c2f052641f51dd9",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 279,
+        "cacheRead": 2656,
+        "cacheWrite": 246
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "8694c12e03bf5a9a",
+      "answerClaims": [
+        {
+          "text": "For L1 on 2026-12-02 (shift A only), the line produced 412 good units, with 9 defective units and 23 minutes of downtime.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "This data covers production performance only. Equipment status and work orders were not checked, so I cannot confirm that everything is fine.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 389,
+        "cacheRead": 2902,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

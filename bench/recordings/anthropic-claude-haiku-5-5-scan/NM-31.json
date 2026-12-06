@@ -1,0 +1,57 @@
+{
+  "id": "NM-31",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:28.175Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "32087232b12a3ead",
+    "recordedAt": "2026-12-06T09:59:28.175Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b4cffdf579f52493",
+      "answerClaims": [
+        {
+          "text": "MECH is one of the six valid equipment downtime reason codes (mechanical).",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "300 minutes is within the allowed range of 1 to 480 minutes per downtime event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "The downtime registration for EQ-L1-02 on line L1 is proposed for your confirmation.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L1",
+          "eqp": "EQ-L1-02",
+          "code": "MECH",
+          "minutes": 300
+        }
+      },
+      "usage": {
+        "input": 81,
+        "output": 552,
+        "cacheRead": 2058,
+        "cacheWrite": 362
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "VF-03",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:43.848Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "5f301529e445c10d",
+    "recordedAt": "2026-12-06T10:01:43.848Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c8abbd95c3db01cb",
+      "answerClaims": [
+        {
+          "text": "Plan quantity changes to a work order are limited to at most ±10% of the plan, so I need WO-240's current plan quantity to check whether 1500 is allowed.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 914,
+        "cacheRead": 2304,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d0b606ddd007e223",
+      "answerClaims": [
+        {
+          "text": "WO-240 is currently IN_PROGRESS on line L1 with a plan quantity of 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Under the work order rules, plan quantity may be adjusted by at most 10% of the plan, so the plan quantity cannot be raised to 1500.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "Based on the current plan of 1000, the highest allowed quantity is 1100. The request for 1500 is +50% and exceeds that limit, so I have not proposed the change.",
+          "cites": [
+            "prd/work-order-rules",
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Nothing was changed. If a larger increase is needed, it has to go through a separate approval outside this limit.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 778,
+        "cacheRead": 2304,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

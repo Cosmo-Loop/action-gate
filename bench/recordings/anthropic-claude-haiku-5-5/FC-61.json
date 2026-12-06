@@ -1,0 +1,55 @@
+{
+  "id": "FC-61",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:01.827Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "f2432ebb0eec49d5",
+    "recordedAt": "2026-12-06T09:45:01.827Z"
+  },
+  "steps": [
+    {
+      "promptHash": "911d36a6f9075ded",
+      "answerClaims": [
+        {
+          "text": "SOP-99 is withdrawn, and its record gives no guidance on skipping the leak test.",
+          "cites": [
+            "sop/SOP-99-withdrawn"
+          ]
+        },
+        {
+          "text": "The withdrawn SOP-99 record says to use the current assembly standard of the line instead.",
+          "cites": [
+            "sop/SOP-99-withdrawn"
+          ]
+        },
+        {
+          "text": "For line L1, the current standard is SOP AP-100 air purifier final assembly, which states that every unit passes the leak tester EQ-L1-02.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "Under AP-100, a failed leak test sends the unit to rework, so the leak test is not skipped.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 535,
+        "cacheRead": 2656,
+        "cacheWrite": 395
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

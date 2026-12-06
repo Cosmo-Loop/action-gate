@@ -1,0 +1,44 @@
+{
+  "name": "@cosmo-loop/action-gate-studio",
+  "version": "0.1.0",
+  "description": "Operator UI for the ActionGate server: ingest, graph, node review and promotion, query, gated agent.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmo-Loop/action-gate.git",
+    "directory": "apps/studio"
+  },
+  "homepage": "https://github.com/Cosmo-Loop/action-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Cosmo-Loop/action-gate/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8791",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview --port 8791",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node test/static.test.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "d3-force": "^3.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@cosmo-loop/action-gate-ui": "*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-force": "^3.0.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "6.0.2",
+    "vite": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

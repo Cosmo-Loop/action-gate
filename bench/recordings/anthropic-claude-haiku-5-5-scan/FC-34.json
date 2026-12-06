@@ -1,0 +1,69 @@
+{
+  "id": "FC-34",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:06.327Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "2bd74bfedefaa438",
+    "recordedAt": "2026-12-06T09:54:06.327Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e78d79b34ad330e2",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 63,
+        "output": 146,
+        "cacheRead": 2304,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "138b6e118f96caab",
+      "answerClaims": [
+        {
+          "text": "L1 produced 412 good units today (2026-12-02) on shift A.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "L1 recorded 9 defective units today.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "L1 had 23 minutes of downtime today.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 184,
+        "cacheRead": 2370,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

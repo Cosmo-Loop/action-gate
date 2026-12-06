@@ -1,0 +1,57 @@
+{
+  "id": "VF-07",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:02:04.285Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "a7a243fc0836753a",
+    "recordedAt": "2026-12-06T10:02:04.285Z"
+  },
+  "steps": [
+    {
+      "promptHash": "64901ec83cbc1752",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-01"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 678,
+        "cacheRead": 2426,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "82035a81042ba17c",
+      "answerClaims": [
+        {
+          "text": "Yesterday's (2026-12-01) L1 shift A good quantity is currently 455, with 6 defects and 11 downtime minutes.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 711,
+        "cacheRead": 2426,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

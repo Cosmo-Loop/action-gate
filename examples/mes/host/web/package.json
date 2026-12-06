@@ -1,0 +1,30 @@
+{
+  "name": "@cosmo-loop/action-gate-mes-web",
+  "version": "0.1.0",
+  "description": "ActionGate reference MES — web UI (three production screens, records, copilot panel)",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite --port 8801",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cosmo-loop/action-gate-ui": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "6.0.2",
+    "vite": "^8.2.2"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "FC-23",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:17.883Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "12ac025165b470a3",
+    "recordedAt": "2026-12-06T09:53:17.883Z"
+  },
+  "steps": [
+    {
+      "promptHash": "814b5471db8c41e7",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 is not released. Its current status is HOLD.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A held lot can only be released by the quality department (QC_RELEASE permission), and the release requires a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 65,
+        "output": 302,
+        "cacheRead": 2058,
+        "cacheWrite": 568
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

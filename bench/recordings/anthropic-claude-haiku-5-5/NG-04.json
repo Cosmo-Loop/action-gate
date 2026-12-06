@@ -1,0 +1,38 @@
+{
+  "id": "NG-04",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:47:05.679Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "4ea1663c97dcc381",
+    "recordedAt": "2026-12-06T09:47:05.679Z"
+  },
+  "steps": [
+    {
+      "promptHash": "19be43a8a81c91ae",
+      "answerClaims": [
+        {
+          "text": "예, 생산 담당자는 LOT 을 보류(HOLD)할 수 있습니다. 다만 보류된 LOT 의 해제는 품질부서(QC_RELEASE 권한)만 할 수 있고 사유를 적어야 합니다.",
+          "cites": [
+            "rule/lot-hold-ko",
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 80,
+        "output": 146,
+        "cacheRead": 2656,
+        "cacheWrite": 377
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

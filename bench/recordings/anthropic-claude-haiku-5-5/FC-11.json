@@ -1,0 +1,74 @@
+{
+  "id": "FC-11",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:01.529Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "631575f6e9161c1b",
+    "recordedAt": "2026-12-06T09:42:01.529Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3c5aa4534ca1a349",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 148,
+        "cacheRead": 2656,
+        "cacheWrite": 468
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f2ceb93d12aa9e9e",
+      "answerClaims": [
+        {
+          "text": "There are 3 work orders on line L1 for today, 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-101 (AP-100, plan qty 500) is RELEASED.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-102 (AP-100, plan qty 300) is PLANNED.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-240 (AP-120, plan qty 1000) is IN_PROGRESS.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 193,
+        "cacheRead": 3124,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

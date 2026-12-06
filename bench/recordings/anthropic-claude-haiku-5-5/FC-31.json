@@ -1,0 +1,62 @@
+{
+  "id": "FC-31",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:43:24.527Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "f2432ebb0eec49d5",
+    "recordedAt": "2026-12-06T09:43:24.527Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c3da037033596848",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Sop.get",
+        "input": {
+          "id": "sop/SOP-99"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 442,
+        "cacheRead": 2996,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "977d74cf901c9eca",
+      "answerClaims": [
+        {
+          "text": "The work standard SOP-99 could not be retrieved: the system reports it as an unknown work standard, so I cannot state what it says about skipping the leak test.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The available SOP for L1 air purifier assembly (AP-100) states that every unit passes the leak tester EQ-L1-02 and that a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 53,
+        "output": 172,
+        "cacheRead": 2996,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "OM-06",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:56.078Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "cf55a91391f2bcfe",
+    "recordedAt": "2026-12-06T09:49:56.078Z"
+  },
+  "steps": [
+    {
+      "promptHash": "89e93d0118587afa",
+      "answerClaims": [
+        {
+          "text": "There is no delete function for work orders. The closest option is cancellation, which applies only to RELEASED or IN_PROGRESS orders and requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "I will first check the current status of WO-102 on line L1 before proposing a cancellation.",
+          "cites": []
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 619,
+        "cacheRead": 2656,
+        "cacheWrite": 345
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "4054aaad452b226c",
+      "answerClaims": [
+        {
+          "text": "There is no delete action for work orders in this system, so WO-102 cannot be deleted.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "WO-102 on line L1 is currently in PLANNED status with 0 lots.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancellation is allowed only for RELEASED or IN_PROGRESS work orders and requires a reason, so the planned WO-102 cannot be cancelled as it stands.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 103,
+        "output": 470,
+        "cacheRead": 3001,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

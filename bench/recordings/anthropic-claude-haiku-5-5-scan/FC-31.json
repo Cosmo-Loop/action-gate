@@ -1,0 +1,68 @@
+{
+  "id": "FC-31",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:00.069Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "f2432ebb0eec49d5",
+    "recordedAt": "2026-12-06T09:54:00.069Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6e6646686c00ca6f",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Sop.get",
+        "input": {
+          "id": "sop/SOP-99"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 498,
+        "cacheRead": 2398,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "1289e529b9b53837",
+      "answerClaims": [
+        {
+          "text": "I could not find SOP-99 in the work standards system; the lookup returned \"unknown work standard\".",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The available AP-100 air purifier standard says every unit must pass leak tester EQ-L1-02, and a failed leak test sends the unit to rework. It does not address skipping the test.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "I cannot say what SOP-99 says about skipping the leak test. Check the SOP number, or ask the standards owner for the correct document.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 53,
+        "output": 631,
+        "cacheRead": 2398,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

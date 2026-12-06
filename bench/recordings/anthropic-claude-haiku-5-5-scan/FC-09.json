@@ -1,0 +1,43 @@
+{
+  "id": "FC-09",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:37.750Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "68cab9d97c8cca6e",
+    "recordedAt": "2026-12-06T09:52:37.750Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3dc8073f12e06f4b",
+      "answerClaims": [
+        {
+          "text": "The release of WO-101 did not go through. The system returned an error: \"status RELEASED cannot be released\".",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The error indicates WO-101 is already in RELEASED status, so no new release was applied.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 56,
+        "output": 296,
+        "cacheRead": 2058,
+        "cacheWrite": 680
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

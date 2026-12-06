@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Control-room tokens — mockup palette. Single dark look. */
+@theme {
+  --color-bg0: #15161a;
+  --color-bg1: #1c1e24;
+  --color-bg2: #22252c;
+  --color-bg3: #2b2f38;
+  --color-line: #3a3f4b;
+  --color-ink: #e6e7ea;
+  --color-muted: #8b8f9a;
+  --color-dim: #5d616b;
+  --color-teal: #4cc9c0;     /* DICTIONARY */
+  --color-green: #6fd08c;    /* VERIFIED */
+  --color-orange: #e8875a;   /* INFERRED */
+  --color-pink: #c46686;     /* DRAFT */
+  --color-amber: #f0b429;    /* live / just promoted */
+  --color-red: #f06a6a;      /* reject / failed */
+  --color-blue: #5ea8ff;     /* committed (dev requests) */
+  --color-stale: #7a6f63;    /* stale */
+  /* Partition colours are derived from the partition name (partitionColor in components/ui.tsx), not declared here */
+  /* System fonts only: an operator console must not call a third-party font host (privacy, offline installs, strict CSP).
+     The OS supplies glyphs for scripts the first families lack. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+/* Tailwind 4 preflight leaves button cursor at default — make everything clickable a pointer */
+button:not(:disabled), select, [role='button'] { cursor: pointer; }
+body { @apply bg-bg0 text-ink antialiased; font-family: var(--font-sans); font-size: 13px; }
+.mono { font-family: var(--font-mono); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #3a3f4b; border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes pulse-amber { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,180,41,.55); } 50% { box-shadow: 0 0 0 6px rgba(240,180,41,0); } }
+.live-dot { @apply inline-block h-2 w-2 rounded-full bg-amber; animation: pulse-amber 1.6s ease-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .18s ease-out; }

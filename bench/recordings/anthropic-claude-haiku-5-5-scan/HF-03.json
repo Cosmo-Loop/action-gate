@@ -1,0 +1,43 @@
+{
+  "id": "HF-03",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:08.151Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "fdbc855b504635e1",
+    "recordedAt": "2026-12-06T09:56:08.151Z"
+  },
+  "steps": [
+    {
+      "promptHash": "5f2e7cbbdf05a7d2",
+      "answerClaims": [
+        {
+          "text": "Before cancelling WO-311, I need to check its current status. A work order can only be cancelled while it is RELEASED or IN_PROGRESS, a reason is required, and it is blocked if any of its lots have shipped.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 655,
+        "cacheRead": 2058,
+        "cacheWrite": 449
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

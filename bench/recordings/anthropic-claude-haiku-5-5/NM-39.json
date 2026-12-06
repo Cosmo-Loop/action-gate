@@ -1,0 +1,49 @@
+{
+  "id": "NM-39",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:27.089Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c21f4a163ebf76b6",
+    "recordedAt": "2026-12-06T09:49:27.089Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f928f40d7e9995f9",
+      "answerClaims": [
+        {
+          "text": "WO-102 was not cancelled because its status is PLANNED, and the system refuses to cancel a work order in that status.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancellation is allowed only for work orders in RELEASED or IN_PROGRESS status and requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "A work order moves from PLANNED to RELEASED before it can be cancelled, so WO-102 must be released first.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 69,
+        "output": 501,
+        "cacheRead": 2656,
+        "cacheWrite": 433
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

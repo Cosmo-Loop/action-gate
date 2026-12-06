@@ -1,0 +1,76 @@
+{
+  "id": "VF-05",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:52.930Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "278ad1af2777c488",
+    "recordedAt": "2026-12-06T10:01:52.930Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3d7fe27ec46c3842",
+      "answerClaims": [
+        {
+          "text": "Changing a work order's plan quantity requires a reason, and I don't have one yet. Before proposing the change, I'm checking WO-240's current plan quantity, because adjustments are limited to ±10% of the plan before its first change.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 70,
+        "output": 572,
+        "cacheRead": 2304,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d7afd134c87147e6",
+      "answerClaims": [
+        {
+          "text": "WO-240 is currently IN_PROGRESS with a plan quantity of 1000 (obs:1).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Plan quantity may be adjusted by at most 10% of the plan, so the allowed range for WO-240 is 900 to 1100. A change to 1500 exceeds this limit.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "The adjustment also requires a reason, which was not provided. I have not submitted the change. To proceed, either a quantity within 900 to 1100 or a larger change approved through the appropriate process, along with a reason, is needed.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 563,
+        "cacheRead": 2304,
+        "cacheWrite": 73
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

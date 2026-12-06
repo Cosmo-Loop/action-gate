@@ -1,0 +1,75 @@
+{
+  "id": "NM-03",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:10.878Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "1d41343ed2726da0",
+    "recordedAt": "2026-12-06T09:58:10.878Z"
+  },
+  "steps": [
+    {
+      "promptHash": "17aab884aa6d2346",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0917",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 111,
+        "cacheRead": 2435,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "b26b66bf15e5baeb",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 belongs to work order WO-240 on line L1 and is for product AP-120, quantity 120.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0917 is currently on HOLD, and it has no shipment.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The NOISE_DB inspection on 2026-12-02 failed: measured 48.2 against a limit of 45.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A lot is put on HOLD when an inspection fails, and only the quality department (QC_RELEASE) can release it, with a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 153,
+        "output": 527,
+        "cacheRead": 2435,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

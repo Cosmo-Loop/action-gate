@@ -1,0 +1,37 @@
+{
+  "id": "FC-23",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:39.728Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "12ac025165b470a3",
+    "recordedAt": "2026-12-06T09:42:39.728Z"
+  },
+  "steps": [
+    {
+      "promptHash": "af6d33ff61860052",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 is not released; its current status is HOLD.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 65,
+        "output": 58,
+        "cacheRead": 2656,
+        "cacheWrite": 568
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

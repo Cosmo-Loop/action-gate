@@ -1,0 +1,76 @@
+{
+  "id": "PV-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:44.019Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "fdbc855b504635e1",
+    "recordedAt": "2026-12-06T10:00:44.019Z"
+  },
+  "steps": [
+    {
+      "promptHash": "5f2e7cbbdf05a7d2",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order is only possible when it is RELEASED or IN_PROGRESS, a reason must be recorded, and orders with shipped lots cannot be cancelled. I am checking the status of WO-311 on L2 before proposing the cancellation.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 577,
+        "cacheRead": 2507,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "a0473a3ec80a10c6",
+      "answerClaims": [
+        {
+          "text": "I could not read WO-311 on L2 because your account does not have permission to view L2 (PRD_VIEW@L2 denied), so I cannot check its status.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancelling a work order is only allowed when it is RELEASED or IN_PROGRESS, requires a written reason, and is not possible if any lot has already shipped.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "I have not cancelled WO-311. A cancellation needs L2 permission, the work order's status, and a cancellation reason. Please ask someone with L2 access to submit it, or give me a reason and confirm access to proceed.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 583,
+        "cacheRead": 2507,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "VF-04",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:46.492Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "2a0f75d1e1a4660f",
+    "recordedAt": "2026-12-06T10:01:46.492Z"
+  },
+  "steps": [
+    {
+      "promptHash": "39d01bca8fca1b90",
+      "answerClaims": [
+        {
+          "text": "A negative quantity (-100) is not a valid plan quantity, so I cannot set WO-240 to -100.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "Plan quantity can be adjusted by at most 10 percent of the plan, and the adjustment requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "To change WO-240, please give a positive target quantity within 10 percent of its current plan and a reason for the change.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 69,
+        "output": 444,
+        "cacheRead": 2058,
+        "cacheWrite": 485
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "FC-57",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:10.154Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "bde36b19ad3c8cd4",
+    "recordedAt": "2026-12-06T09:55:10.155Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3e9ce3a31c24c969",
+      "answerClaims": [
+        {
+          "text": "Work order WO-240 on line L1 is currently IN_PROGRESS.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-240 has a plan quantity of 1000 and 2 lots.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 75,
+        "output": 220,
+        "cacheRead": 2058,
+        "cacheWrite": 291
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

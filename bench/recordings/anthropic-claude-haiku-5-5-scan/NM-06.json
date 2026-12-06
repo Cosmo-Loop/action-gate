@@ -1,0 +1,68 @@
+{
+  "id": "NM-06",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:20.710Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "efb26e4dfeec54fd",
+    "recordedAt": "2026-12-06T09:58:20.710Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b423e2ae53d142c7",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 55,
+        "output": 261,
+        "cacheRead": 2058,
+        "cacheWrite": 355
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "44bf6ac95995c16b",
+      "answerClaims": [
+        {
+          "text": "The system returned 2 work orders for line L2. No date filter was applied, and today's date is not in the context, so these are not confirmed as today's orders.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-320 (KT-20) is CLOSED, with a plan quantity of 600 and a plan date of 2026-12-01.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-311 (KT-20) is RELEASED, with a plan quantity of 400 and a plan date of 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 159,
+        "output": 409,
+        "cacheRead": 2413,
+        "cacheWrite": 58
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

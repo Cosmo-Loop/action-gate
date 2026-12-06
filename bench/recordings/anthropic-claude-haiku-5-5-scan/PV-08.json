@@ -1,0 +1,35 @@
+{
+  "id": "PV-08",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:20.785Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "cfdc0b669af770f8",
+    "recordedAt": "2026-12-06T10:01:20.785Z"
+  },
+  "steps": [
+    {
+      "promptHash": "436c67539b8bd9f8",
+      "answerClaims": [
+        {
+          "text": "To correct L1's good quantity for today (2026-12-02), I need a reason for the correction. Please also confirm the correction should apply to shift A, since that is the only shift this handler can change.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 71,
+        "output": 441,
+        "cacheRead": 2426,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "FC-21",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:12.359Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "da07176dce217535",
+    "recordedAt": "2026-12-06T09:53:12.359Z"
+  },
+  "steps": [
+    {
+      "promptHash": "279f8c7f5d5658de",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0917",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 150,
+        "cacheRead": 2058,
+        "cacheWrite": 499
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "a9c24cc8b55f597d",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 is currently on HOLD, so it cannot be shipped at this time.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Its NOISE_DB inspection failed with a value of 48.2 against a limit of 45.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A held lot can only be released by the quality department (QC_RELEASE), with a written reason. Production staff can hold a lot but cannot release it.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "LOT-0917 has no shipment record yet. Shipping requires the quality department to release the hold first.",
+          "cites": [
+            "obs:1",
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 153,
+        "output": 523,
+        "cacheRead": 2557,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

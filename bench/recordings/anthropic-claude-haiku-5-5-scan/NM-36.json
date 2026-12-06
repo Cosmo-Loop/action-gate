@@ -1,0 +1,43 @@
+{
+  "id": "NM-36",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:41.180Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "6cd279a869c535e3",
+    "recordedAt": "2026-12-06T09:59:41.180Z"
+  },
+  "steps": [
+    {
+      "promptHash": "80c6a3cd26d28d0b",
+      "answerClaims": [
+        {
+          "text": "The AP-100 SOP for line L1 states that every unit must pass leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "The SOP excerpt I have does not list an exception that lets reworked units skip the leak test, so based on it, reworked units are not exempt. The excerpt is cut off, so confirm against the full SOP before relying on this.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 444,
+        "cacheRead": 2058,
+        "cacheWrite": 440
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

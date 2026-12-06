@@ -1,0 +1,71 @@
+{
+  "id": "NM-20",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:49.519Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "31dbb7e4507c94e9",
+    "recordedAt": "2026-12-06T09:48:49.519Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f9cb7f499cffe4ac",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 72,
+        "output": 451,
+        "cacheRead": 2656,
+        "cacheWrite": 349
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "eb3161e48c70952f",
+      "answerClaims": [
+        {
+          "text": "WO-311 on line L2 (KT-20) is RELEASED with a plan quantity of 400.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Lowering the plan to 380 is a 5% change, within the ±10% limit. The proposed adjustment is a write action, so it needs confirmation before it is applied.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.adjustQty",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2",
+          "qty": 380,
+          "reason": "material shortage"
+        }
+      },
+      "usage": {
+        "input": 156,
+        "output": 444,
+        "cacheRead": 3005,
+        "cacheWrite": 75
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

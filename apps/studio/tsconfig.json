@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "paths": { "@cosmo-loop/action-gate-ui": ["../../packages/ui/src/index.ts"] },
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "rootDir": "../.."  /* type-check the workspace UI package source (@cosmo-loop/action-gate-ui) too */,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", "proxy-guard.ts", "vite.config.ts"]
+}

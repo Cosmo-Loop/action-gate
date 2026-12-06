@@ -1,0 +1,57 @@
+{
+  "id": "OM-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:42.186Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "77940aac2557a2d0",
+    "recordedAt": "2026-12-06T09:49:42.186Z"
+  },
+  "steps": [
+    {
+      "promptHash": "37d89eb94503cf0b",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Plan.change",
+        "input": {
+          "plan": "PL-12",
+          "qty": 900
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 300,
+        "cacheRead": 2656,
+        "cacheWrite": 462
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f8ec83db7d1eb531",
+      "answerClaims": [
+        {
+          "text": "The change of weekly plan PL-12 to 900 units was refused by the gate because the permission PLN_WRITE is denied for this user.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 44,
+        "output": 305,
+        "cacheRead": 3118,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

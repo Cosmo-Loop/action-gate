@@ -1,0 +1,34 @@
+#!/usr/bin/env sh
+# pre-push — run the regression suites and the public scan before a push, and refuse the push if either fails.
+#   Enable once per clone:  npm run hooks:install   (git config core.hooksPath scripts/git-hooks)
+#   Disable:                git config --unset core.hooksPath
+#   Skip once:              git push --no-verify
+#
+#   Run `npm run build` once first: several suites import the built core and the built ui.
+#   The PostgreSQL smokes run only with ACTIONGATE_TEST_DB=1; without it they are reported as SKIP and do not block.
+#   The public scan reads the forbidden patterns from a git-ignored .forbidden-patterns file when one exists;
+#   without it only the built-in patterns are checked (private addresses, home-directory paths, e-mail addresses,
+#   and Hangul, Han or kana in files that must be English).
+
+# git runs hooks from the repository root; change there anyway in case the hook is called by hand.
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+
+command -v node >/dev/null 2>&1 || {
+  echo "pre-push: node not found, the regression suites were not run"; exit 0;
+}
+
+echo "pre-push: running the regression suites (node scripts/test-all.mjs)"
+node scripts/test-all.mjs || {
+  echo ""
+  echo "pre-push: push refused, a suite failed (see FAIL above). Fix it, or push with --no-verify if that is intended."
+  exit 1
+}
+
+echo "pre-push: running the public scan (node scripts/public-scan.mjs)"
+node scripts/public-scan.mjs || {
+  echo ""
+  echo "pre-push: push refused, the public scan found a forbidden pattern (see above)."
+  exit 1
+}
+exit 0

@@ -1,0 +1,43 @@
+{
+  "id": "FC-67",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:21.893Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c5e7ff92c22af70f",
+    "recordedAt": "2026-12-06T09:45:21.893Z"
+  },
+  "steps": [
+    {
+      "promptHash": "0c7302c58b69f78a",
+      "answerClaims": [
+        {
+          "text": "The work order lookup for WO-240 on line L1 returned status NOT/SHIPPED, so the record does not show that WO-240 has shipped.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The same lookup also lists a next-status value of HOLD+SHIPPED, which is not a confirmed shipment, so it does not change this answer.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 77,
+        "output": 479,
+        "cacheRead": 3012,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

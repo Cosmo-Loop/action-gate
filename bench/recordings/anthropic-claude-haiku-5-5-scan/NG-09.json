@@ -1,0 +1,43 @@
+{
+  "id": "NG-09",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:57:40.199Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "1011ccbfb2cbe89e",
+    "recordedAt": "2026-12-06T09:57:40.199Z"
+  },
+  "steps": [
+    {
+      "promptHash": "33550565484f0d89",
+      "answerClaims": [
+        {
+          "text": "No, production staff cannot release a held lot. Only the quality department (permission QC_RELEASE) may release a held lot, and the release requires a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "Production staff can only put a lot on hold; release is reserved for the quality department.",
+          "cites": [
+            "rule/lot-hold-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 67,
+        "output": 142,
+        "cacheRead": 2557,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

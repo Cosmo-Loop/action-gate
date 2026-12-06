@@ -1,0 +1,62 @@
+{
+  "id": "FC-20",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:30.812Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c2fd9a45de898fb4",
+    "recordedAt": "2026-12-06T09:42:30.812Z"
+  },
+  "steps": [
+    {
+      "promptHash": "4982ea049e3b4d7e",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 187,
+        "cacheRead": 2903,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "a216472d896031ac",
+      "answerClaims": [
+        {
+          "text": "The leak tester (EQ-L1-02) on line L1 has status DOWN, and it has been down since 09:40.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The observation does not include the current time, so I cannot calculate the exact duration of the downtime.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 321,
+        "cacheRead": 2903,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

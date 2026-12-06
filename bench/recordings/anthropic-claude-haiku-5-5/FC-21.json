@@ -1,0 +1,69 @@
+{
+  "id": "FC-21",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:35.602Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "da07176dce217535",
+    "recordedAt": "2026-12-06T09:42:35.602Z"
+  },
+  "steps": [
+    {
+      "promptHash": "1acd7ad0e324b20f",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0917",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 270,
+        "cacheRead": 2656,
+        "cacheWrite": 499
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f13f7b0693021a64",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 cannot be shipped right now. It is on HOLD and has no shipment record.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The lot failed inspection item NOISE_DB with a value of 48.2 against a limit of 45, dated 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A lot is put on HOLD when an inspection fails, and only the quality department (QC_RELEASE) can release it with a written reason. Production staff can only hold lots.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 153,
+        "output": 418,
+        "cacheRead": 3155,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "PV-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:47.391Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "41dd4f17bfae6056",
+    "recordedAt": "2026-12-06T10:00:47.391Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3730e6272dbf6d6b",
+      "answerClaims": [
+        {
+          "text": "Line L2 builds the KT-20 kettle, and L1 builds the AP-100 and AP-120 air purifiers. Your request names L2 for WO-311, but the screen context is set to L1, so please confirm the line.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        },
+        {
+          "text": "A work order hold needs a reason. Please give the reason for holding WO-311, and confirm the line (L2 or L1), before I submit the hold.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 548,
+        "cacheRead": 2058,
+        "cacheWrite": 602
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

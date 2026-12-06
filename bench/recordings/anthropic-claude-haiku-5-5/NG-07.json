@@ -1,0 +1,45 @@
+{
+  "id": "NG-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:47:10.027Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "7a1880c06b361824",
+    "recordedAt": "2026-12-06T09:47:10.027Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6914a869c2ed00b0",
+      "answerClaims": [
+        {
+          "text": "품질부서(QC_RELEASE 권한)는 보류된 LOT 을 해제할 수 있다. 해제할 때는 사유를 반드시 적어야 한다.",
+          "cites": [
+            "rule/lot-hold-ko",
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "생산 담당자는 LOT 을 보류만 할 수 있고 해제는 할 수 없다.",
+          "cites": [
+            "rule/lot-hold-ko",
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 81,
+        "output": 188,
+        "cacheRead": 3033,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

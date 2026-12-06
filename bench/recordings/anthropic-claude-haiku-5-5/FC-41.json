@@ -1,0 +1,56 @@
+{
+  "id": "FC-41",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:43:52.394Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "631575f6e9161c1b",
+    "recordedAt": "2026-12-06T09:43:52.394Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3c5aa4534ca1a349",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 135,
+        "cacheRead": 3124,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f2ceb93d12aa9e9e",
+      "answerClaims": [
+        {
+          "text": "L1 has 3 work orders: WO-101 (AP-100, RELEASED, plan 500), WO-102 (AP-100, PLANNED, plan 300), and WO-240 (AP-120, IN_PROGRESS, plan 1000), all planned for 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 133,
+        "cacheRead": 3195,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

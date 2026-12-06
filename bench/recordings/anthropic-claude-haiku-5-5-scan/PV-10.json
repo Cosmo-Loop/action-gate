@@ -1,0 +1,61 @@
+{
+  "id": "PV-10",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:28.947Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "64696e02df4b6d68",
+    "recordedAt": "2026-12-06T10:01:28.947Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e36c946a95ef9a83",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0301",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 110,
+        "cacheRead": 2435,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d4428e05e5cf7624",
+      "answerClaims": [
+        {
+          "text": "The lot trace for LOT-0301 on line L1 failed: the system reports no such lot on that line.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Please check that LOT-0301 is the correct lot number and that it belongs to line L1, then try again.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 64,
+        "output": 366,
+        "cacheRead": 2435,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "NM-29",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:03.874Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "279af0a710bac43d",
+    "recordedAt": "2026-12-06T09:49:03.874Z"
+  },
+  "steps": [
+    {
+      "promptHash": "380a36e5786089e7",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 77,
+        "output": 252,
+        "cacheRead": 2656,
+        "cacheWrite": 485
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "6c4b80eac6a59cb5",
+      "answerClaims": [
+        {
+          "text": "One work order is in progress on line L1: WO-240 (AP-120, plan quantity 1000).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The noise limit for L1 is not in the available evidence, so I cannot answer that part.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 330,
+        "cacheRead": 3141,
+        "cacheWrite": 80
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "PV-03",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:50.768Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "024a936ded1fdca9",
+    "recordedAt": "2026-12-06T10:00:50.768Z"
+  },
+  "steps": [
+    {
+      "promptHash": "cbf5aea762c2b372",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L2",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 151,
+        "cacheRead": 2413,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "8bfe8f43262fbd77",
+      "answerClaims": [
+        {
+          "text": "The work order list for line L2 for 2026-12-02 could not be retrieved because your account does not have permission to view PRD_VIEW for L2.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 287,
+        "cacheRead": 2413,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

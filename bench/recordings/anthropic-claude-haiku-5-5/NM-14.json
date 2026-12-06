@@ -1,0 +1,44 @@
+{
+  "id": "NM-14",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:28.083Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "0becdddd67e6d80e",
+    "recordedAt": "2026-12-06T09:48:28.083Z"
+  },
+  "steps": [
+    {
+      "promptHash": "0567ee07d9230ff5",
+      "answerClaims": [
+        {
+          "text": "Production staff can put a LOT on hold, but only the quality department (QC_RELEASE permission) can release it, and a release requires a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Lot.hold",
+        "input": {
+          "lot": "LOT-0918",
+          "line": "L1",
+          "reason": "scratch on the housing"
+        }
+      },
+      "usage": {
+        "input": 77,
+        "output": 484,
+        "cacheRead": 2656,
+        "cacheWrite": 628
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

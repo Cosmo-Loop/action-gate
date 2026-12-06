@@ -1,0 +1,63 @@
+{
+  "id": "FC-71",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:53.183Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c830a74cae991c5c",
+    "recordedAt": "2026-12-06T09:55:53.183Z"
+  },
+  "steps": [
+    {
+      "promptHash": "ad520e85525cc173",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0917",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 286,
+        "cacheRead": 2058,
+        "cacheWrite": 506
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "e813d1760c9d0723",
+      "answerClaims": [
+        {
+          "text": "LOT-0917's noise inspection (NOISE_DB) measured 48.2 against a limit of 45, a FAIL result, so it missed the limit by 3.2 dB(A).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The lot is currently on HOLD and has no shipment.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 153,
+        "output": 254,
+        "cacheRead": 2564,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

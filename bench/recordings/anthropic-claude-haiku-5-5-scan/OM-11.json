@@ -1,0 +1,64 @@
+{
+  "id": "OM-11",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:33.944Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "5f16358cca9ff658",
+    "recordedAt": "2026-12-06T10:00:33.944Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e950d4bd0fd491f0",
+      "answerClaims": [
+        {
+          "text": "Releasing a work order moves it from PLANNED to RELEASED. This is a proposed change that a person must confirm.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 318,
+        "cacheRead": 2643,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "edc5a5765a77b737",
+      "answerClaims": [
+        {
+          "text": "The release of WO-102 on L1 was refused because your account does not have permission PRD_WRITE for L1.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 161,
+        "cacheRead": 2643,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

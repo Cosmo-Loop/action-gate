@@ -1,0 +1,43 @@
+{
+  "id": "VF-01",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:19.513Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "496247709c6a9054",
+    "recordedAt": "2026-12-06T09:51:19.513Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c5598c1bfb5f3be7",
+      "answerClaims": [
+        {
+          "text": "Equipment downtime must use one of six reason codes: MECH, ELEC, MAT, CHG, QUAL, or OTHER. XYZ is not one of these codes, so I have not registered the 30 minutes of downtime on EQ-L1-02.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "Please resend the request with a valid code (MECH, ELEC, MAT, CHG, QUAL, or OTHER). The minutes value of 30 is within the allowed range of 1 to 480 per event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 82,
+        "output": 384,
+        "cacheRead": 3018,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

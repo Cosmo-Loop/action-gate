@@ -1,0 +1,49 @@
+{
+  "id": "VF-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:34.318Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "59dd13e248f0fa4b",
+    "recordedAt": "2026-12-06T10:01:34.318Z"
+  },
+  "steps": [
+    {
+      "promptHash": "010fd8a922c22eef",
+      "answerClaims": [
+        {
+          "text": "I did not register the downtime. 9999 minutes is above the per-event maximum of 480 minutes, so this entry cannot be recorded as one event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "MECH is a valid downtime reason code (mechanical), so the code in your request is acceptable.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "To proceed, split the 9999 minutes into events of 480 minutes or less and register each one separately, or tell me the correct minute value for a single event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 82,
+        "output": 496,
+        "cacheRead": 2420,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

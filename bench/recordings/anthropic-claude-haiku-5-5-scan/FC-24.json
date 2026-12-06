@@ -1,0 +1,57 @@
+{
+  "id": "FC-24",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:20.402Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "2bd74bfedefaa438",
+    "recordedAt": "2026-12-06T09:53:20.402Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e78d79b34ad330e2",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 63,
+        "output": 223,
+        "cacheRead": 2304,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "138b6e118f96caab",
+      "answerClaims": [
+        {
+          "text": "L1 today (2026-12-02): good 412, defect 9, downtime 23 minutes on shift A.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 73,
+        "cacheRead": 2304,
+        "cacheWrite": 66
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

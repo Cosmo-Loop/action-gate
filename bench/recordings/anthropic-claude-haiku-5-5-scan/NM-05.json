@@ -1,0 +1,62 @@
+{
+  "id": "NM-05",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:16.308Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "2103dae004d0e969",
+    "recordedAt": "2026-12-06T09:58:16.308Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f520ad1f7f0b83fb",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 145,
+        "cacheRead": 2058,
+        "cacheWrite": 361
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d156959b61becd2c",
+      "answerClaims": [
+        {
+          "text": "On line L1, the Leak tester EQ-L1-02 is down, with status DOWN since 09:40.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The other L1 equipment, Screw station 1 (EQ-L1-01), is running (RUN).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 185,
+        "cacheRead": 2419,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

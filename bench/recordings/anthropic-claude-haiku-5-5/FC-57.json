@@ -1,0 +1,37 @@
+{
+  "id": "FC-57",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:52.462Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "bde36b19ad3c8cd4",
+    "recordedAt": "2026-12-06T09:44:52.462Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8f45c90c05d38eb8",
+      "answerClaims": [
+        {
+          "text": "WO-240 is currently IN_PROGRESS on line L1, with a plan quantity of 1000 and 2 lots.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 75,
+        "output": 79,
+        "cacheRead": 2656,
+        "cacheWrite": 291
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

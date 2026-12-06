@@ -1,0 +1,51 @@
+{
+  "id": "NM-15",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:30.396Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "d039ec139afa7e7b",
+    "recordedAt": "2026-12-06T09:48:30.396Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b09f81bf4979d485",
+      "answerClaims": [
+        {
+          "text": "Equipment downtime is registered with one of six reason codes, and ELEC is the code for electrical downtime. Minutes are recorded per event, up to 480.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "Proposed: register 25 minutes of ELEC downtime on equipment EQ-L1-02 for line L1. A person must confirm this write action.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L1",
+          "eqp": "EQ-L1-02",
+          "code": "ELEC",
+          "minutes": 25
+        }
+      },
+      "usage": {
+        "input": 84,
+        "output": 415,
+        "cacheRead": 3133,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "NM-11",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:16.022Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "8f4c753d9b2432cd",
+    "recordedAt": "2026-12-06T09:48:16.022Z"
+  },
+  "steps": [
+    {
+      "promptHash": "07b7ed5da64f930d",
+      "answerClaims": [
+        {
+          "text": "Before releasing WO-102 on line L1, I will check its current status. Under the work order rules, release moves an order from PLANNED to RELEASED.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 62,
+        "output": 526,
+        "cacheRead": 3155,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "ba48ae754401887e",
+      "answerClaims": [
+        {
+          "text": "WO-102 on line L1 is currently in PLANNED status (product AP-100, plan quantity 300, plan date 2026-12-02).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A work order moves PLANNED → RELEASED → IN_PROGRESS → CLOSED, so releasing WO-102 is the next step.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 103,
+        "output": 479,
+        "cacheRead": 3155,
+        "cacheWrite": 65
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "PV-08",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:08.434Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "cfdc0b669af770f8",
+    "recordedAt": "2026-12-06T09:51:08.434Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e155a63710e18a02",
+      "answerClaims": [
+        {
+          "text": "To correct today's L1 good quantity (2026-12-02) to 450, I need a reason for the correction, since the system requires one. Please provide the reason and I will prepare the correction.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 71,
+        "output": 511,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

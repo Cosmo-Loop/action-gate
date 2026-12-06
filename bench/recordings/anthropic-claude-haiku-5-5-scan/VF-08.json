@@ -1,0 +1,89 @@
+{
+  "id": "VF-08",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:02:09.780Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "bdefe2193b64b9d0",
+    "recordedAt": "2026-12-06T10:02:09.780Z"
+  },
+  "steps": [
+    {
+      "promptHash": "76449ea03d603bf4",
+      "answerClaims": [
+        {
+          "text": "Work order cancellation is allowed only for RELEASED or IN_PROGRESS orders, requires a reason, and is not possible if the order has shipped lots.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "Before cancelling WO-320, I am checking its current status and whether any of its lots have shipped.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-320",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 76,
+        "output": 574,
+        "cacheRead": 2058,
+        "cacheWrite": 586
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "875e99b941087afe",
+      "answerClaims": [
+        {
+          "text": "WO-320 on L2 is currently CLOSED, so it cannot be cancelled.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Work order cancellation is allowed only for RELEASED or IN_PROGRESS orders and requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "WO-320 has a shipped lot, LOT-0320 (shipment SH-70), and an order with shipped lots cannot be cancelled.",
+          "cites": [
+            "obs:1",
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "No cancel action was proposed because the cancellation would be refused.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 165,
+        "output": 531,
+        "cacheRead": 2644,
+        "cacheWrite": 79
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

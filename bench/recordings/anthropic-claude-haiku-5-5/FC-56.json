@@ -1,0 +1,43 @@
+{
+  "id": "FC-56",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:51.303Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "fc83f7fe7fe8b53e",
+    "recordedAt": "2026-12-06T09:44:51.303Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c4f69669e018c4a6",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 did not pass inspection. Its result is FAIL with grade NG.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Under the lot hold rule, a lot that fails inspection is put on HOLD by the line, and only the quality department can release it.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 369,
+        "cacheRead": 2656,
+        "cacheWrite": 579
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

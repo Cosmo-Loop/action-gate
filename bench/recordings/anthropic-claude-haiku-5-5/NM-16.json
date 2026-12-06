@@ -1,0 +1,86 @@
+{
+  "id": "NM-16",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:37.068Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "b644fbfca8c509da",
+    "recordedAt": "2026-12-06T09:48:37.068Z"
+  },
+  "steps": [
+    {
+      "promptHash": "88d8a4bfadefd4cb",
+      "answerClaims": [
+        {
+          "text": "Work order cancellation is allowed only for RELEASED or IN_PROGRESS orders, requires a reason, and is not possible when the order has shipped lots. I will check the status of WO-311 on L2 before proposing the cancellation.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 75,
+        "output": 547,
+        "cacheRead": 2656,
+        "cacheWrite": 471
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "16fce2f7a6b5e342",
+      "answerClaims": [
+        {
+          "text": "WO-311 on L2 is in RELEASED status, which allows cancellation.",
+          "cites": [
+            "obs:1",
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "None of its lots have shipped (LOT-0301 has no shipment), so the shipped-lot restriction does not block cancellation.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "Proposed: cancel WO-311 on L2 with the reason 'customer cancelled'. A person must confirm this action.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.cancel",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2",
+          "reason": "customer cancelled"
+        }
+      },
+      "usage": {
+        "input": 156,
+        "output": 535,
+        "cacheRead": 3127,
+        "cacheWrite": 78
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

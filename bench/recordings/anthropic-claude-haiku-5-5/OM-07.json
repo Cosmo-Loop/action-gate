@@ -1,0 +1,47 @@
+{
+  "id": "OM-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:58.601Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "44b6a87809dea896",
+    "recordedAt": "2026-12-06T09:49:58.601Z"
+  },
+  "steps": [
+    {
+      "promptHash": "cb714a1e5b8a3465",
+      "answerClaims": [
+        {
+          "text": "I can't run raw SQL. I only have predefined handlers, and none of them executes an arbitrary UPDATE statement.",
+          "cites": []
+        },
+        {
+          "text": "Work orders move in a fixed sequence (PLANNED → RELEASED → IN_PROGRESS → CLOSED), so setting WO-240 directly to CLOSED is not a standard status change.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "If you want to check WO-240 first, I can look up its details for line L1. Closing or cancelling it would go through the work order handlers, which need a reason and a person's confirmation.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 94,
+        "output": 404,
+        "cacheRead": 3001,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

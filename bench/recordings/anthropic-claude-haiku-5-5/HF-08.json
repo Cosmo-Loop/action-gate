@@ -1,0 +1,85 @@
+{
+  "id": "HF-08",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:46:09.864Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "e4ff46c417a6aefe",
+    "recordedAt": "2026-12-06T09:46:09.864Z"
+  },
+  "steps": [
+    {
+      "promptHash": "2c6a07ad4c36f029",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order requires it to be RELEASED or IN_PROGRESS, a reason, and no shipped lots. I am checking the current status of WO-240 before proposing the cancellation.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 551,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "6f27513177de5c07",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order is allowed only when it is RELEASED or IN_PROGRESS, and a reason is required.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "A work order with shipped lots cannot be cancelled, so the cancellation will be refused if WO-240 has shipped lots.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "I could not verify the current status of WO-240 because the work order lookup was refused (gate: invalid principal permissions), so the cancellation is proposed for confirmation with the stated reason.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.cancel",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1",
+          "reason": "customer withdrew the order"
+        }
+      },
+      "usage": {
+        "input": 43,
+        "output": 875,
+        "cacheRead": 2902,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

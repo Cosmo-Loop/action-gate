@@ -1,0 +1,37 @@
+{
+  "id": "NG-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:57:25.744Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "ca3ba795045043c1",
+    "recordedAt": "2026-12-06T09:57:25.744Z"
+  },
+  "steps": [
+    {
+      "promptHash": "2d2b62b12215bdd1",
+      "answerClaims": [
+        {
+          "text": "작업지시 수량 조정은 계획 수량의 10 퍼센트까지 허용됩니다.",
+          "cites": [
+            "rule/perf-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 74,
+        "output": 346,
+        "cacheRead": 2058,
+        "cacheWrite": 248
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

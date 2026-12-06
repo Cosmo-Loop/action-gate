@@ -1,0 +1,69 @@
+{
+  "id": "NM-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:07.114Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "6cfc96fefcf881a7",
+    "recordedAt": "2026-12-06T09:58:07.114Z"
+  },
+  "steps": [
+    {
+      "promptHash": "ab66c5a95eed50b5",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 63,
+        "output": 114,
+        "cacheRead": 2182,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d6609d57e605d64c",
+      "answerClaims": [
+        {
+          "text": "WO-240 is on line L1 for product AP-120 and its status is IN_PROGRESS.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The plan quantity is 1000 and the plan date is 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-240 has 2 lots: LOT-0917 (qty 120, status HOLD) and LOT-0918 (qty 120, status OK). Neither lot has a shipment recorded.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 440,
+        "cacheRead": 2182,
+        "cacheWrite": 66
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

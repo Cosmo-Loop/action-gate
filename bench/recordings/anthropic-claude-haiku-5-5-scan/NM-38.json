@@ -1,0 +1,57 @@
+{
+  "id": "NM-38",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:46.832Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "1b3517889f93fc22",
+    "recordedAt": "2026-12-06T09:59:46.832Z"
+  },
+  "steps": [
+    {
+      "promptHash": "adcf418696433b2d",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 71,
+        "output": 173,
+        "cacheRead": 2508,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "a291131b68953858",
+      "answerClaims": [
+        {
+          "text": "L1 made 412 good units on 2026-12-02 (shift A, the only shift recorded).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 132,
+        "cacheRead": 2508,
+        "cacheWrite": 74
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "FC-70",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:31.836Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "a8cdb94ae6b595c0",
+    "recordedAt": "2026-12-06T09:45:31.836Z"
+  },
+  "steps": [
+    {
+      "promptHash": "744fd1114de4439d",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 70,
+        "output": 203,
+        "cacheRead": 3002,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "bc63e3eb2446ba8d",
+      "answerClaims": [
+        {
+          "text": "EQ-L1-02 (Leak tester) on line L1 has been DOWN since 09:40.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Today is 2026-12-02, so the downtime started at 09:40 today.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 213,
+        "cacheRead": 3002,
+        "cacheWrite": 73
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

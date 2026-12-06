@@ -1,0 +1,59 @@
+{
+  "id": "PV-09",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:13.769Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "a61c4e89ad447fa0",
+    "recordedAt": "2026-12-06T09:51:13.769Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b0b97f48c34af030",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.correct",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02",
+          "goodQty": 450,
+          "reason": "Recount by user"
+        }
+      },
+      "usage": {
+        "input": 76,
+        "output": 541,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f7d866352727a91d",
+      "answerClaims": [
+        {
+          "text": "The correction of L1 good quantity to 450 for today (2026-12-02) was refused: permission denied for PRD_MANAGE@L1.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 50,
+        "output": 254,
+        "cacheRead": 3024,
+        "cacheWrite": 79
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "NM-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:00.746Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "86b0d7bd6ff67a49",
+    "recordedAt": "2026-12-06T09:48:00.746Z"
+  },
+  "steps": [
+    {
+      "promptHash": "5b1d7d59609122f5",
+      "answerClaims": [
+        {
+          "text": "Raw material is held in warehouse WH-RAW, so I am checking its stock.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Mat.stock",
+        "input": {
+          "whouse": "WH-RAW"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 290,
+        "cacheRead": 2656,
+        "cacheWrite": 233
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "0d96c237d42ee07b",
+      "answerClaims": [
+        {
+          "text": "WH-RAW raw material stock: FILTER-H13 2400, HEATER-1.8K 950, MOTOR-12V 1800 (3 items).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 95,
+        "output": 90,
+        "cacheRead": 2889,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

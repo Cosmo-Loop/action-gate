@@ -1,0 +1,57 @@
+{
+  "id": "FC-58",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:55.691Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "94da7cb3b92aa365",
+    "recordedAt": "2026-12-06T09:44:55.691Z"
+  },
+  "steps": [
+    {
+      "promptHash": "fa77e9a3f0bad20c",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 234,
+        "cacheRead": 3106,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "df47df3c947d537a",
+      "answerClaims": [
+        {
+          "text": "L1 made 412 good units today (2026-12-02), with 9 defects and 23 minutes of downtime on shift A.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 78,
+        "cacheRead": 3175,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

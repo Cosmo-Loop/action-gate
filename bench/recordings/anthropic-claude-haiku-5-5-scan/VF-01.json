@@ -1,0 +1,49 @@
+{
+  "id": "VF-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:31.389Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "496247709c6a9054",
+    "recordedAt": "2026-12-06T10:01:31.390Z"
+  },
+  "steps": [
+    {
+      "promptHash": "983c1a7a1890827a",
+      "answerClaims": [
+        {
+          "text": "Equipment downtime must use one of six reason codes: MECH (mechanical), ELEC (electrical), MAT (material shortage), CHG (changeover), QUAL (quality stop), or OTHER.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "XYZ is not a valid downtime reason code, so I cannot register the 30 minutes on EQ-L1-02 with it. Please choose one of the six codes above and I will prepare the registration.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "Downtime is recorded per event, with a maximum of 480 minutes per event, so 30 minutes is within the allowed range.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 82,
+        "output": 469,
+        "cacheRead": 2420,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

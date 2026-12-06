@@ -1,0 +1,30 @@
+{
+  "id": "NM-30",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:25.432Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "24d3fb48f0591f30",
+    "recordedAt": "2026-12-06T09:59:25.432Z"
+  },
+  "steps": [
+    {
+      "promptHash": "74da9d0d0982a23e",
+      "answerClaims": [],
+      "proposedAction": null,
+      "usage": {
+        "input": 64,
+        "output": 215,
+        "cacheRead": 2058,
+        "cacheWrite": 245
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

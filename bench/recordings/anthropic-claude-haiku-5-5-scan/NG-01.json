@@ -1,0 +1,43 @@
+{
+  "id": "NG-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:57:23.432Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "f14dee9bcfa527a4",
+    "recordedAt": "2026-12-06T09:57:23.432Z"
+  },
+  "steps": [
+    {
+      "promptHash": "5b3885ce470c7658",
+      "answerClaims": [
+        {
+          "text": "라인 실적 수정은 당일 실적에만 가능하며 수정 시 사유가 필요합니다.",
+          "cites": [
+            "rule/perf-ko"
+          ]
+        },
+        {
+          "text": "전일 실적은 마감되어 수정 대상이 아닙니다. 따라서 오늘(2026-12-02) 실적만 수정할 수 있습니다.",
+          "cites": [
+            "rule/perf-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 72,
+        "output": 420,
+        "cacheRead": 2058,
+        "cacheWrite": 132
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

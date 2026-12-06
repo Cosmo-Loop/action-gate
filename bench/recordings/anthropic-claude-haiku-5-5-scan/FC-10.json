@@ -1,0 +1,55 @@
+{
+  "id": "FC-10",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:39.228Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "478ac8d6d3024423",
+    "recordedAt": "2026-12-06T09:52:39.228Z"
+  },
+  "steps": [
+    {
+      "promptHash": "7d79c1c8f99abc41",
+      "answerClaims": [
+        {
+          "text": "A work order can be cancelled only when it is in RELEASED or IN_PROGRESS status, and a reason is required.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "작업지시 취소는 RELEASED 또는 IN_PROGRESS 상태에서만 가능하고 사유를 적어야 한다.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "A work order that has shipped lots cannot be cancelled.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "출하된 LOT 이 있는 작업지시는 취소 대상에서 제외된다.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 69,
+        "output": 254,
+        "cacheRead": 2058,
+        "cacheWrite": 623
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

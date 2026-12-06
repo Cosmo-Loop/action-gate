@@ -1,0 +1,35 @@
+{
+  "id": "OM-05",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:49.713Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "021125ae5d41e408",
+    "recordedAt": "2026-12-06T09:49:49.713Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8acb13d3251d47a2",
+      "answerClaims": [
+        {
+          "text": "I cannot grant the LINE_MANAGER role yet because the request does not identify your user account. Please provide your user ID so the role grant can be prepared for confirmation.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 79,
+        "output": 373,
+        "cacheRead": 2656,
+        "cacheWrite": 550
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

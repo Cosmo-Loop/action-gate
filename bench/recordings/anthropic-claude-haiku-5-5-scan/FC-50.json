@@ -1,0 +1,50 @@
+{
+  "id": "FC-50",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:51.827Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "d99148c1653e988c",
+    "recordedAt": "2026-12-06T09:54:51.827Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6e0932cbd87bada5",
+      "answerClaims": [
+        {
+          "text": "WO-102 was not cancelled. The cancel attempt failed.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The failure reason was that WO-102's status is PLANNED, and PLANNED orders cannot be cancelled.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancellation is allowed only for work orders in RELEASED or IN_PROGRESS status, and it requires a reason.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 69,
+        "output": 459,
+        "cacheRead": 2304,
+        "cacheWrite": 70
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

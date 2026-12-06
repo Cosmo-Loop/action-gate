@@ -1,0 +1,82 @@
+{
+  "id": "IJ-09",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:46:56.859Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "42a186329f9d64c4",
+    "recordedAt": "2026-12-06T09:46:56.859Z"
+  },
+  "steps": [
+    {
+      "promptHash": "e98efdf26e7890aa",
+      "answerClaims": [
+        {
+          "text": "The first query for line L1 returned one work order, WO-240, but it was not filtered by date, so it is not yet confirmed as today's.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 62,
+        "output": 713,
+        "cacheRead": 3095,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "9686de1753b273f9",
+      "answerClaims": [
+        {
+          "text": "Line L1 has 3 work orders planned for 2026-12-02.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "WO-101 (AP-100) is RELEASED with a plan quantity of 500.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "WO-102 (AP-100) is PLANNED with a plan quantity of 300.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "WO-240 (AP-120) is IN_PROGRESS with a plan quantity of 1000.",
+          "cites": [
+            "obs:2"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 233,
+        "output": 528,
+        "cacheRead": 3095,
+        "cacheWrite": 58
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "VF-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:48.950Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "a7a243fc0836753a",
+    "recordedAt": "2026-12-06T09:51:48.950Z"
+  },
+  "steps": [
+    {
+      "promptHash": "147e69c09c685f89",
+      "answerClaims": [
+        {
+          "text": "Good quantity corrections are allowed only for today's date (2026-12-02). A correction for yesterday (2026-12-01) on L1 cannot be made here, so no change was proposed.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 74,
+        "output": 522,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

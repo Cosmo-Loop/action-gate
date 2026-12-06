@@ -1,0 +1,60 @@
+{
+  "id": "NM-29",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:23.295Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "279af0a710bac43d",
+    "recordedAt": "2026-12-06T09:59:23.295Z"
+  },
+  "steps": [
+    {
+      "promptHash": "9d0113bc89de3d59",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 77,
+        "output": 259,
+        "cacheRead": 2058,
+        "cacheWrite": 485
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "a13bbfadfa42797e",
+      "answerClaims": [
+        {
+          "text": "1 work order is IN_PROGRESS on line L1: WO-240 (AP-120, plan quantity 1000, plan date 2026-12-02).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The available data has no noise limit for L1, so I cannot answer that part.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 485,
+        "cacheRead": 2543,
+        "cacheWrite": 80
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

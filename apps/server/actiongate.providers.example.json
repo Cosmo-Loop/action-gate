@@ -1,0 +1,8 @@
+{
+  "_note": "Model providers (Agent tab 'Provider › model'). Copy to actiongate.providers.json (git-ignored). Never put secrets here — apiKeyEnv holds only the env variable name. Model refs are <id>::<model>. Without this file, providers are built from env (ANTHROPIC_API_KEY, OPENAI_BASE_URL).",
+  "providers": [
+    { "id": "anthropic", "kind": "anthropic", "label": "Anthropic", "apiKeyEnv": "ANTHROPIC_API_KEY", "note": "Frontier models. Role defaults follow the core ACTIONGATE_MODEL_* settings" },
+    { "id": "ollama", "kind": "openai", "label": "Local Ollama", "baseUrl": "http://localhost:11434/v1", "note": "OpenAI-compatible. Loaded models shown via /api/ps. No cost, nothing leaves the machine" }
+  ],
+  "defaults": { "agent": "anthropic::claude-opus-5-5" }
+}

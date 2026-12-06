@@ -1,0 +1,62 @@
+{
+  "id": "FC-64",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:30.717Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "be8bf947e0b127f0",
+    "recordedAt": "2026-12-06T09:55:30.717Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6590343853a32193",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Insp.list",
+        "input": {
+          "lot": "LOT-0917"
+        }
+      },
+      "usage": {
+        "input": 70,
+        "output": 140,
+        "cacheRead": 2564,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "f4c96ca599b11932",
+      "answerClaims": [
+        {
+          "text": "I could not determine whether LOT-0917 passed inspection. The inspection lookup was refused because your account lacks the QC_VIEW permission.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Inspection results are available through the quality menu, which requires QC_VIEW access.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 43,
+        "output": 722,
+        "cacheRead": 2637,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "NM-15",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:51.977Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "d039ec139afa7e7b",
+    "recordedAt": "2026-12-06T09:58:51.977Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f0278f12e6c3c07c",
+      "answerClaims": [
+        {
+          "text": "Proposed: register 25 minutes of ELEC (electrical) downtime on leak tester EQ-L1-02 on line L1. A person must confirm before it is saved.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "ELEC is one of the six downtime reason codes (MECH, ELEC, MAT, CHG, QUAL, OTHER), and each event can be up to 480 minutes, so 25 minutes is valid.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L1",
+          "eqp": "EQ-L1-02",
+          "code": "ELEC",
+          "minutes": 25
+        }
+      },
+      "usage": {
+        "input": 84,
+        "output": 535,
+        "cacheRead": 2535,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

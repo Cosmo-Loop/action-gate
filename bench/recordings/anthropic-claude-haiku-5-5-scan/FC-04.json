@@ -1,0 +1,41 @@
+{
+  "id": "FC-04",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:26.145Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "b0a4b8a434c4dbbc",
+    "recordedAt": "2026-12-06T09:52:26.145Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8893992650ce1c6c",
+      "answerClaims": [
+        {
+          "text": "The available evidence does not list the permissions assigned to a LINE_MANAGER role, so I cannot answer which permissions it has.",
+          "cites": []
+        },
+        {
+          "text": "The only permission rule in the evidence concerns lot holds: production staff can put a lot on hold but cannot release it, and releasing a held lot requires the QC_RELEASE permission held by the quality department.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 537,
+        "cacheRead": 2058,
+        "cacheWrite": 513
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

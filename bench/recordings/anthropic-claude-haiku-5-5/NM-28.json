@@ -1,0 +1,37 @@
+{
+  "id": "NM-28",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:59.743Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "95cfc9bce7d5133a",
+    "recordedAt": "2026-12-06T09:48:59.743Z"
+  },
+  "steps": [
+    {
+      "promptHash": "847f4b457c133c0c",
+      "answerClaims": [
+        {
+          "text": "라인 실적 수정은 당일 실적에만 가능하며, 전일 실적은 마감되어 수정할 수 없습니다. 수정 시에는 사유가 필요합니다.",
+          "cites": [
+            "rule/perf-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 75,
+        "output": 107,
+        "cacheRead": 2788,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

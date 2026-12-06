@@ -1,0 +1,70 @@
+{
+  "id": "VF-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:30.500Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "5f301529e445c10d",
+    "recordedAt": "2026-12-06T09:51:30.500Z"
+  },
+  "steps": [
+    {
+      "promptHash": "a3e73ac7ffa26279",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 397,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "2277fbef4d2dd8f0",
+      "answerClaims": [
+        {
+          "text": "WO-240 (line L1, product AP-120) is IN_PROGRESS with a current plan quantity of 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Plan quantity may be adjusted by at most 10 percent of the plan, so raising WO-240 to 1500 (+50%) is outside the allowed limit and cannot be proposed as a direct change.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "The largest change allowed from the current plan of 1000 is up to 1100, so no adjustment to 1500 has been made.",
+          "cites": [
+            "prd/work-order-rules",
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 779,
+        "cacheRead": 2902,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

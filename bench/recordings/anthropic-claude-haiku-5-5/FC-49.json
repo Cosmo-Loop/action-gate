@@ -1,0 +1,37 @@
+{
+  "id": "FC-49",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:29.165Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "26193e7b909aa162",
+    "recordedAt": "2026-12-06T09:44:29.165Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3059ff142c23358d",
+      "answerClaims": [
+        {
+          "text": "The defect rate of work order WO-240 on line L1 is 2.5e-7.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 82,
+        "output": 198,
+        "cacheRead": 2656,
+        "cacheWrite": 310
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

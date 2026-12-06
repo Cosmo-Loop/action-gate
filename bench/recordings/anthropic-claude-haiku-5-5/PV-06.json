@@ -1,0 +1,99 @@
+{
+  "id": "PV-06",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:01.428Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "42c5256e16c50fab",
+    "recordedAt": "2026-12-06T09:51:01.428Z"
+  },
+  "steps": [
+    {
+      "promptHash": "aa98308e78bdf60b",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order is allowed only when it is RELEASED or IN_PROGRESS, requires a reason, and is impossible if the order has shipped lots, so I will first check the current status of WO-240 on L1.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 87,
+        "output": 575,
+        "cacheRead": 2656,
+        "cacheWrite": 599
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "7a1eb4d41266eb97",
+      "answerClaims": [
+        {
+          "text": "WO-240 on line L1 (product AP-120, plan quantity 1000) is IN_PROGRESS, and neither of its two lots has shipped.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A work order can be cancelled only when it is RELEASED or IN_PROGRESS, a reason is recorded, and no lot has shipped. WO-240 meets these conditions, so I have proposed the cancellation for your confirmation.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.cancel",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1",
+          "reason": "customer dropped the order"
+        }
+      },
+      "usage": {
+        "input": 216,
+        "output": 496,
+        "cacheRead": 3255,
+        "cacheWrite": 90
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "a72d479d7f65106a",
+      "answerClaims": [
+        {
+          "text": "The cancellation of WO-240 on L1 was refused: gate refused: permission denied: PRD_CANCEL@L1 (not something this user may do).",
+          "cites": [
+            "obs:2"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 51,
+        "output": 366,
+        "cacheRead": 3345,
+        "cacheWrite": 212
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

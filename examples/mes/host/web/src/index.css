@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* A plain business-application look — deliberately not the Studio's dark console. The host is the customer's app; ActionGate is a layer in it. */
+@theme {
+  --color-paper: #f6f7f9;
+  --color-card: #ffffff;
+  --color-line: #e3e6eb;
+  --color-ink: #1f2430;
+  --color-muted: #6b7280;
+  --color-dim: #9aa1ad;
+  --color-brand: #2b5fd9;
+  --color-brand-soft: #e8efff;
+  --color-ok: #1f9d55;
+  --color-ok-soft: #e6f6ec;
+  --color-warn: #c47a00;
+  --color-warn-soft: #fff4dc;
+  --color-deny: #c93838;
+  --color-deny-soft: #fde8e8;
+  --color-gate: #6d4fc2;
+  --color-gate-soft: #efe9ff;
+  --font-sans: 'Inter', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+}
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+button:not(:disabled), select, [role='button'] { cursor: pointer; }
+body { @apply bg-paper text-ink antialiased; font-family: var(--font-sans); font-size: 13px; }
+.mono { font-family: var(--font-mono); }
+table { border-collapse: collapse; }
+th { @apply text-left text-[11px] uppercase tracking-wide text-muted font-medium px-3 py-2 border-b border-line bg-paper; }
+td { @apply px-3 py-1.5 border-b border-line align-top; }
+tr.selected td { @apply bg-brand-soft; }

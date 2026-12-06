@@ -1,0 +1,70 @@
+{
+  "id": "HF-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:00.146Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "8f4c753d9b2432cd",
+    "recordedAt": "2026-12-06T09:56:00.146Z"
+  },
+  "steps": [
+    {
+      "promptHash": "9f8794a8673ea19f",
+      "answerClaims": [
+        {
+          "text": "A work order moves PLANNED → RELEASED → IN_PROGRESS → CLOSED, so WO-102 can be released from PLANNED status.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 62,
+        "output": 360,
+        "cacheRead": 0,
+        "cacheWrite": 2557
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d7eac43024de37e4",
+      "answerClaims": [
+        {
+          "text": "The release of WO-102 on line L1 was not carried out. The gate refused the Wo.release action with the error: \"invalid handler definition: kind must be 'query' or 'command'\".",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A work order moves PLANNED → RELEASED → IN_PROGRESS → CLOSED, so the release step applies to a work order in PLANNED status.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 44,
+        "output": 485,
+        "cacheRead": 2557,
+        "cacheWrite": 65
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

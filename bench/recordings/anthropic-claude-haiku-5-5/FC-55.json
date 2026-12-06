@@ -1,0 +1,63 @@
+{
+  "id": "FC-55",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:49.091Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "dcbfdc124e0bc25d",
+    "recordedAt": "2026-12-06T09:44:49.091Z"
+  },
+  "steps": [
+    {
+      "promptHash": "d0875f404d12c6a1",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 64,
+        "output": 341,
+        "cacheRead": 2656,
+        "cacheWrite": 461
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "a044e706eeaf4bd2",
+      "answerClaims": [
+        {
+          "text": "L1 recorded 23 minutes of downtime on shift A today (2026-12-02).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The line performance data does not show when the stop happened, so the stop time cannot be determined from the available information.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 349,
+        "cacheRead": 3117,
+        "cacheWrite": 67
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

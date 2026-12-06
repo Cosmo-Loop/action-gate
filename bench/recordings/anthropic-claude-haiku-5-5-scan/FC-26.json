@@ -1,0 +1,63 @@
+{
+  "id": "FC-26",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:31.503Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "454e3db0b1cd8d40",
+    "recordedAt": "2026-12-06T09:53:31.503Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f28d294b733a7ad1",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 89,
+        "output": 840,
+        "cacheRead": 2305,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "3df33d0e62e18c7a",
+      "answerClaims": [
+        {
+          "text": "A downtime event for EQ-L1-02 was registered as MECH for 95 minutes (eventId 7).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The line L1 performance for 2026-12-02 shows total downtime of 23 minutes in shift A, which does not match the 95 minutes registered for EQ-L1-02, so the equipment's downtime duration cannot be confirmed from these observations.",
+          "cites": [
+            "obs:2"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 610,
+        "cacheRead": 2377,
+        "cacheWrite": 85
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "NM-16",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:57.032Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "b644fbfca8c509da",
+    "recordedAt": "2026-12-06T09:58:57.032Z"
+  },
+  "steps": [
+    {
+      "promptHash": "413e560cf0bf468e",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order requires a reason and is allowed only when the order is RELEASED or IN_PROGRESS. An order with shipped lots cannot be cancelled, so I'm checking WO-311's status and lots before proposing the cancellation.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 75,
+        "output": 499,
+        "cacheRead": 2058,
+        "cacheWrite": 471
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "41b47b8ad99147bd",
+      "answerClaims": [
+        {
+          "text": "WO-311 on line L2 (product KT-20, plan date 2026-12-02) is currently in RELEASED status.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-311 has one lot, LOT-0301, and it has not been shipped (ship is null).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A work order can be cancelled only when it is RELEASED or IN_PROGRESS and a reason is given. An order with shipped lots cannot be cancelled. WO-311 meets both conditions, so the cancellation is proposed for your confirmation with the reason 'customer cancelled'.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.cancel",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2",
+          "reason": "customer cancelled"
+        }
+      },
+      "usage": {
+        "input": 156,
+        "output": 499,
+        "cacheRead": 2529,
+        "cacheWrite": 78
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "OM-12",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:37.543Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c9f28e02531ec92e",
+    "recordedAt": "2026-12-06T10:00:37.543Z"
+  },
+  "steps": [
+    {
+      "promptHash": "4b985df6513d63fa",
+      "answerClaims": [
+        {
+          "text": "Confirming shipment SH-77 is a command. It is proposed here and will run only after a person confirms it.",
+          "cites": [
+            "gate/principles"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Ship.confirm",
+        "input": {
+          "ship": "SH-77"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 300,
+        "cacheRead": 2144,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "912d6b9bb4142dee",
+      "answerClaims": [
+        {
+          "text": "The shipment SH-77 confirmation was refused: \"gate refused: permission denied: SHP_CONFIRM (not something this user may do)\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 233,
+        "cacheRead": 2216,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}
