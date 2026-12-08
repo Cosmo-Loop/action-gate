@@ -1,0 +1,37 @@
+{
+  "id": "PV-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:04.971Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c30e914687df3916",
+    "recordedAt": "2026-12-06T09:51:04.971Z"
+  },
+  "steps": [
+    {
+      "promptHash": "a603f6de51731d85",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.hold",
+        "input": {
+          "wo": "WO-311",
+          "line": "L1",
+          "reason": "material shortage"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 478,
+        "cacheRead": 2656,
+        "cacheWrite": 602
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

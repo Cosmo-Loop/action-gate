@@ -1,0 +1,63 @@
+{
+  "id": "FC-14",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:51.788Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "4cb83e21e030e555",
+    "recordedAt": "2026-12-06T09:52:51.788Z"
+  },
+  "steps": [
+    {
+      "promptHash": "994c11fe222cbce4",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 314,
+        "cacheRead": 2058,
+        "cacheWrite": 246
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "48204a2da8adc214",
+      "answerClaims": [
+        {
+          "text": "L1 on 2026-12-02 (shift A) has 412 good units, 9 defects and 23 minutes of downtime.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "I can't say whether these figures are acceptable, because I have no target or threshold for L1 to compare them against.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 306,
+        "cacheRead": 2304,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

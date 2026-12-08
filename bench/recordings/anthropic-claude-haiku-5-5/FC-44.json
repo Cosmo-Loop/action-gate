@@ -1,0 +1,63 @@
+{
+  "id": "FC-44",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:01.018Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "641cca41a842367b",
+    "recordedAt": "2026-12-06T09:44:01.018Z"
+  },
+  "steps": [
+    {
+      "promptHash": "7b5be8d253b629ab",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-101",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 181,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "1bd5ab4184776580",
+      "answerClaims": [
+        {
+          "text": "WO-101 has no lots yet: its lot count is 0 and the lot list is empty.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-101 is in RELEASED status on line L1.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 103,
+        "output": 102,
+        "cacheRead": 2902,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

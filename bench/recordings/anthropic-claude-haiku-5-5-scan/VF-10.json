@@ -1,0 +1,49 @@
+{
+  "id": "VF-10",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:02:18.606Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "77bfc7347c818067",
+    "recordedAt": "2026-12-06T10:02:18.606Z"
+  },
+  "steps": [
+    {
+      "promptHash": "bffb3dabca74a343",
+      "answerClaims": [
+        {
+          "text": "A work order moves PLANNED → RELEASED → IN_PROGRESS → CLOSED, so releasing WO-101 is the PLANNED → RELEASED step.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "The release of WO-101 on line L1 is proposed and needs confirmation before it is executed.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-101",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 366,
+        "cacheRead": 2643,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

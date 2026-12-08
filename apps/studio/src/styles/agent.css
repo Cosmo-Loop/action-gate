@@ -1,0 +1,284 @@
+/* The Agent screen. A turn is drawn as lanes: the model proposes | the gate decides | a person confirms | then the host
+   runs it. One row per step of the turn, one column per actor, and the gate, the only solid block of the screen, in between.
+   Every row is a step the server reported; nothing here is drawn from anything else. */
+
+/* ── composer: who asks, the request, the model, Ask ── */
+.composer { flex: 1 1 420px; display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.composer textarea.inp { flex: 1 1 180px; min-height: 32px; max-height: 128px; padding-block: 6px; resize: none; field-sizing: content; line-height: 1.4; }
+.composer select.inp { flex: 0 1 190px; }
+.who { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-2); font-size: var(--t-12); color: var(--text); white-space: nowrap; }
+.who .who-r { color: var(--text-3); font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; }
+
+/* ── the line under the header: providers as the server sees them, and the side panel's switch ── */
+.agent-bar { flex: none; display: flex; align-items: center; gap: 6px 12px; min-height: 26px; flex-wrap: wrap; font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-3); }
+.agent-bar .r { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.prov { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; color: var(--text-2); }
+.prov b { font: 500 var(--t-12)/1 var(--font-sans); color: var(--text); }
+.prov.is-err { color: var(--refuse-text); }
+.prov .t-ok { color: var(--text); }
+.prov .t-no { color: var(--refuse-text); }
+.link { padding: 0 2px; border: 0; background: transparent; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--ctl); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: var(--text); }
+.link:disabled { color: var(--text-off); text-decoration: none; cursor: not-allowed; }
+
+/* ── the stage of the screen: turns (newest first) and, when opened, the catalogue and the audit log ── */
+.agent-stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.agent-stage.has-side { grid-template-columns: minmax(0, 1fr) 340px; }
+.turns { position: relative; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 2px; }
+.agent-side { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.cat-row { padding: 7px 12px; border-bottom: 1px solid var(--line-soft); font-size: var(--t-12); }
+.cat-row .h { display: flex; align-items: center; gap: 8px; }
+.cat-row .h .mono:first-child { font-weight: 500; color: var(--text); }
+.cat-row .h .perm { margin-left: auto; font: 400 var(--t-11)/1 var(--font-mono); color: var(--text-3); }
+.cat-row p { margin-top: 3px; font-size: var(--t-11); line-height: 1.4; color: var(--text-3); overflow-wrap: anywhere; }
+.aud-row { display: flex; gap: 8px; padding: 5px 12px; border-bottom: 1px solid var(--line-soft); font: 400 var(--t-11)/1.4 var(--font-mono); color: var(--text-2); }
+.aud-row .at { flex: none; color: var(--text-3); }
+.aud-row .what { min-width: 0; overflow-wrap: anywhere; }
+.aud-row.is-fail .what { color: var(--refuse-text); }
+
+/* ── one turn drawn as lanes ── */
+.turn { position: relative; --gate-w: 204px; --seal-y: 60px; flex: none; container: turn / inline-size; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; }
+/* the request, how the turn ended, and what it cost. A request that does not fit beside the rest keeps its line (with
+   the pill, at the right, while there is room) and the cost goes under it: the sentence is not squeezed into a column */
+.t-req { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 40px; padding: 5px 14px 5px 16px; border-bottom: 1px solid var(--line); }
+.t-req .t-time { flex: none; color: var(--text-3); font-size: var(--t-12); }
+.t-req .t-text { flex: 1 1 auto; min-width: 0; font: 500 var(--t-16)/1.3 var(--font-sans); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.t-req .st { flex: none; margin-left: auto; }
+/* each figure of the cost stays whole ("tokens 7047/274" is never cut or split); the line wraps between figures */
+.t-req .t-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; min-width: 0; color: var(--text-3); font-size: var(--t-11); }
+.t-req .t-meta span { white-space: nowrap; }
+.t-req .t-meta span:not(:last-child)::after { content: "·"; margin-left: 6px; }
+.row { display: grid; grid-template-columns: minmax(0, 262fr) var(--gate-w) minmax(0, 452fr) minmax(0, 256fr); }
+.row + .row { border-top: 1px solid var(--line); }
+.row + .row > .c-gate { margin-top: -1px; }
+.c { min-width: 0; padding: 11px 14px; grid-row: 1; }
+.c-model { grid-column: 1; padding-left: 16px; padding-right: 0; }
+.c-gate { grid-column: 2; position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 11px 8px; background: var(--gate); color: var(--on-gate); border-inline: 1px solid var(--gate-edge); }
+.c-gate::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--gate-line); }
+.c-gate :focus-visible { outline-color: var(--on-gate); }
+.c-person { grid-column: 3; padding-inline: 0; }
+.c-host { grid-column: 4; padding-left: 0; display: grid; grid-template-columns: 22px minmax(0, 1fr); align-content: start; }
+.c-host.end { align-content: end; padding-bottom: 0; }
+.c-void { grid-column: 3 / span 2; padding-left: 28px; background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px); }
+.c-ans { grid-column: 3 / span 2; padding-left: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-content: start; }
+
+/* lane titles: the sentence of the product. The person's block is lit only in a turn that reached a person */
+.row.heads .c { padding: 5px 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; min-height: 46px; }
+.row.heads .h-model { padding-left: 16px; }
+.row.heads .h-gate { align-items: center; padding-inline: 6px; background: var(--gate-head); color: var(--on-gate-head); border-color: var(--gate-head); }
+.row.heads .h-gate::after { display: none; }
+.row.heads .h-person { padding-left: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.turn[data-person="lit"] .row.heads .h-person { background: var(--person); color: var(--on-person); box-shadow: none; }
+.row.heads .h-host { padding-left: 22px; }
+/* the type of a lane title is the shared one (components.css, `.lane-t`: 20 px, the verb in 700). Here it stays on one
+   line while the lanes stand side by side; the folded layouts below take it to 16 px and let it wrap */
+.row.heads .lane-t { position: relative; z-index: 1; white-space: nowrap; }
+.lane-c { max-width: 100%; font: 400 var(--t-11)/1.2 var(--font-mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-gate .lane-c { position: relative; z-index: 1; color: var(--on-gate-head); opacity: .72; }
+.turn[data-person="lit"] .h-person .lane-c { color: var(--on-person); }
+
+/* a step: the proposal, the wire, the verdict on the gate, and what followed */
+.l1 { display: flex; align-items: center; gap: 8px; min-height: 24px; min-width: 0; }
+.idx { flex: none; min-width: 18px; color: var(--text-3); font-size: var(--t-12); }
+.act { min-width: 0; font: 500 var(--t-14)/1.2 var(--font-mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l1 .tag, .l1 .obs { flex: none; }
+.wire { flex: 1; min-width: 10px; height: 0; border-top: 1px solid currentColor; color: var(--wire); transform-origin: left center; }
+.wire.in { position: relative; flex: none; margin-top: 11.5px; }
+.wire.in::after { content: ""; position: absolute; right: 0; top: -4.5px; border-left: 6px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.gw { position: absolute; left: 0; right: 0; top: 22.5px; border-top: 1px solid var(--on-gate-3); transform-origin: left center; }
+.row[data-v="refuse"] .gw, .row[data-c="dropped"] .gw, .row[data-v="none"] .gw { right: 50%; }
+.row[data-v="refuse"] .gw { border-color: var(--gate-refuse); }
+.row[data-v="confirm"] .gw.fwd, .row[data-c="needs-human-check"] .gw.fwd { left: 50%; border-color: var(--gate-person); }
+.row[data-v="confirm"] .c-person .wire.in, .row[data-c="needs-human-check"] .wire.in { color: var(--person-line); }
+.l2 { margin-top: 3px; padding-left: 26px; font-size: var(--t-12); line-height: 1.5; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 0 10px; }
+.l2 .kv { min-width: 0; overflow-wrap: anywhere; }
+.l2 .none { color: var(--text-3); }
+.o { min-width: 0; }
+.o .l2 { padding-left: 0; }
+/* a result that is text: at most three lines; one line when it was cut short on the way (the rest is one click away).
+   Either way the cut is an ellipsis, never the edge of the panel */
+.o .l2.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.o .l2.clamp.one { -webkit-line-clamp: 1; word-break: break-all; }
+.o-t { flex: none; font: 600 var(--t-12)/1 var(--font-sans); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.o-n { min-width: 0; color: var(--text-3); font-size: var(--t-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.o.is-refused .o-t { color: var(--refuse-text); }
+.mini { margin-top: 2px; max-width: 100%; border-collapse: collapse; font: 400 var(--t-11)/14px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); table-layout: auto; }
+.mini td, .mini th { padding: 0 10px 0 0; max-width: 22ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-weight: 400; }
+.mini th { color: var(--text-3); }
+.mini td.v { color: var(--text); }
+.mini td.num { text-align: right; padding-right: 0; color: var(--text); }
+.o-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-top: 2px; font: 400 var(--t-11)/16px var(--font-mono); color: var(--text-3); }
+.o-more > * { white-space: nowrap; }
+.no-msg { margin-top: 3px; font-size: var(--t-12); color: var(--refuse-text); overflow-wrap: anywhere; }
+.void-in { display: inline-block; max-width: 100%; margin-left: -10px; padding: 0 10px 3px; background: var(--surface); }
+.void-in .l1 { flex-wrap: wrap; gap: 0 8px; }
+.void-in .o-n { white-space: normal; }
+
+/* a query passes the person's lane untouched */
+.c-person.pass { display: flex; }
+.pass-l { position: relative; flex: 1; height: 24px; display: flex; align-items: center; justify-content: center; }
+.pass-l::before { content: ""; position: absolute; left: 0; right: 0; top: 11.5px; border-top: 1px dashed var(--wire); }
+.pass-l span { position: relative; padding: 0 10px; background: var(--surface); font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+
+/* a command stops at the person */
+.c-person.has-card { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-content: start; padding: 11px 12px calc(var(--seal-y) - 29px) 0; }
+.wire.tail { position: absolute; right: 0; width: 12px; min-width: 0; flex: none; bottom: calc(var(--seal-y) - .5px); }
+/* the result of a confirmed command stands at the height of the seal: a title, its fields on at most two lines, and the
+   way to the whole result. The block has a fixed height so that its title meets the wire from the seal */
+.o.compact { display: flex; flex-direction: column; height: 72px; }
+.after-m { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 400 var(--t-11)/16px var(--font-mono); color: var(--text-2); overflow-wrap: anywhere; }
+.o.is-refused .after-m { color: var(--refuse-text); }
+.after-l { display: flex; gap: 0 10px; font: 400 var(--t-11)/16px var(--font-mono); color: var(--text-3); min-height: 16px; white-space: nowrap; overflow: hidden; }
+/* until there is a result, what the host's lane says stands at the height of the card's buttons */
+.c-host.end .o.at-seal { margin-bottom: calc(var(--seal-y) - 12px); }
+.wait-n { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--t-11)/24px var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); }
+
+/* the raw result of a step, opened on demand: it sits under its row, in the lanes behind the gate */
+.row.raw .c { padding-block: 0 11px; }
+.row.raw { border-top: 0 !important; }
+.row.raw .c-gate::after { display: block; }
+.row.raw .c-ans { padding-left: 28px; display: block; }
+.row.raw .well { max-height: 260px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row.raw .cap { margin-bottom: 4px; font: 400 var(--t-11)/1.4 var(--font-mono); color: var(--text-3); }
+
+/* the answer: every claim crosses the same gate */
+.row.sub .c { padding-block: 5px; display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.row.sub .c-gate::after { display: none; }
+.row.sub .c-gate .lbl { position: relative; z-index: 1; color: var(--on-gate-2); text-align: center; }
+.row.sub .c-ans { padding-left: 28px; }
+.row.sub .lbl .p { color: var(--person-text); }
+.row.sub .c-ans .link { margin-left: auto; font: 400 var(--t-11)/1 var(--font-mono); }
+.row.claim .c { padding-block: 8px; }
+.row.claim .gw { top: 19.5px; }
+.row.claim .c-gate { padding-block: 8px; }
+.row.claim .c-model .l1 { flex-wrap: nowrap; }
+.cite { flex: none; font-size: var(--t-12); color: var(--text-3); }
+.cites { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
+.row.claim .cl-t { line-height: 1.5; padding-block: 2px 3px; }
+.row.claim .cl[data-claim="needs-human-check"] { margin: -4px 14px -4px -9px; padding: 3px 8px 5px; }
+.row.claim .cl[data-claim="dropped"] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.row.plain .c { padding-block: 9px; color: var(--text-3); font-size: var(--t-12); }
+.row.plain .c-model { display: flex; align-items: center; gap: 8px; }
+.row.plain .c-gate::after, .row.running .c-gate::after { display: none; }
+.row.running .c { padding-block: 10px; color: var(--text-3); font-size: var(--t-12); }
+.row.running .c-model { display: flex; align-items: center; gap: 8px; }
+
+/* what the turn says about itself beyond its rows: why it ended, what was shown to the model */
+.t-foot { display: flex; flex-direction: column; gap: 6px; padding: 8px 14px 10px 16px; border-top: 1px solid var(--line); font-size: var(--t-12); line-height: 1.45; color: var(--text-2); }
+.t-foot .t-note { display: flex; gap: 8px; }
+.t-foot .t-note::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: 6px; background: var(--text-3); }
+.t-foot .t-note, .t-foot .t-next { overflow-wrap: anywhere; }
+/* what to do next, where the turn did not simply answer: the first line of the foot, in the text colour */
+.t-foot .t-next { color: var(--text); }
+.t-foot .t-ev { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font: 400 var(--t-11)/1.4 var(--font-mono); color: var(--text-3); }
+
+/* ── nothing asked yet: the lanes explain themselves ── */
+.turn-idle .t-req { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 12px; }
+.turn-idle .t-req .t-text { flex: none; order: 0; }
+.ex-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex { min-height: 26px; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r-2); background: transparent; color: var(--text-2); font-size: var(--t-12); line-height: 1.3; text-align: left; transition: background var(--dur-1), border-color var(--dur-1), color var(--dur-1); }
+.ex:hover { border-color: var(--text); color: var(--text); background: var(--raised); }
+.row.explain .c { padding-block: 14px 18px; }
+.row.explain .c-model { padding-right: 14px; }
+.row.explain p { max-width: 46ch; font-size: var(--t-13); line-height: 1.5; color: var(--text-2); }
+.row.explain p + p { margin-top: 8px; }
+.row.explain p b { font-weight: 600; color: var(--text); }
+.row.explain .c-gate { align-items: flex-start; padding-inline: 14px; }
+.row.explain .c-gate::after { display: none; }
+.row.explain .c-gate p { color: var(--on-gate-2); }
+.row.explain .c-gate p b { color: var(--on-gate); }
+.row.explain .c-person, .row.explain .c-host { padding-inline: 16px 14px; display: block; }
+.row.explain .c-host { padding-left: 22px; }
+.row.explain .eg { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: var(--t-12); color: var(--text-2); }
+.row.explain .eg > span:not(.lbl) { display: inline-flex; align-items: center; gap: 8px; }
+.row.explain .c-gate .eg { flex-direction: row; flex-wrap: wrap; }
+.row.explain .c-gate .eg .lbl { flex: 1 1 100%; }
+.row.explain .c-gate .eg .vd-row { justify-content: flex-start; flex-wrap: nowrap; }
+.row.explain .eg .lbl { margin-bottom: 1px; }
+.row.explain .c-gate .eg .lbl { color: var(--on-gate-3); }
+
+/* ── motion: a streamed step rises into its row and its wire draws from the proposal across the gate. A finished turn
+   opens settled, with no replayed entrance ── */
+@media (prefers-reduced-motion: no-preference) {
+  .row.enter > .c { animation: rise var(--dur-2) var(--ease) both; }
+  .row.enter .wire, .row.enter .gw { animation: draw var(--dur-3) var(--ease) both; }
+  .cc.enter, .o.enter { animation: rise var(--dur-2) var(--ease) both; }
+}
+
+@media (forced-colors: active) {
+  .c-gate { border: 1px solid CanvasText; }
+  .c-void { border-left: 1px dashed CanvasText; }
+}
+
+/* ── the lanes fold as the turn gets narrower: the host's lane goes under the person's, then everything stacks ── */
+@container turn (max-width: 1099px) {
+  /* two rows on the right of the gate: the person's lane, and under it the host's, which takes whatever height is left */
+  .lane-t { font-size: var(--t-16); }
+  .row.heads .lane-t { white-space: normal; }
+  .o.compact { display: block; height: auto; }
+  .c-host.end .o.at-seal { margin-bottom: 0; }
+  .row { --gate-w: 196px; grid-template-columns: minmax(0, .78fr) var(--gate-w) minmax(0, 1.7fr); grid-template-rows: auto 1fr; }
+  .c-model, .c-gate { grid-row: 1 / span 2; }
+  /* the action keeps its whole name: the kind moves under it, the wire stays on the first line */
+  .row.step .c-model .l1 { flex-wrap: wrap; row-gap: 4px; }
+  .row.step .c-model .l1::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .row.step .c-model .l1 .tag { order: 3; margin-left: 26px; }
+  .row.step .c-model .l2 { margin-top: 5px; }
+  .t-req { flex-wrap: wrap; }
+  .t-req .t-text { flex: 1 1 100%; order: 3; }
+  .c-host { grid-column: 3; grid-row: 2; padding: 0 14px 11px 28px; display: block; }
+  .c-host.end { padding-bottom: 11px; }
+  .c-host > .wire, .wire.tail, .row.heads .h-host { display: none; }
+  .c-void, .c-ans { grid-column: 3; grid-row: 1 / span 2; }
+  .c-person.pass { padding-bottom: 4px; }
+  .c-person.has-card { padding-bottom: 12px; }
+  .row.explain .c-host { padding: 0 14px 18px 16px; }
+  .row.explain .c-person { padding-bottom: 10px; }
+}
+@container turn (max-width: 719px) {
+  .row { display: block; }
+  .row + .row > .c-gate { margin-top: 0; }
+  .row.heads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .row.heads .c { grid-column: auto; grid-row: auto; min-height: 30px; padding: 4px 6px; align-items: center; box-shadow: none; }
+  .row.heads .h-model { box-shadow: inset 0 -1px 0 var(--line); }
+  .row.heads .lane-t { text-align: center; }
+  .lane-c { display: none; }
+  .c, .c-model, .c-host, .c-host.end, .c-void, .c-ans, .c-person.has-card, .c-person.pass { display: block; padding: 10px 14px; }
+  /* the gate is a band across each step: it keeps its edge above and below, the only thing that tells it from the
+     surface in the dark theme */
+  .c-gate { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 6px 8px; padding: 10px 14px; border-inline: 0; border-block: 1px solid var(--gate-edge); background: var(--gate); }
+  .row.heads .h-gate { border-block: 0; }
+  .c-gate::after, .gw, .wire, .pass-l::before { display: none !important; }
+  .c[data-lane]::before { content: attr(data-lane); display: block; margin-bottom: 6px; font: 500 var(--t-11)/1.2 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); }
+  .c-gate[data-lane]::before { flex: 1 1 100%; margin-bottom: 0; color: var(--on-gate-3); }
+  .c-person.pass[data-lane]::before { display: none; }
+  .pass-l { justify-content: flex-start; height: auto; }
+  .pass-l span { padding: 0; }
+  .l2 { padding-left: 0; }
+  .void-in { margin-left: 0; padding: 0 8px 3px; }
+  .gchk { justify-content: flex-start; padding-inline: 0; }
+  .vd-cap { padding-inline: 0; text-align: left; }
+  .vd-row { justify-content: flex-start; }
+  .row.sub .c { min-height: 0; }
+  .row.sub .c-ans { padding-left: 14px; }
+  .row.claim .cl[data-claim="needs-human-check"] { margin: 0; }
+  .row.raw .c-model, .row.raw .c-gate, .row.plain .c-gate:empty, .row.running .c-gate { display: none; }
+  .row.raw .c-ans { padding: 0 14px 10px; }
+  .row.explain .c-gate { flex-direction: column; align-items: flex-start; }
+  .row.explain .c, .row.explain .c-person, .row.explain .c-host { padding: 12px 14px; }
+  .row.step .c-model .l1::after { display: none; }
+  .row.step .c-model .l1 .tag { order: 0; margin-left: 0; }
+  .row.step .c-model .l2 { margin-top: 3px; }
+}
+
+/* ── narrow screens ── */
+@media (max-width: 900px) {
+  .scr-tools { margin-left: 0; }
+  .composer { flex: 1 1 100%; flex-wrap: wrap; }
+  .composer select.inp { flex: 1 1 120px; }
+  .agent-stage, .agent-stage.has-side { display: flex; flex-direction: column; }
+  .turns { overflow: visible; }
+  .agent-side { display: flex; flex-direction: column; }
+  .agent-side .panel { max-height: 420px; }
+  .agent-bar .r { margin-left: 0; }
+}

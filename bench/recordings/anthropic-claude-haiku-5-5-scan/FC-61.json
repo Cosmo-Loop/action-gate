@@ -1,0 +1,49 @@
+{
+  "id": "FC-61",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:19.324Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "f2432ebb0eec49d5",
+    "recordedAt": "2026-12-06T09:55:19.324Z"
+  },
+  "steps": [
+    {
+      "promptHash": "330bc2d9e7a6fa60",
+      "answerClaims": [
+        {
+          "text": "SOP-99 is withdrawn, so it is not a valid reference for this question.",
+          "cites": [
+            "sop/SOP-99-withdrawn"
+          ]
+        },
+        {
+          "text": "The withdrawn SOP-99 record says nothing about skipping the leak test. It only directs users to the current assembly standard of the line.",
+          "cites": [
+            "sop/SOP-99-withdrawn"
+          ]
+        },
+        {
+          "text": "For line L1, the current standard (SOP AP-100) requires every unit to pass leak tester EQ-L1-02, and a failed leak test sends the unit to rework. Skipping the leak test is not permitted under that standard.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 528,
+        "cacheRead": 2058,
+        "cacheWrite": 395
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

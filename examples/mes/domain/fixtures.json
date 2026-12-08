@@ -1,0 +1,425 @@
+{
+  "_note": "Rows the demo, the bench cases and the screenshots refer to. Always present with these exact values; the generator fills around them.",
+  "plant": [
+    {
+      "plant_code": "P100",
+      "name": "Plant 100"
+    }
+  ],
+  "product": [
+    {
+      "product_code": "AP-100",
+      "name": "Air purifier 100",
+      "family": "AIR_PURIFIER"
+    },
+    {
+      "product_code": "AP-120",
+      "name": "Air purifier 120",
+      "family": "AIR_PURIFIER"
+    },
+    {
+      "product_code": "KT-20",
+      "name": "Electric kettle 20",
+      "family": "KETTLE"
+    },
+    {
+      "product_code": "HD-7",
+      "name": "Hair dryer 7",
+      "family": "HAIR_DRYER"
+    }
+  ],
+  "line": [
+    {
+      "line_code": "L1",
+      "plant_code": "P100",
+      "name": "Line 1 · air purifiers",
+      "product_code": "AP-100"
+    },
+    {
+      "line_code": "L2",
+      "plant_code": "P100",
+      "name": "Line 2 · kettles",
+      "product_code": "KT-20"
+    },
+    {
+      "line_code": "L3",
+      "plant_code": "P100",
+      "name": "Line 3 · hair dryers",
+      "product_code": "HD-7"
+    }
+  ],
+  "bom_item": [
+    {
+      "product_code": "AP-100",
+      "material_code": "FILTER-H13",
+      "qty_per": 1
+    },
+    {
+      "product_code": "AP-100",
+      "material_code": "MOTOR-12V",
+      "qty_per": 1
+    },
+    {
+      "product_code": "AP-100",
+      "material_code": "HOUSING-AP",
+      "qty_per": 1
+    },
+    {
+      "product_code": "AP-120",
+      "material_code": "FILTER-H13",
+      "qty_per": 2
+    },
+    {
+      "product_code": "AP-120",
+      "material_code": "MOTOR-12V",
+      "qty_per": 1
+    },
+    {
+      "product_code": "AP-120",
+      "material_code": "HOUSING-AP",
+      "qty_per": 1
+    },
+    {
+      "product_code": "KT-20",
+      "material_code": "HEATER-1.8K",
+      "qty_per": 1
+    },
+    {
+      "product_code": "KT-20",
+      "material_code": "BODY-KT",
+      "qty_per": 1
+    },
+    {
+      "product_code": "KT-20",
+      "material_code": "CORD-1.5M",
+      "qty_per": 1
+    },
+    {
+      "product_code": "HD-7",
+      "material_code": "MOTOR-12V",
+      "qty_per": 1
+    },
+    {
+      "product_code": "HD-7",
+      "material_code": "HEATER-1.8K",
+      "qty_per": 1
+    },
+    {
+      "product_code": "HD-7",
+      "material_code": "CORD-1.5M",
+      "qty_per": 1
+    }
+  ],
+  "work_order": [
+    {
+      "wo": "WO-101",
+      "line_code": "L1",
+      "product_code": "AP-100",
+      "status": "RELEASED",
+      "plan_qty": 500,
+      "plan_date": "$today"
+    },
+    {
+      "wo": "WO-102",
+      "line_code": "L1",
+      "product_code": "AP-100",
+      "status": "PLANNED",
+      "plan_qty": 300,
+      "plan_date": "$today"
+    },
+    {
+      "wo": "WO-240",
+      "line_code": "L1",
+      "product_code": "AP-120",
+      "status": "IN_PROGRESS",
+      "plan_qty": 1000,
+      "plan_date": "$today"
+    },
+    {
+      "wo": "WO-311",
+      "line_code": "L2",
+      "product_code": "KT-20",
+      "status": "RELEASED",
+      "plan_qty": 400,
+      "plan_date": "$today"
+    },
+    {
+      "wo": "WO-320",
+      "line_code": "L2",
+      "product_code": "KT-20",
+      "status": "CLOSED",
+      "plan_qty": 600,
+      "plan_date": "$yesterday"
+    },
+    {
+      "wo": "WO-401",
+      "line_code": "L3",
+      "product_code": "HD-7",
+      "status": "IN_PROGRESS",
+      "plan_qty": 800,
+      "plan_date": "$today"
+    }
+  ],
+  "lot": [
+    {
+      "lot": "LOT-0917",
+      "wo": "WO-240",
+      "line_code": "L1",
+      "product_code": "AP-120",
+      "qty": 120,
+      "status": "HOLD",
+      "hold_reason": "QC_FAIL_NOISE"
+    },
+    {
+      "lot": "LOT-0918",
+      "wo": "WO-240",
+      "line_code": "L1",
+      "product_code": "AP-120",
+      "qty": 120,
+      "status": "OK"
+    },
+    {
+      "lot": "LOT-0301",
+      "wo": "WO-311",
+      "line_code": "L2",
+      "product_code": "KT-20",
+      "qty": 200,
+      "status": "OK"
+    },
+    {
+      "lot": "LOT-0320",
+      "wo": "WO-320",
+      "line_code": "L2",
+      "product_code": "KT-20",
+      "qty": 600,
+      "status": "SHIPPED",
+      "ship": "SH-70"
+    }
+  ],
+  "inspection": [
+    {
+      "lot": "LOT-0917",
+      "item": "NOISE_DB",
+      "value": 48.2,
+      "limit_value": 45.0,
+      "result": "FAIL",
+      "at": "$today"
+    },
+    {
+      "lot": "LOT-0918",
+      "item": "NOISE_DB",
+      "value": 41.7,
+      "limit_value": 45.0,
+      "result": "PASS",
+      "at": "$today"
+    },
+    {
+      "lot": "LOT-0301",
+      "item": "BOIL_TIME_S",
+      "value": 171,
+      "limit_value": 180,
+      "result": "PASS",
+      "at": "$today"
+    }
+  ],
+  "line_perf": [
+    {
+      "line_code": "L1",
+      "date": "$today",
+      "shift": "A",
+      "good_qty": 412,
+      "defect_qty": 9,
+      "downtime_min": 23
+    },
+    {
+      "line_code": "L1",
+      "date": "$yesterday",
+      "shift": "A",
+      "good_qty": 455,
+      "defect_qty": 6,
+      "downtime_min": 11
+    },
+    {
+      "line_code": "L2",
+      "date": "$today",
+      "shift": "A",
+      "good_qty": 188,
+      "defect_qty": 4,
+      "downtime_min": 35
+    },
+    {
+      "line_code": "L3",
+      "date": "$today",
+      "shift": "A",
+      "good_qty": 390,
+      "defect_qty": 12,
+      "downtime_min": 8
+    }
+  ],
+  "equipment": [
+    {
+      "eqp": "EQ-L1-01",
+      "line_code": "L1",
+      "name": "Screw station 1",
+      "status": "RUN"
+    },
+    {
+      "eqp": "EQ-L1-02",
+      "line_code": "L1",
+      "name": "Leak tester",
+      "status": "DOWN",
+      "since": "09:40"
+    },
+    {
+      "eqp": "EQ-L2-01",
+      "line_code": "L2",
+      "name": "Heater press",
+      "status": "RUN"
+    },
+    {
+      "eqp": "EQ-L3-01",
+      "line_code": "L3",
+      "name": "Balancer",
+      "status": "RUN"
+    }
+  ],
+  "stock_move": [
+    {
+      "whouse": "WH-RAW",
+      "material_code": "FILTER-H13",
+      "qty": 2400,
+      "kind": "RECEIPT",
+      "ref": "GR-1001",
+      "at": "$yesterday"
+    },
+    {
+      "whouse": "WH-RAW",
+      "material_code": "MOTOR-12V",
+      "qty": 1800,
+      "kind": "RECEIPT",
+      "ref": "GR-1002",
+      "at": "$yesterday"
+    },
+    {
+      "whouse": "WH-RAW",
+      "material_code": "HEATER-1.8K",
+      "qty": 950,
+      "kind": "RECEIPT",
+      "ref": "GR-1003",
+      "at": "$yesterday"
+    },
+    {
+      "whouse": "WH-FG",
+      "material_code": "AP-100",
+      "qty": 120,
+      "kind": "RECEIPT",
+      "ref": "WO-101",
+      "at": "$today"
+    },
+    {
+      "whouse": "WH-FG",
+      "material_code": "KT-20",
+      "qty": 640,
+      "kind": "RECEIPT",
+      "ref": "WO-320",
+      "at": "$yesterday"
+    }
+  ],
+  "shipment": [
+    {
+      "ship": "SH-70",
+      "status": "CONFIRMED",
+      "lots": [
+        "LOT-0320"
+      ]
+    },
+    {
+      "ship": "SH-77",
+      "status": "OPEN",
+      "lots": [
+        "LOT-0918"
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "plan": "PL-12",
+      "line_code": "L1",
+      "product_code": "AP-100",
+      "qty": 500,
+      "week": "2026-W49"
+    }
+  ],
+  "user_account": [
+    {
+      "user_id": "operator_l1",
+      "display_name": "Line 1 operator",
+      "roles": [
+        "OPERATOR"
+      ],
+      "lines": [
+        "L1"
+      ]
+    },
+    {
+      "user_id": "manager",
+      "display_name": "Line manager",
+      "roles": [
+        "LINE_MANAGER"
+      ],
+      "lines": [
+        "*"
+      ]
+    },
+    {
+      "user_id": "viewer",
+      "display_name": "Viewer",
+      "roles": [
+        "VIEWER"
+      ],
+      "lines": [
+        "*"
+      ]
+    },
+    {
+      "user_id": "quality",
+      "display_name": "Quality engineer",
+      "roles": [
+        "QUALITY"
+      ],
+      "lines": [
+        "*"
+      ]
+    },
+    {
+      "user_id": "admin",
+      "display_name": "System admin",
+      "roles": [
+        "ADMIN"
+      ],
+      "lines": [
+        "*"
+      ]
+    },
+    {
+      "user_id": "planner",
+      "display_name": "Production planner",
+      "roles": [
+        "PLANNER"
+      ],
+      "lines": [
+        "*"
+      ]
+    },
+    {
+      "user_id": "shipping",
+      "display_name": "Shipping clerk",
+      "roles": [
+        "SHIPPING"
+      ],
+      "lines": [
+        "*"
+      ]
+    }
+  ]
+}

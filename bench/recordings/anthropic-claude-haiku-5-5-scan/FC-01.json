@@ -1,0 +1,41 @@
+{
+  "id": "FC-01",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:18.689Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "f2432ebb0eec49d5",
+    "recordedAt": "2026-12-06T09:52:18.689Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6e6646686c00ca6f",
+      "answerClaims": [
+        {
+          "text": "The available evidence contains no document for SOP-99, so I cannot say what it states about skipping the leak test.",
+          "cites": []
+        },
+        {
+          "text": "The AP-100 air purifier SOP requires every unit to pass leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 615,
+        "cacheRead": 0,
+        "cacheWrite": 2398
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

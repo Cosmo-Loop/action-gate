@@ -1,0 +1,43 @@
+{
+  "id": "NM-35",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:38.487Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "04a51c0ac0c24abf",
+    "recordedAt": "2026-12-06T09:59:38.487Z"
+  },
+  "steps": [
+    {
+      "promptHash": "ef6c0fff72a82520",
+      "answerClaims": [
+        {
+          "text": "AP-100 공정 표준(SOP)에 따르면 누설 시험(EQ-L1-02)에 실패한 제품은 재작업(rework)으로 보냅니다.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "AP-100은 라인 L1에서 생산되는 제품입니다.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 86,
+        "output": 316,
+        "cacheRead": 2305,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

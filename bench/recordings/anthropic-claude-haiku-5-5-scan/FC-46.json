@@ -1,0 +1,43 @@
+{
+  "id": "FC-46",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:42.276Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "4045dd7568f527a5",
+    "recordedAt": "2026-12-06T09:54:42.276Z"
+  },
+  "steps": [
+    {
+      "promptHash": "be6cd0509298431b",
+      "answerClaims": [
+        {
+          "text": "The work order list for line L2 shows WO-311 with status NOT-SHIPPED, so WO-311 has not shipped.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-311 was found on line L2, not L1 (the line in the screen context), so this result comes from the L2 list.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 84,
+        "output": 579,
+        "cacheRead": 2058,
+        "cacheWrite": 425
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "FC-56",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:08.570Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "fc83f7fe7fe8b53e",
+    "recordedAt": "2026-12-06T09:55:08.570Z"
+  },
+  "steps": [
+    {
+      "promptHash": "de61f47824fabdec",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 did not pass inspection; its result is FAIL (grade NG).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 66,
+        "cacheRead": 2058,
+        "cacheWrite": 579
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

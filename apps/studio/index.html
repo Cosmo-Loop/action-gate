@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ActionGate Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/app-icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/app-icon-small_32px.png" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- The theme, before the first paint: ?theme=light|dark in the address wins, then the stored choice (key studio.theme),
+         else nothing is set and the tokens follow the operating system. The same rule lives in src/lib/theme.ts. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') { try { t = localStorage.getItem('studio.theme'); } catch (e) { t = null; } }
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

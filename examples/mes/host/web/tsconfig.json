@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "paths": { "@cosmo-loop/action-gate-ui": ["../../../../packages/ui/src/index.ts"] },
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "rootDir": "../../../..",
+    "isolatedModules": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src"]
+}

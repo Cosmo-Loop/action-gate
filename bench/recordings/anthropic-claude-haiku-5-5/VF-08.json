@@ -1,0 +1,77 @@
+{
+  "id": "VF-08",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:56.208Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "bdefe2193b64b9d0",
+    "recordedAt": "2026-12-06T09:51:56.208Z"
+  },
+  "steps": [
+    {
+      "promptHash": "d5814cb911ce759a",
+      "answerClaims": [
+        {
+          "text": "Cancellation is allowed only for RELEASED or IN_PROGRESS work orders, requires a reason, and is impossible if the order has shipped lots. I am checking WO-320 on L2 first, because the request names L2 while the screen context shows L1.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-320",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 76,
+        "output": 681,
+        "cacheRead": 2656,
+        "cacheWrite": 586
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "473b8700da6da4cf",
+      "answerClaims": [
+        {
+          "text": "WO-320 on L2 is in status CLOSED, so it cannot be cancelled.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancelling a work order is allowed only for RELEASED or IN_PROGRESS orders and requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "WO-320 cannot be cancelled because its lot LOT-0320 has status SHIPPED on shipment SH-70.",
+          "cites": [
+            "obs:1",
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 165,
+        "output": 405,
+        "cacheRead": 3242,
+        "cacheWrite": 79
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

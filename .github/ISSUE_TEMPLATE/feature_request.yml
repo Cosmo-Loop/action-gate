@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a change to the gate, the adapters, Studio or the docs
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and in which host or adapter?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Invariants
+      options:
+        - label: The proposal keeps the model without tools (it only proposes).
+        - label: The proposal keeps deny-wins / fail-closed behaviour.
+        - label: Domain knowledge stays in an adapter, not in the core.

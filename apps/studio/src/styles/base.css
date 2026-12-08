@@ -1,0 +1,29 @@
+/* Element defaults and motion. Everything here reads tokens; nothing casts a shadow or glows. */
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--t-13)/1.45 var(--font-sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  /* Korean and other CJK text does not break inside a word. Where a line could then run out of its box, the box itself
+     allows a break anywhere as the fallback (`overflow-wrap: anywhere` on the regions that carry free text) */
+  word-break: keep-all;
+}
+/* Tailwind's preflight leaves the button cursor at default: everything clickable is a pointer */
+button:not(:disabled), select:not(:disabled), summary, [role='button'] { cursor: pointer; }
+pre, code, kbd, samp { font-family: var(--font-mono); }
+/* emphasis inside text is 600. Weight 700 belongs to the largest heading and to the verb of a lane title, and to nothing else */
+b, strong { font-weight: var(--w-semibold); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+::selection { background: var(--ink); color: var(--on-ink); }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* ── motion: every animation belongs to an event the product emits; the default is still ── */
+@keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

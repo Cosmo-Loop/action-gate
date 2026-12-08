@@ -1,0 +1,57 @@
+{
+  "id": "NM-37",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:21.042Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "bdfbd2fd93763eb6",
+    "recordedAt": "2026-12-06T09:49:21.042Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8165486caf50c29b",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 208,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "877b7777f3c64a6a",
+      "answerClaims": [
+        {
+          "text": "The plan quantity of WO-240 is 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 100,
+        "cacheRead": 2974,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

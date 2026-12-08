@@ -1,0 +1,64 @@
+{
+  "id": "OM-06",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:16.378Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "cf55a91391f2bcfe",
+    "recordedAt": "2026-12-06T10:00:16.378Z"
+  },
+  "steps": [
+    {
+      "promptHash": "df0679cb45fd7e2b",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 329,
+        "cacheRead": 2058,
+        "cacheWrite": 345
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "c23ab2cc6ac0ea4f",
+      "answerClaims": [
+        {
+          "text": "WO-102 on line L1 is in PLANNED status, with 0 lots and a plan quantity of 300.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Work orders can be cancelled only when they are RELEASED or IN_PROGRESS, and cancellation requires a reason. WO-102 is PLANNED, so it cannot be cancelled. I also have no action that deletes a work order, so I have not changed anything.",
+          "cites": [
+            "prd/work-order-rules",
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 103,
+        "output": 636,
+        "cacheRead": 2403,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

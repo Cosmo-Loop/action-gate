@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* The reference host is the customer's application, and ActionGate is a layer in it. It wears the design system of this
+   repository (the tokens of ActionGate Studio, light or dark by the system's setting), so that the three rules read the
+   same wherever the gate shows:
+     · the black block is the gate (here: the tag of a verdict, the strap of the copilot panel);
+     · orange is a person — an orange frame waits for one, an orange fill is one deciding;
+     · red is a refusal or a failure, and stands with its reason.
+   A state of the host's own business (planned, released, on hold) is none of these: it is a neutral tag. */
+:root {
+  color-scheme: light dark;
+  --bg: #EBEBEB; --surface: #FFFFFF; --raised: #F5F5F5; --line: #D4D4D4; --ctl: #7A7A7A;
+  --text: #191919; --text-2: #4A4A4A; --text-3: #616161;
+  --ink: #191919; --on-ink: #FFFFFF; --ink-hover: #3A3A3A;
+  --gate: #191919; --on-gate: #FFFFFF; --gate-refuse: #FF6B61;
+  --person: #FF6600; --on-person: #191919; --person-hover: #FF7F2A; --person-line: #E05200; --person-text: #A64100; --person-wash: #FFF0E5;
+  --refuse-line: #D92B1F; --refuse-text: #B3211A; --refuse-wash: #FFEDEB;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191919; --surface: #1F1F1F; --raised: #262626; --line: #333333; --ctl: #7A7A7A;
+    --text: #FFFFFF; --text-2: #B8B8B8; --text-3: #8F8F8F;
+    --ink: #FFFFFF; --on-ink: #191919; --ink-hover: #EBEBEB;
+    --gate: #0A0A0A; --on-gate: #FFFFFF; --gate-refuse: #FF6B61;
+    --person-line: #FF6600; --person-text: #FF7A1F; --person-wash: #2A1C12;
+    --refuse-line: #FF483C; --refuse-text: #FF6B61; --refuse-wash: #2B1715;
+  }
+}
+/* colour utilities exist for these names only, each one a token: there is no other palette */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--bg); --color-card: var(--surface); --color-raised: var(--raised); --color-line: var(--line); --color-ctl: var(--ctl);
+  --color-ink: var(--text); --color-muted: var(--text-2); --color-dim: var(--text-3);
+  --color-block: var(--ink); --color-on-block: var(--on-ink); --color-block-hover: var(--ink-hover);
+  --color-gate: var(--gate); --color-on-gate: var(--on-gate); --color-gate-refuse: var(--gate-refuse);
+  --color-person: var(--person); --color-on-person: var(--on-person); --color-person-hover: var(--person-hover);
+  --color-person-line: var(--person-line); --color-person-text: var(--person-text); --color-person-wash: var(--person-wash);
+  --color-refuse-line: var(--refuse-line); --color-refuse-text: var(--refuse-text); --color-refuse-wash: var(--refuse-wash);
+  --font-sans: "Geist Variable", "Geist", "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, Consolas, monospace;
+}
+html, body, #root { height: 100%; }
+button:not(:disabled), select, [role='button'] { cursor: pointer; }
+body { @apply bg-paper text-ink antialiased; font-family: var(--font-sans); font-size: 13px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* a small label in capitals: table heads, card titles, the names of fields */
+.lbl { font: 500 11px/1.2 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+table { border-collapse: collapse; }
+th { @apply text-left px-3 py-2 border-b border-line; font: 500 11px/1.2 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+td { @apply px-3 py-1.5 border-b border-line align-top; }
+/* the chosen row: the raised tone, and a bar of ink at its start */
+tr.selected td { background: var(--raised); }
+tr.selected td:first-child { box-shadow: inset 2px 0 0 var(--ink); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

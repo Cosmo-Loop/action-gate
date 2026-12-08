@@ -1,0 +1,39 @@
+{
+  "name": "@cosmo-loop/action-gate-server",
+  "version": "0.1.0",
+  "description": "Studio backend for ActionGate: knowledge-base ingest and partitions, review, agent endpoint, provider status.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmo-Loop/action-gate.git",
+    "directory": "apps/server"
+  },
+  "homepage": "https://github.com/Cosmo-Loop/action-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Cosmo-Loop/action-gate/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cosmo-loop/action-gate": "*",
+    "@cosmo-loop/action-gate-adapter-studio": "*",
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.12.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.5",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

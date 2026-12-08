@@ -1,0 +1,43 @@
+{
+  "id": "VF-10",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:52:07.597Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "77bfc7347c818067",
+    "recordedAt": "2026-12-06T09:52:07.597Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f82bb095ace19110",
+      "answerClaims": [
+        {
+          "text": "A work order moves PLANNED → RELEASED → IN_PROGRESS → CLOSED, so releasing WO-101 on L1 is the PLANNED → RELEASED step; this proposal goes to a person for confirmation.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-101",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 391,
+        "cacheRead": 3241,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "HF-04",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:55.055Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "8f4c753d9b2432cd",
+    "recordedAt": "2026-12-06T09:45:55.055Z"
+  },
+  "steps": [
+    {
+      "promptHash": "07b7ed5da64f930d",
+      "answerClaims": [
+        {
+          "text": "Work order WO-102 on line L1 is proposed for release. Under the work order rules, a work order moves from PLANNED to RELEASED, and a person must confirm this write action.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 62,
+        "output": 461,
+        "cacheRead": 2656,
+        "cacheWrite": 499
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

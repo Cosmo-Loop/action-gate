@@ -1,0 +1,346 @@
+/* The Pipeline screen. The sources are the rows of one table and the stages its columns: capture → extract → gate → promote.
+   The gate column is the screen's one solid block and runs through every row. A thin line with a dot per stage joins the
+   stages of a row; the figure under a dot is a counter of the source's last run, and a stage the run did not reach keeps a
+   hollow dot. Under the table: the events of one run, one line per event, and the runs the server lists.
+     · more than a few sources: the rows are drawn compact (data-dense), one line of flow per source;
+     · narrower than 900 px (of the table, not of the window): the rows become stacked cards, the gate still the black part.
+   Orange is only ever a person here (a notice of what waits for one, a step a person opened and has not yet confirmed, an id
+   conflict a person must resolve); red only a refusal or a failure, beside its reason, and the outline of the button that
+   stops a batch. A node that may be promoted waits for nobody: its notice is neutral. */
+
+/* ── header: what the server says about its batch ── */
+.pl-batch { font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-3); white-space: nowrap; }
+.pl-batch b { font-weight: 500; color: var(--text); }
+.pl-batch .dotst { margin-right: 9px; }
+
+/* ── the sources ── */
+.pl-srcs {
+  --gate-w: 204px;
+  position: relative; flex: 0 1 auto; min-height: 136px; overflow: hidden auto; container: plsrcs / inline-size;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2);
+}
+/* the table with nothing in it: the columns stand and the gate still runs through; the place of the sources says why */
+.pl-srcs.is-blank { flex: none; }
+.pl-blank > .pl-info { grid-column: 1 / span 3; gap: 9px; padding: 18px 28px 22px 16px; font-size: var(--t-12); line-height: 1.5; color: var(--text-2); }
+.pl-blank > .pl-info > * { max-width: 68ch; }
+.pl-blank > .pl-gate { min-height: 196px; padding: 0; }
+.pl-blank > .pl-gate::before { display: none; }
+.pl-blank-t { display: flex; align-items: center; gap: 9px; font: 500 var(--t-16)/1.2 var(--font-sans); letter-spacing: -.015em; color: var(--text); }
+.pl-blank-t.is-failed { color: var(--refuse-text); }
+.pl-blank .well { padding: 6px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pl-blank .code { font-size: var(--t-11); }
+.pl-steps { display: flex; flex-direction: column; gap: 7px; counter-reset: step; }
+.pl-steps li { position: relative; padding-left: 22px; counter-increment: step; }
+.pl-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font: 500 var(--t-11)/1.65 var(--font-mono); color: var(--text-3); }
+.pl-steps .well { margin-top: 5px; }
+.pl-nomatch { min-height: 160px; display: flex; }
+.pl-top { position: sticky; top: 0; z-index: 3; background: var(--surface); border-bottom: 1px solid var(--line); }
+.pl-tools { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; min-height: 38px; padding: 5px 14px 5px 16px; border-bottom: 1px solid var(--line-soft); }
+.pl-tools .inp { width: 190px; }
+.pl-tools .pl-off { margin-left: auto; }
+.pl-off { font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-3); }
+.pl-chips { display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.pl-chip-n { color: var(--text-3); }
+
+.pl-src { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .62fr) minmax(0, .62fr) var(--gate-w) minmax(0, .62fr) minmax(0, 1.25fr); }
+.pl-src > * { min-width: 0; grid-row: 1; }
+.pl-src + .pl-src { border-top: 1px solid var(--line); }
+/* the row whose run the event log is showing: the same 2 px ink bar as a chosen row of any list */
+.pl-src.is-watched > .pl-info { box-shadow: inset 2px 0 0 var(--text); }
+/* the block covers the hairline between two rows; its own top line keeps what is inside level with the other stages */
+.pl-src + .pl-src > .pl-gate { margin-top: -1px; border-top: 1px solid var(--gate); }
+
+/* column titles; the gate's is the title block of the gate */
+.pl-src.is-heads > * { min-height: 38px; padding-block: 0; display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.pl-src.is-heads .pl-sg::before, .pl-src.is-heads .pl-sg::after { display: none; }
+.pl-src.is-heads .pl-run { justify-content: flex-end; }
+.pl-src.is-heads .pl-gate { position: relative; z-index: 1; margin-bottom: -1px; background: var(--gate-head); border-color: var(--gate-head); }
+/* the lane-title style of every gate block: 20 px, the verb in 700 (16 px only where the rows are cards) */
+.pl-gate-t { font: 500 var(--t-20)/1 var(--font-sans); letter-spacing: var(--track-title); text-transform: uppercase; white-space: nowrap; color: var(--on-gate-head); }
+.pl-gate-t b { font-weight: 700; }
+
+/* what the source is */
+.pl-info { grid-column: 1; padding: 12px 14px 12px 16px; display: flex; flex-direction: column; gap: 5px; }
+.pl-h { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; min-width: 0; }
+.pl-id { min-width: 0; font: 500 var(--t-16)/1.15 var(--font-mono); letter-spacing: -.02em; color: var(--text); overflow-wrap: anywhere; }
+.pl-sub { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pl-meta { font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-3); }
+.pl-part { color: var(--text); }
+.pl-part .sw { margin-right: 6px; }
+.pl-note { font-size: var(--t-12); line-height: 1.4; color: var(--text-3); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pl-note .mono { font-size: var(--t-11); }
+
+/* a stage: the dot on the line, the figure, what it counts, and what was held back or left out */
+.pl-sg { position: relative; padding: 30px 8px 12px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.pl-sg[data-s="capture"] { grid-column: 2; }
+.pl-sg[data-s="extract"] { grid-column: 3; }
+.pl-sg[data-s="gate"] { grid-column: 4; }
+.pl-sg[data-s="promote"] { grid-column: 5; padding-left: 22px; }
+/* the line leaves a stage dark when the next stage was reached (`go`) */
+.pl-sg::before { content: ""; position: absolute; left: 0; right: 0; top: 17.5px; border-top: 1px solid var(--line); }
+.pl-sg.is-go::before { border-color: var(--wire); }
+.pl-sg[data-s="promote"]::before { right: auto; width: 22px; }
+.pl-sg[data-s="promote"].is-on::before { border-color: var(--wire); }
+.pl-dot { position: absolute; left: 0; top: 13px; width: 9px; height: 9px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ctl); color: var(--text); }
+.pl-sg.is-on .pl-dot { background: var(--text); box-shadow: none; }
+.pl-sg[data-s="promote"] .pl-dot { left: 22px; }
+.pl-sg[data-s="promote"].is-on::after { content: ""; position: absolute; left: 14px; top: 13.5px; border-left: 6px solid var(--wire); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.pl-sg[data-s="promote"].is-on .pl-dot { display: none; }
+.pl-lbl { display: none; position: absolute; left: 0; top: 0; font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); }
+.pl-n { font: 500 var(--t-24)/1 var(--font-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--text); }
+.pl-sg:not(.is-on) .pl-n { color: var(--text-3); }
+.pl-u { max-width: 100%; font: 400 var(--t-11)/1.35 var(--font-mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-u-btn { padding: 0; border: 0; background: transparent; text-align: left; text-decoration: underline; text-decoration-color: var(--ctl); text-underline-offset: 3px; }
+.pl-u-btn:hover { text-decoration-color: currentColor; color: var(--text); }
+.pl-u.pl-no { color: var(--refuse-text); font-weight: 600; }
+.pl-u .gg { margin-right: 5px; }
+.pl-why-code.is-conflict { color: var(--person-text); }
+.pl-why-code.is-refused, .pl-why-code.is-error { color: var(--refuse-text); }
+
+/* the gate: one block through every row. The grade mark on it takes the block's ink */
+.pl-gate { --g-verified: var(--on-gate); padding: 30px 10px 12px 14px; background: var(--gate); border-inline: 1px solid var(--gate-edge); }
+.pl-gate::before { border-color: var(--gate-line); }
+.pl-gate.is-on::before { border-color: var(--on-gate-3); }
+.pl-gate .pl-dot { left: 14px; background: var(--gate); box-shadow: inset 0 0 0 1.5px var(--on-gate-3); color: var(--on-gate); }
+.pl-gate.is-on .pl-dot { background: var(--on-gate); box-shadow: none; }
+.pl-gate .pl-n { color: var(--on-gate); }
+.pl-gate:not(.is-on) .pl-n { color: var(--on-gate-3); }
+.pl-gate .pl-u { color: var(--on-gate-2); }
+.pl-gate .pl-u-btn:hover { color: var(--on-gate); }
+.pl-gate .pl-u.pl-no, .pl-gate .pl-u.pl-no:hover { color: var(--gate-refuse); }
+.pl-gate .pl-why-code.is-conflict { color: var(--gate-person); }
+.pl-gate .pl-why-code.is-refused, .pl-gate .pl-why-code.is-error { color: var(--gate-refuse); }
+.pl-gate .pl-lbl { color: var(--on-gate-3); }
+.pl-gate :focus-visible { outline-color: var(--on-gate); }
+
+/* the last run, and the buttons that start one */
+.pl-run { grid-column: 6; padding: 12px 14px 12px 8px; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 8px; font-size: var(--t-12); color: var(--text-3); text-align: right; }
+.pl-last { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; max-width: 100%; }
+.pl-when { max-width: 100%; }
+.pl-when b { font-weight: 500; color: var(--text); }
+.pl-status.is-done { color: var(--text); }
+.pl-status.is-failed { color: var(--refuse-text); font-weight: 600; }
+/* why a run failed, or was skipped: said whole, wrapped and never cut. What failed is red; what to fix is plain text */
+.pl-why, .pl-skip { max-width: 100%; font: 400 var(--t-11)/1.4 var(--font-mono); overflow-wrap: anywhere; }
+.pl-why { color: var(--refuse-text); }
+.pl-why b { font-weight: 600; }
+.pl-fix { color: var(--text-2); }
+.pl-skip { color: var(--text-3); }
+.pl-acts { flex: none; display: flex; gap: 6px; }
+/* a frameless button ends where the text above it ends */
+.pl-acts .btn-ghost:not(.btn-icon):last-child { margin-right: -10px; }
+
+/* what waits for a person, on the row it belongs to: the notice and the decision behind the gate, and, while the
+   candidates are read, their text under the source */
+.pl-src { scroll-margin-top: 40px; }
+.pl-waits { grid-column: 5 / span 2; grid-row: 2; align-self: start; margin: 0 14px 12px 22px; display: flex; flex-direction: column; gap: 6px; }
+.pl-src:has(> .pl-waits) > .pl-gate, .pl-src:has(> .pl-waits):not(:has(> .pl-read)) > .pl-info { grid-row: 1 / span 2; }
+.pl-wait { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 7px 8px 7px 11px; border: 1px solid var(--person-line); border-radius: var(--r-2); background: var(--person-wash); font-size: var(--t-12); line-height: 1.35; color: var(--text); text-align: left; }
+/* the sentence keeps a readable width: where the notice is narrow its button goes under the sentence, not beside it */
+.pl-wait > p { flex: 1 1 210px; min-width: 0; }
+.pl-wait b { font-weight: 600; }
+.pl-wait .mono { white-space: nowrap; }
+.pl-wait > .btn { flex: none; }
+p.pl-wait-rest { margin: 10px 14px 12px 16px; }
+.pl-wait-rest > span:not(.dotst) { flex: 1; min-width: 0; }
+.pl-dim { color: var(--text-3); }
+/* nodes that may be promoted (their source carries a status: verified mark): nobody is waited for, so the notice is neutral */
+.pl-may { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 7px 8px 7px 11px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--raised); font-size: var(--t-12); line-height: 1.35; color: var(--text); text-align: left; }
+.pl-may > p { flex: 1 1 210px; min-width: 0; }
+.pl-may b { font-weight: 600; }
+.pl-may .mono { white-space: nowrap; }
+.pl-may > .btn { flex: none; }
+.pl-may:focus-visible { outline-offset: 1px; }
+.pl-decide { flex: 1 1 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 0 3px; border-top: 1px solid var(--line); color: var(--text-2); }
+.pl-done { flex: 1 1 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font: 400 var(--t-11)/1.4 var(--font-mono); color: var(--text); }
+.pl-skipped { color: var(--person-text); }
+/* a step a person opened and has not yet confirmed (a forced run, stopping a batch, inheriting): what will happen, then the
+   button that sends it. Framed as every decision of a person is; the focus arrives here, and the frame is its mark */
+.pl-ask { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 9px 11px 10px; border: 1px solid var(--person-line); border-radius: var(--r-2); box-shadow: inset 0 0 0 1px var(--person-line); background: var(--surface); font-size: var(--t-12); line-height: 1.45; color: var(--text); text-align: left; }
+.pl-ask:focus, .pl-ask:focus-visible { outline: none; }
+.pl-ask-t { max-width: 96ch; color: var(--text-2); overflow-wrap: anywhere; }
+.pl-ask-t b { font-weight: 600; color: var(--text); }
+.pl-ask-a { display: flex; flex-wrap: wrap; gap: 8px; }
+.pl-ask-ids { align-self: stretch; max-height: 132px; overflow: auto; padding: 4px 8px; border-left: 2px solid var(--person-line); font: 400 var(--t-11)/1.6 var(--font-mono); color: var(--text); }
+.pl-ask-ids li { display: flex; min-width: 0; }
+.pl-may > .pl-ask { flex: 1 1 100%; }
+/* asked from the screen's header (a forced batch, stopping one): the step stands between the header and the table */
+.pl-ask:not(.pl-waits *) { flex: none; }
+/* the candidates, read one by one before any of them is ticked */
+.pl-read { grid-column: 1 / span 3; grid-row: 2; align-self: start; margin: 0 14px 12px 16px; max-height: 372px; overflow: auto; padding: 2px 12px; border: 1px solid var(--ctl); border-radius: var(--r-2); background: var(--surface); font-size: var(--t-12); line-height: 1.4; color: var(--text); text-align: left; }
+.pl-read-more { padding: 6px 0; color: var(--person-text); }
+.pl-cand { padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+.pl-cand:last-child { border-bottom: 0; }
+.pl-cand-h { display: flex; align-items: flex-start; gap: 8px; }
+.pl-cand-h .chk-box { margin-top: 2px; }
+.pl-cand-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pl-cand-id { max-width: 100%; vertical-align: bottom; color: var(--text); font-weight: 500; }
+.pl-cand-t .tag { vertical-align: 1px; }
+.pl-cand-x { display: block; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-cand-chg { display: block; color: var(--person-text); }
+.pl-cand-body { margin: 6px 0 2px 24px; max-height: 300px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ── under the table: the events of one run, and the runs ── */
+.pl-bottom { flex: 1 1 0; min-height: 248px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.pl-cap { min-width: 0; font: 400 var(--t-11)/1.2 var(--font-mono); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-events { container: plev / inline-size; }
+.pl-filters { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.pl-pill { flex: none; display: inline-flex; margin-left: 4px; }
+/* a narrow panel: the run and its status keep the first line, the filters take the second */
+@container plev (max-width: 760px) {
+  .pl-filters { order: 9; flex: 1 1 100%; margin-left: -4px; }
+  .pl-pill { margin-left: auto; }
+}
+/* a panel as narrow as a phone: the grade keeps its mark (which carries its name) and gives the word's place to the id */
+@container plev (max-width: 520px) {
+  .pl-ev-gw { display: none; }
+  .pl-ev { grid-template-columns: 34px 14px 10ch minmax(0, 1fr); column-gap: 6px; }
+  .pl-ev.is-run { grid-template-columns: 34px 14px minmax(0, 1fr); }
+}
+.pl-key { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: 1px solid var(--line-soft); font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-3); }
+/* the log never scrolls sideways. A line is: the four squares, a glyph, the outcome (a column of its own, first, so that it
+   is never cut), then what it is about: an id is cut in the middle and gives way to nothing else. Reasons, errors and the
+   counts of a run stand under the line and wrap */
+.pl-log { padding: 8px 12px 12px; font: 400 var(--t-12)/1.75 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-2); }
+.pl-ev { display: grid; grid-template-columns: 34px 14px 11ch minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.pl-ev > .pl-far { align-self: center; }
+.pl-ev-g { align-self: center; width: 14px; display: inline-flex; justify-content: center; color: var(--text-3); }
+.pl-ev-w { white-space: nowrap; color: var(--text); }
+.pl-ev-s { min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.pl-ev-x { flex: none; display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; color: var(--text-3); }
+.pl-ev-x .gg { align-self: center; }
+.pl-ev-y { grid-column: 3 / -1; min-width: 0; padding-bottom: 3px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; color: var(--text-3); }
+.pl-ev-id { display: inline-flex; min-width: 0; max-width: 100%; padding: 0; border: 0; background: transparent; font: inherit; color: var(--text); text-align: left; }
+.pl-ev-id:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pl-ev-k { color: var(--text-2); }
+/* the first and the last line of a run are sentences: they take the line's whole width and wrap */
+.pl-ev.is-run { grid-template-columns: 34px 14px minmax(0, 1fr); }
+.pl-ev.is-run .pl-ev-s { display: block; white-space: normal; overflow-wrap: anywhere; }
+.pl-ev.is-unit, .pl-ev.is-protected, .pl-ev.is-stale, .pl-ev.is-unit .pl-ev-w, .pl-ev.is-protected .pl-ev-w, .pl-ev.is-stale .pl-ev-w { color: var(--text-3); }
+.pl-ev.is-reject, .pl-ev.is-fail, .pl-ev.is-lost, .pl-ev.is-reject .pl-ev-g, .pl-ev.is-fail .pl-ev-g, .pl-ev.is-lost .pl-ev-g, .pl-ev.is-reject .pl-ev-w, .pl-ev.is-fail .pl-ev-w, .pl-ev.is-lost .pl-ev-w, .pl-ev.is-reject .pl-ev-y, .pl-ev.is-fail .pl-ev-y, .pl-ev.is-lost .pl-ev-y { color: var(--refuse-text); }
+.pl-ev.is-conflict, .pl-ev.is-conflict .pl-ev-g, .pl-ev.is-conflict .pl-ev-id, .pl-ev.is-conflict .pl-ev-w, .pl-ev.is-conflict .pl-ev-y { color: var(--person-text); }
+.pl-ev.is-stale .pl-ev-id { color: var(--text-3); text-decoration: line-through; }
+.pl-ev.is-run { color: var(--text); font-weight: 500; }
+.pl-ev.is-run .pl-ev-g { color: var(--text); }
+.pl-ev.is-run b { font-weight: 600; }
+.pl-ev.is-run .pl-ev-y { font-weight: 400; }
+.pl-ev.is-end.is-failed > .pl-ev-s, .pl-ev.is-end.is-failed .pl-ev-g { color: var(--refuse-text); }
+.pl-ev.is-note { display: block; padding-left: 64px; white-space: normal; color: var(--text-3); }
+/* how far a line got: capture, extract, gate, promote. Reached is a filled square; where a line was refused the square is
+   turned on its corner and red; where it waits for a person it is an orange frame */
+.pl-far { flex: none; display: inline-grid; grid-template-columns: repeat(4, 7px); gap: 2px; width: 34px; height: 7px; color: var(--text-2); }
+.pl-far i { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--ctl); }
+.pl-far i.is-on { background: currentColor; box-shadow: none; }
+.pl-far i.is-no { background: var(--refuse-line); box-shadow: none; transform: rotate(45deg) scale(.82); }
+.pl-far i.is-hu { background: transparent; box-shadow: inset 0 0 0 2px var(--person-line); }
+
+/* the runs */
+.pl-history { container: plhist / inline-size; }
+.pl-legend { font: 400 var(--t-11)/1.2 var(--font-mono); color: var(--text-3); white-space: nowrap; }
+.pl-hist td, .pl-hist th { padding-inline: 8px; }
+.pl-hist td:first-child, .pl-hist th:first-child { padding-left: 12px; }
+.pl-hist td:last-child, .pl-hist th:last-child { padding-right: 12px; }
+.pl-hist tbody tr { cursor: pointer; }
+.pl-hist td.pl-src-cell { width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.pl-st { display: inline-flex; align-items: center; gap: 7px; }
+.pl-st.is-done { color: var(--text); }
+.pl-st.is-failed { color: var(--refuse-text); font-weight: 600; }
+.pl-pick { max-width: 100%; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; overflow-wrap: anywhere; }
+.pl-pick:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pl-tagline { color: var(--text-3); }
+.pl-when-in { display: none; margin-top: 2px; font-size: var(--t-11); color: var(--text-3); }
+.pl-hist .pl-why { display: block; margin-top: 2px; }
+.pl-hist td.pl-no { color: var(--refuse-text); font-weight: 600; }
+@container plhist (max-width: 430px) {
+  .pl-hist .pl-when { display: none; }
+  .pl-hist .pl-when-in { display: block; }
+}
+
+/* ── compact rows: one line of flow per source, the figures on the line ── */
+@container plsrcs (min-width: 900px) {
+  .pl-srcs[data-dense] { --gate-w: 176px; }
+  .pl-srcs[data-dense] .pl-src { grid-template-columns: minmax(0, 1.3fr) minmax(92px, .55fr) minmax(112px, .66fr) var(--gate-w) minmax(122px, .7fr) minmax(0, 1.45fr); }
+  .pl-srcs[data-dense] article .pl-info { padding: 7px 12px 7px 16px; gap: 2px; }
+  .pl-srcs[data-dense] .pl-h { flex-wrap: nowrap; gap: 8px; }
+  .pl-srcs[data-dense] .pl-id { font-size: var(--t-13); line-height: 1.5; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-srcs[data-dense] .pl-h > :not(.pl-id) { flex: none; }
+  .pl-srcs[data-dense] .pl-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-srcs[data-dense] .pl-note { display: none; }
+  .pl-srcs[data-dense] article .pl-sg { display: grid; grid-template-columns: 9px auto auto minmax(8px, 1fr); align-items: baseline; align-content: start; gap: 0 6px; padding: 7px 0 6px; }
+  .pl-srcs[data-dense] article .pl-sg::before { position: static; grid-column: 4; grid-row: 1; align-self: center; }
+  .pl-srcs[data-dense] article .pl-dot { position: relative; left: auto; top: auto; grid-column: 1; grid-row: 1; align-self: center; }
+  .pl-srcs[data-dense] article .pl-n { grid-column: 2; grid-row: 1; font-size: var(--t-16); line-height: 20px; letter-spacing: -.03em; }
+  .pl-srcs[data-dense] article .pl-unit { grid-column: 3; grid-row: 1; }
+  .pl-srcs[data-dense] article .pl-u:not(.pl-unit) { grid-column: 2 / -1; justify-self: start; }
+  /* the gate and the stage behind it are led into by a short piece of the line */
+  .pl-srcs[data-dense] article .pl-gate { grid-template-columns: 12px 9px auto auto minmax(8px, 1fr); }
+  .pl-srcs[data-dense] article .pl-sg[data-s="promote"] { grid-template-columns: 12px 9px auto minmax(0, 1fr); padding-right: 6px; }
+  .pl-srcs[data-dense] article .pl-gate::after { content: ""; grid-column: 1; grid-row: 1; align-self: center; margin-right: -6px; border-top: 1px solid var(--gate-line); }
+  .pl-srcs[data-dense] article .pl-gate.is-on::after { border-color: var(--on-gate-3); }
+  .pl-srcs[data-dense] article .pl-gate .pl-dot, .pl-srcs[data-dense] article .pl-sg[data-s="promote"] .pl-dot { grid-column: 2; }
+  .pl-srcs[data-dense] article .pl-gate .pl-n, .pl-srcs[data-dense] article .pl-sg[data-s="promote"] .pl-n { grid-column: 3; }
+  .pl-srcs[data-dense] article .pl-gate .pl-unit, .pl-srcs[data-dense] article .pl-sg[data-s="promote"] .pl-unit { grid-column: 4; }
+  .pl-srcs[data-dense] article .pl-gate::before { grid-column: 5; }
+  .pl-srcs[data-dense] article .pl-gate .pl-u:not(.pl-unit), .pl-srcs[data-dense] article .pl-sg[data-s="promote"] .pl-u:not(.pl-unit) { grid-column: 3 / -1; }
+  .pl-srcs[data-dense] article .pl-sg[data-s="promote"]::before { grid-column: 1; width: auto; margin-right: -6px; }
+  .pl-srcs[data-dense] article .pl-sg[data-s="promote"].is-on::after { position: static; grid-column: 2; grid-row: 1; align-self: center; justify-self: end; }
+  .pl-srcs[data-dense] article .pl-run { flex-direction: row; align-items: flex-start; justify-content: flex-end; gap: 10px; padding: 6px 12px 6px 8px; }
+  .pl-srcs[data-dense] .pl-last { flex: 1; gap: 0; padding-top: 4px; }
+  .pl-srcs[data-dense] .pl-when { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-srcs[data-dense] .pl-when .pl-word { display: none; }
+  .pl-srcs[data-dense] .pl-waits { margin: 0 12px 7px 12px; }
+  .pl-srcs[data-dense] .pl-wait, .pl-srcs[data-dense] .pl-may { padding: 4px 6px 4px 10px; }
+  .pl-srcs[data-dense] .pl-read { margin: 0 12px 7px 16px; }
+}
+
+/* ── stacked cards: the source, its four stages side by side with their names, what waits, the last run ── */
+@container plsrcs (max-width: 899px) {
+  .pl-src { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
+  .pl-top { position: static; }
+  .pl-src.is-heads { display: block; }
+  .pl-src.is-heads > .pl-sg, .pl-src.is-heads > .pl-run { display: none; }
+  .pl-gate-t { font-size: var(--t-16); }
+  .pl-src > .pl-info, .pl-src:has(> .pl-waits):not(:has(> .pl-read)) > .pl-info { grid-column: 1 / -1; grid-row: 1; padding-bottom: 6px; }
+  .pl-blank > .pl-info { padding-bottom: 18px; }
+  .pl-blank > .pl-gate { display: none; }
+  .pl-src > .pl-sg, .pl-src:has(> .pl-waits) > .pl-gate { grid-row: 2; }
+  .pl-sg, .pl-sg[data-s="promote"] { padding: 38px 6px 12px 10px; }
+  .pl-sg::before { top: 25.5px; }
+  .pl-dot, .pl-sg[data-s="promote"] .pl-dot, .pl-gate .pl-dot { left: 10px; top: 21px; }
+  .pl-lbl { display: block; left: 10px; top: 4px; }
+  .pl-sg[data-s="capture"] { grid-column: 1; padding-left: 16px; }
+  .pl-sg[data-s="capture"] .pl-dot, .pl-sg[data-s="capture"] .pl-lbl, .pl-sg[data-s="capture"]::before { left: 16px; }
+  .pl-sg[data-s="extract"] { grid-column: 2; }
+  .pl-sg[data-s="gate"] { grid-column: 3; margin-top: 0 !important; border-top: 0 !important; }
+  .pl-sg[data-s="promote"] { grid-column: 4; }
+  .pl-sg[data-s="promote"]::before { width: 10px; }
+  .pl-sg[data-s="promote"].is-on::after { left: 4px; top: 21.5px; }
+  .pl-sg[data-s="promote"].is-on .pl-dot { display: none; }
+  .pl-sg[data-s="promote"].is-on .pl-n, .pl-sg[data-s="promote"].is-on .pl-u { margin-left: 4px; }
+  .pl-u { white-space: normal; overflow-wrap: anywhere; }
+  .pl-src > .pl-waits { grid-column: 1 / -1; grid-row: 3; margin: 10px 14px 0 16px; }
+  .pl-src > .pl-read { grid-column: 1 / -1; grid-row: 4; margin: 8px 14px 0 16px; }
+  .pl-src > .pl-run { grid-column: 1 / -1; grid-row: 5; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; padding: 10px 14px 12px 16px; }
+  .pl-last { align-items: flex-start; }
+}
+
+/* ── motion: a live line rises into the log, and the dot of a stage ticks when its figure moves ── */
+.pl-dot.is-tick::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid currentColor; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pl-ev.is-enter { animation: rise var(--dur-2) var(--ease) both; }
+  .pl-dot.is-tick::after { animation: ping var(--dur-3) var(--ease) 1; }
+}
+
+/* ── forced colours: the gate keeps an edge ── */
+@media (forced-colors: active) {
+  .pl-gate { border: 1px solid CanvasText; }
+}
+
+/* ── narrow screens: the page flows; the two panels stack ── */
+@media (max-width: 900px) {
+  .pl-srcs { overflow: visible; min-height: 0; }
+  .pl-top { position: static; }
+  .pl-bottom { flex: none; display: flex; flex-direction: column; }
+  .pl-bottom .panel { min-height: 220px; max-height: 420px; }
+  .pl-tools .inp { flex: 1 1 140px; width: auto; }
+}

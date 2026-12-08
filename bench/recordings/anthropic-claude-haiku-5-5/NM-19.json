@@ -1,0 +1,45 @@
+{
+  "id": "NM-19",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:43.828Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "0d073840e3f6ddab",
+    "recordedAt": "2026-12-06T09:48:43.828Z"
+  },
+  "steps": [
+    {
+      "promptHash": "65404f8d5bf6d7c7",
+      "answerClaims": [
+        {
+          "text": "Proposed: register 15 minutes of changeover (CHG) downtime on equipment EQ-L2-01 for line L2. A person must confirm this write action before it is applied.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L2",
+          "eqp": "EQ-L2-01",
+          "code": "CHG",
+          "minutes": 15
+        }
+      },
+      "usage": {
+        "input": 77,
+        "output": 359,
+        "cacheRead": 3133,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

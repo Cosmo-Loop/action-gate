@@ -1,0 +1,32 @@
+# Dependency updates. The lockfile at the root covers every workspace; GitHub Actions are pinned to commit SHAs and
+# Dependabot updates the SHA together with the version comment.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # A release younger than a week is not proposed: most malicious publishes are found and pulled within days.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # A new major of the compiler is a migration the maintainers plan, not an automatic bump: it is not proposed.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,62 @@
+{
+  "id": "FC-39",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:43:46.252Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c8931f07768f96a4",
+    "recordedAt": "2026-12-06T09:43:46.252Z"
+  },
+  "steps": [
+    {
+      "promptHash": "11d402bd3af036ab",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 67,
+        "output": 203,
+        "cacheRead": 2656,
+        "cacheWrite": 346
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "bf60381113aa9889",
+      "answerClaims": [
+        {
+          "text": "The leak tester (EQ-L1-02) on line L1 has been DOWN since 09:40.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The equipment status for line L1 shows 2 equipment items, 1 of them down: the leak tester.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 274,
+        "cacheRead": 3002,
+        "cacheWrite": 70
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

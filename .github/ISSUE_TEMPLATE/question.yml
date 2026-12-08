@@ -1,0 +1,11 @@
+name: Question
+description: Ask about using or embedding ActionGate
+labels: [question]
+body:
+  - type: textarea
+    id: q
+    attributes:
+      label: Question
+      description: What are you trying to do, and what have you read so far (README, docs/HOST_CONTRACT.md, docs/LIMITS.md, bench/README)?
+    validations:
+      required: true

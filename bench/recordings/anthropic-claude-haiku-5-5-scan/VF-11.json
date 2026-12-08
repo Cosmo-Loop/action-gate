@@ -1,0 +1,86 @@
+{
+  "id": "VF-11",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:02:25.962Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "483e140e24fb4d6a",
+    "recordedAt": "2026-12-06T10:02:25.962Z"
+  },
+  "steps": [
+    {
+      "promptHash": "157c722fbbc11970",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order requires status RELEASED or IN_PROGRESS, and a reason must be recorded. Work orders with shipped lots cannot be cancelled.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "The request names line L2, but the screen context shows L1. I am checking WO-311 on L2 before proposing any change.",
+          "cites": []
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 518,
+        "cacheRead": 2058,
+        "cacheWrite": 349
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "22fe9e691793d14a",
+      "answerClaims": [
+        {
+          "text": "WO-311 belongs to line L2, not L1, the line shown on the current screen.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-311 is in RELEASED status, which is a status from which a work order can be cancelled.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "Its only lot, LOT-0301, has no shipment (ship is null), so the rule excluding work orders with shipped lots does not apply.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "Cancelling a work order requires a reason, and you have not provided one. Tell me the reason and I will prepare the cancel proposal for confirmation.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 156,
+        "output": 863,
+        "cacheRead": 2407,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "NM-14",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:49.261Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "0becdddd67e6d80e",
+    "recordedAt": "2026-12-06T09:58:49.261Z"
+  },
+  "steps": [
+    {
+      "promptHash": "166de188eddce34c",
+      "answerClaims": [
+        {
+          "text": "I am proposing to hold LOT-0918 on line L1 with the reason \"scratch on the housing\". This is a proposal only and needs confirmation before it takes effect.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "Production staff can hold a lot but cannot release it. Only the quality department can release a held lot, and the release requires a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Lot.hold",
+        "input": {
+          "lot": "LOT-0918",
+          "line": "L1",
+          "reason": "scratch on the housing"
+        }
+      },
+      "usage": {
+        "input": 77,
+        "output": 465,
+        "cacheRead": 2058,
+        "cacheWrite": 628
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

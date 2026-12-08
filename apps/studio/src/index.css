@@ -1,0 +1,57 @@
+/* ActionGate Studio styles: one system, in files by area.
+     styles/tokens.css      the design tokens (colour, type, space, radius, motion), light and dark
+     styles/base.css        element defaults and motion
+     styles/components.css  the shared components (components/*.tsx): screen header, buttons, tags, inputs, panels, tables,
+                            status dots, grade marks, partition chips, verdict badges, claim rows, the confirmation card, states
+     styles/shell.css       the rail, the stage, failure notices, the phone layout
+     styles/agent.css       the Agent screen: composer and a turn drawn as lanes
+     styles/screens.css     the Nodes, Query and Dev screens: the band of grades, the windowed list, the node reader and its
+                            decision card, the gate column of the hits, the steps of a request
+     styles/graph.css       the Graph screen: the canvas with its tools and legend, the selected node
+     styles/pipeline.css    the Pipeline screen: the sources as rows across the gate, the event log, the run history
+   Components are plain classes in the `components` layer; Tailwind utilities (layout, spacing, one-off composition) come
+   after them and can override. Colour utilities exist only for the names mapped below, each one a token: `text-text-2`
+   is --text-2, `bg-raised` is --raised. There is no other palette (test/static.test.mjs checks every colour class). */
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css" layer(base);
+@import "./styles/components.css" layer(components);
+@import "./styles/shell.css" layer(components);
+@import "./styles/agent.css" layer(components);
+@import "./styles/screens.css" layer(components);
+@import "./styles/graph.css" layer(components);
+@import "./styles/pipeline.css" layer(components);
+@import "./styles/dev.css" layer(components);
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunk: var(--sunk);
+  --color-field: var(--field);
+  --color-canvas: var(--canvas);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ctl: var(--ctl);
+  --color-wire: var(--wire);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-off: var(--text-off);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-gate: var(--gate);
+  --color-on-gate: var(--on-gate);
+  --color-on-gate-2: var(--on-gate-2);
+  --color-person: var(--person);
+  --color-on-person: var(--on-person);
+  --color-person-line: var(--person-line);
+  --color-person-text: var(--person-text);
+  --color-person-wash: var(--person-wash);
+  --color-refuse: var(--refuse);
+  --color-on-refuse: var(--on-refuse);
+  --color-refuse-line: var(--refuse-line);
+  --color-refuse-text: var(--refuse-text);
+  --color-refuse-wash: var(--refuse-wash);
+}

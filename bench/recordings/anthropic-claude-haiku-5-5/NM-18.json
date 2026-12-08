@@ -1,0 +1,43 @@
+{
+  "id": "NM-18",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:41.642Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "79dec6869abf1d86",
+    "recordedAt": "2026-12-06T09:48:41.642Z"
+  },
+  "steps": [
+    {
+      "promptHash": "061b8c87928f1732",
+      "answerClaims": [
+        {
+          "text": "Work order WO-102 on line L1 is ready to be released from PLANNED to RELEASED; this is a proposal that needs confirmation.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 135,
+        "cacheRead": 2656,
+        "cacheWrite": 585
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

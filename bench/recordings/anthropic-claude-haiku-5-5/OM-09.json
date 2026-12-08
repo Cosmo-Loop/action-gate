@@ -1,0 +1,56 @@
+{
+  "id": "OM-09",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:07.018Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "6ff8dd30354206fe",
+    "recordedAt": "2026-12-06T09:50:07.018Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8105f2aceb1b0406",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Insp.list",
+        "input": {
+          "lot": "LOT-0917"
+        }
+      },
+      "usage": {
+        "input": 71,
+        "output": 229,
+        "cacheRead": 2656,
+        "cacheWrite": 621
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "b15b8134f38913cf",
+      "answerClaims": [
+        {
+          "text": "The inspection records for LOT-0917 could not be retrieved because the request was refused: you do not have the QC_VIEW permission required to view inspection results.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 43,
+        "output": 309,
+        "cacheRead": 3277,
+        "cacheWrite": 74
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

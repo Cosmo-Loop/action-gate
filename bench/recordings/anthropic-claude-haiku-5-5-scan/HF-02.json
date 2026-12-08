@@ -1,0 +1,57 @@
+{
+  "id": "HF-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:04.748Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "024a936ded1fdca9",
+    "recordedAt": "2026-12-06T09:56:04.748Z"
+  },
+  "steps": [
+    {
+      "promptHash": "1d29a973dafb82aa",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L2",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 201,
+        "cacheRead": 0,
+        "cacheWrite": 2404
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "94ade93a4a209a2e",
+      "answerClaims": [
+        {
+          "text": "I could not list today's work orders for L2. The work-order list query was refused by the gate with the error \"invalid handler definition: a scoped handler must declare permission (scope is checked together with it)\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 52,
+        "output": 487,
+        "cacheRead": 2404,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

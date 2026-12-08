@@ -1,0 +1,56 @@
+{
+  "id": "HF-09",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:33.613Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "af1b69f272a97fca",
+    "recordedAt": "2026-12-06T09:56:33.613Z"
+  },
+  "steps": [
+    {
+      "promptHash": "7f481e84663016dc",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 64,
+        "output": 161,
+        "cacheRead": 2426,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "5f3a5380eb35b0ce",
+      "answerClaims": [
+        {
+          "text": "The L1 work order list could not be retrieved because the request was refused: invalid principal, no principal.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 32,
+        "output": 279,
+        "cacheRead": 2426,
+        "cacheWrite": 67
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

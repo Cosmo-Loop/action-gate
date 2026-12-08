@@ -1,0 +1,47 @@
+{
+  "id": "VF-02",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:22.878Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "59dd13e248f0fa4b",
+    "recordedAt": "2026-12-06T09:51:22.878Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c013ddd0cbe2eb96",
+      "answerClaims": [
+        {
+          "text": "Equipment downtime is limited to a maximum of 480 minutes per event, so 9999 minutes cannot be registered as a single event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "MECH is a valid downtime reason code (mechanical), so the code is acceptable if the minutes are corrected to 1 to 480.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "No downtime was registered. Please confirm the correct number of minutes (1 to 480) for EQ-L1-02 on line L1.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 82,
+        "output": 477,
+        "cacheRead": 3018,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

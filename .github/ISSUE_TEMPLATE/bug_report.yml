@@ -1,0 +1,36 @@
+name: Bug report
+description: Something behaves differently from what the docs say
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package and version
+      placeholder: "@cosmo-loop/action-gate 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the request, principal, catalog entry and policy if the issue is a gate decision.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A script, test or sequence of commands. The bench host (`bench/host`) is a good base.
+  - type: dropdown
+    id: security
+    attributes:
+      label: Could this let a proposal bypass the gate?
+      options: ["No", "Not sure", "Yes — I will report it privately instead (see SECURITY.md)"]
+    validations:
+      required: true

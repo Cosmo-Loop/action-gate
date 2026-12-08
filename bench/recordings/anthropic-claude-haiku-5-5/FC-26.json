@@ -1,0 +1,82 @@
+{
+  "id": "FC-26",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:55.256Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "454e3db0b1cd8d40",
+    "recordedAt": "2026-12-06T09:42:55.256Z"
+  },
+  "steps": [
+    {
+      "promptHash": "9d525d33d5f9fedf",
+      "answerClaims": [
+        {
+          "text": "Observation 1 registered a MECH downtime event (eventId 7) for EQ-L1-02 on line L1 with 95 minutes.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Observation 1 does not show the total downtime history for EQ-L1-02, so I am checking the line's equipment status to confirm.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 89,
+        "output": 863,
+        "cacheRead": 2903,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "97b5df67f5bb08df",
+      "answerClaims": [
+        {
+          "text": "EQ-L1-02 (Leak tester) on line L1 is currently in DOWN status, since 09:40.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "A downtime event of 95 minutes (code MECH) is registered for EQ-L1-02 on line L1 (eventId 7).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The current time is not in the context, so I cannot compute how long the equipment has been down in total from 09:40. The registered downtime for this event is 95 minutes.",
+          "cites": [
+            "obs:1",
+            "obs:2"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 481,
+        "cacheRead": 2975,
+        "cacheWrite": 85
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

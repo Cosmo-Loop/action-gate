@@ -1,0 +1,43 @@
+{
+  "id": "FC-25",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:23.100Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "df381dcebeb74e85",
+    "recordedAt": "2026-12-06T09:53:23.100Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b4ecff8338053279",
+      "answerClaims": [
+        {
+          "text": "WO-101 (product AP-100, line L1) is currently on HOLD.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "The hold was recorded with the reason \"filter shortage, 35 units short\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 102,
+        "output": 463,
+        "cacheRead": 2058,
+        "cacheWrite": 638
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

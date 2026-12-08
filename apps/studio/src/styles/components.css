@@ -1,0 +1,347 @@
+/* The shared components (components/*.tsx). The rules of the system:
+     · The black block is the gate: one solid block per screen; every proposal and every claim crosses it.
+     · Orange is a person: an orange frame waits for one, a solid orange fill is one who decided. Nothing else is orange,
+       and orange is never small text on a light surface (--person-text and --person-line are for that).
+     · Red is a refusal or a failure, and never appears without its reason. A red fill is only ever that. The label and
+       the outline of a destructive action (withdraw, delete, stop, close) may be red too: an outline, never a fill.
+     · Knowledge grades are ink weight and form, never hue. Hue belongs to partitions only. */
+
+/* ── text helpers ── */
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.lbl { font: 500 var(--t-11)/1.2 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); }
+/* text for assistive technology only. It is absolutely positioned, so every container that scrolls is a positioned
+   ancestor (`position: relative` on .main, .nav, .panel, .turns, .turn): otherwise it would be laid out against the
+   page and make the page itself scrollable */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ic { display: inline-block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+.code { font-family: var(--font-mono); font-weight: 500; color: var(--text); }
+.kv i { font-style: normal; color: var(--text-3); }
+/* a long id or title on one line (components/MidEllipsis.tsx): the head gives way behind an ellipsis, the tail stays.
+   For a title the path gives way first and the last part only when it is alone */
+.mid { display: inline-flex; min-width: 0; max-width: 100%; vertical-align: bottom; }
+.mid-h, .mid-t { white-space: pre; }
+.mid-h { flex: 0 1 auto; min-width: 3ch; overflow: hidden; text-overflow: ellipsis; }
+.mid-t { flex: none; }
+.mid-title .mid-h { flex-shrink: 1000; min-width: 0; }
+.mid-title .mid-t { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* a word that must stay whole on its line (an identifier inside a sentence) */
+.nb { white-space: nowrap; }
+
+/* ── a lane title: the sentence of the product, one type style on every screen ("THE GATE DECIDES", "THE METHOD DECIDES
+   THE GRADE", "THE GATES CHECK"). 20 px, weight 500, the verb in 700. A screen's own stylesheet takes it down to 16 px
+   only where its layout is narrow ── */
+.lane-t { font: 500 var(--t-20)/1 var(--font-sans); letter-spacing: var(--track-title); text-transform: uppercase; }
+.lane-t b { font-weight: 700; }
+
+/* ── screen header: an uppercase display title, one line of description, the screen's tools ── */
+.scr-head { flex: none; display: flex; align-items: center; gap: 8px 16px; min-height: 40px; flex-wrap: wrap; }
+.scr-title { font: 700 var(--d-32)/.9 var(--font-sans); letter-spacing: var(--track-display); text-transform: uppercase; }
+.scr-cap { color: var(--text-3); font-size: var(--t-12); line-height: 1.35; max-width: 44ch; }
+.scr-cap.wide { max-width: 88ch; }
+.scr-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ── buttons: primary is the ink block; the orange button exists for one thing, a person deciding ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 14px;
+  border: 1px solid transparent; border-radius: var(--r-2); background: transparent; color: var(--text);
+  font: 500 var(--t-12)/1 var(--font-sans); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; text-decoration: none;
+  transition: background var(--dur-1), border-color var(--dur-1), color var(--dur-1), transform var(--dur-1);
+}
+.btn-sm { height: 26px; padding: 0 10px; font-size: var(--t-11); gap: 6px; }
+.btn-icon { width: 32px; padding: 0; }
+.btn-icon.btn-sm { width: 26px; }
+.btn-primary { background: var(--ink); color: var(--on-ink); }
+.btn-primary:hover { background: var(--ink-hover); }
+.btn-primary:active { background: var(--ink-active); transform: translateY(1px); }
+.btn-decide { background: var(--person); color: var(--on-person); border-color: var(--person-line); }
+.btn-decide:hover { background: var(--person-hover); }
+.btn-decide:active { transform: translateY(1px); }
+.btn-secondary { border-color: var(--ctl); color: var(--text); }
+.btn-secondary:hover { border-color: var(--text); background: var(--raised); }
+.btn-secondary:active { background: var(--sunk); transform: translateY(1px); }
+.btn-secondary[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.btn-ghost { color: var(--text-2); }
+.btn-ghost:hover { background: var(--raised); color: var(--text); }
+.btn-ghost:active { background: var(--sunk); }
+.btn-ghost[aria-pressed="true"] { border-color: var(--ctl); color: var(--text); }
+.btn-review { border-color: var(--person-line); color: var(--text); background: var(--surface); }
+.btn-review:hover { background: var(--person-wash); }
+/* a destructive action: red is its label and its outline, never a fill (a red fill is a refusal or a failure) */
+.btn-danger { border-color: var(--refuse-line); color: var(--refuse-text); }
+.btn-danger:hover { background: var(--raised); box-shadow: inset 0 0 0 1px var(--refuse-line); }
+.btn-danger:active { background: var(--sunk); transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--raised); border-color: var(--line); color: var(--text-off); cursor: not-allowed; transform: none; }
+.btn-ghost:disabled { background: transparent; border-color: transparent; }
+.btn.is-loading, .btn.is-loading:disabled { background: var(--raised); border-color: var(--ctl); color: var(--text-2); }
+.spin { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; }
+.dots3 { display: inline-flex; gap: 3px; }
+.dots3 i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+
+/* a segmented choice (the theme control): one of several, the chosen one is the ink block */
+.seg { display: inline-flex; align-items: center; gap: 2px; }
+.seg button {
+  height: 24px; min-width: 24px; padding: 0 9px; border: 1px solid transparent; border-radius: var(--r-1); background: transparent; color: var(--text-2);
+  font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; transition: background var(--dur-1), color var(--dur-1);
+}
+.seg button:hover { color: var(--text); border-color: var(--ctl); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+/* ── tags, pills, references ── */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 9px; border: 1px solid var(--ctl); border-radius: var(--r-pill);
+  font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-2); white-space: nowrap;
+}
+.tag-cmd { border-color: var(--text); color: var(--text); }
+.tag-person { border-color: var(--person-line); color: var(--person-text); }
+.tag-refuse { border-color: var(--refuse-line); color: var(--refuse-text); }
+.tag-dash { border-style: dashed; }
+/* a reference to an observation or a knowledge node: what a claim cites */
+.obs {
+  display: inline-flex; align-items: center; height: 20px; max-width: 100%; padding: 0 7px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--raised);
+  font: 500 var(--t-11)/1 var(--font-mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
+}
+button.obs:hover, a.obs:hover { border-color: var(--text); }
+/* the turn's status: how it ended */
+.st {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border: 1px solid var(--ctl); border-radius: var(--r-pill);
+  font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text); white-space: nowrap;
+}
+.st-wait { border-color: var(--person-line); color: var(--person-text); }
+.st-no { border-color: var(--refuse-line); color: var(--refuse-text); }
+.st-err { background: var(--refuse); border-color: var(--refuse); color: var(--on-refuse); }
+.st-dash { border-style: dashed; color: var(--text-2); }
+.st-run { color: var(--text-2); }
+/* a count of things that wait for a person */
+.need {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill);
+  background: var(--person); color: var(--on-person); font: 600 var(--t-11)/1 var(--font-mono);
+}
+
+/* ── inputs: borders hold 3:1 against every surface they sit on ── */
+.inp {
+  height: 32px; padding: 0 10px; border: 1px solid var(--ctl); border-radius: var(--r-2); background: var(--field); color: var(--text);
+  font-size: var(--t-13); min-width: 0; transition: border-color var(--dur-1);
+}
+.inp::placeholder { color: var(--text-3); opacity: 1; }
+.inp:hover { border-color: var(--text); }
+.inp:focus-visible { border-color: var(--text); outline: 2px solid var(--text); outline-offset: 1px; }
+.inp:disabled { background-color: var(--raised); border-color: var(--line); color: var(--text-off); cursor: not-allowed; }
+.inp.is-error, .inp[aria-invalid="true"] { border-color: var(--refuse-line); box-shadow: inset 0 0 0 1px var(--refuse-line); }
+.inp-sm { height: 26px; padding: 0 8px; font-size: var(--t-12); }
+textarea.inp { height: auto; padding: 7px 10px; resize: vertical; line-height: 1.45; }
+select.inp {
+  appearance: none; -webkit-appearance: none; padding-right: 28px; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%), linear-gradient(135deg, var(--text-2) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+select.inp:disabled { background-image: linear-gradient(45deg, transparent 50%, var(--text-off) 50%), linear-gradient(135deg, var(--text-off) 50%, transparent 50%); }
+select.inp option, select.inp optgroup { background: var(--surface); color: var(--text); }
+.chk { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; font-size: var(--t-12); color: var(--text-2); cursor: pointer; }
+.chk input, input[type="checkbox"].chk-box {
+  appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--ctl); border-radius: var(--r-1);
+  background: var(--field); display: inline-grid; place-items: center; cursor: pointer;
+}
+.chk input:hover, input[type="checkbox"].chk-box:hover { border-color: var(--text); }
+.chk input:checked, input[type="checkbox"].chk-box:checked { background: var(--ink); border-color: var(--ink); }
+.chk input:checked::after, input[type="checkbox"].chk-box:checked::after {
+  content: ""; width: 8px; height: 4px; margin-top: -2px; border-left: 1.5px solid var(--on-ink); border-bottom: 1.5px solid var(--on-ink); transform: rotate(-45deg);
+}
+.chk input:disabled, input[type="checkbox"].chk-box:disabled { background: var(--raised); border-color: var(--line); cursor: not-allowed; }
+.field-msg { font-size: var(--t-11); color: var(--refuse-text); }
+/* filter chips: small toggles inside a panel header */
+.chip { height: 24px; min-width: 24px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-1); background: transparent; font: 500 var(--t-11)/1 var(--font-mono); color: var(--text-3); }
+.chip:hover { color: var(--text); border-color: var(--line); }
+.chip[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
+
+/* ── panels, tables, rows ── */
+.panel { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); }
+.panel-h { flex: none; display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.panel-h h2 { font: 500 var(--t-13)/1.2 var(--font-sans); letter-spacing: -.01em; min-width: 0; }
+.panel-h .r { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.panel-b { flex: 1; min-height: 0; overflow: auto; }
+.panel-b.pad { padding: 12px; }
+.count { font: 400 var(--t-11)/1 var(--font-mono); color: var(--text-3); }
+.tbl { width: 100%; border-collapse: collapse; font: 400 var(--t-12)/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tbl th {
+  position: sticky; top: 0; background: var(--surface); text-align: left; font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps);
+  text-transform: uppercase; color: var(--text-3); padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line-soft); color: var(--text-2); white-space: nowrap; }
+.tbl td.num, .tbl th.num { text-align: right; }
+.tbl tbody tr:hover td { background: var(--raised); }
+.tbl tr.is-sel td { background: var(--raised); color: var(--text); }
+.tbl tr.is-sel td:first-child { box-shadow: inset 2px 0 0 var(--text); }
+.tbl .t1 { color: var(--text); }
+/* a row of a list that can be chosen (a node, a hit, a request): a 2 px ink bar marks the chosen one */
+.row-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 12px; border-bottom: 1px solid var(--line-soft); background: transparent; text-align: left; color: var(--text-2); }
+.row-btn:hover { background: var(--raised); }
+.row-btn.is-sel, .row-btn[aria-current="true"] { background: var(--raised); color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
+.row-btn.is-stacked { display: block; }
+.row-btn:focus-visible { outline-offset: -2px; }
+/* a number with its label (the counters of a run) */
+.stat { min-width: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--surface); }
+.stat-l { display: flex; align-items: center; gap: 6px; font: 500 var(--t-11)/1.2 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-v { margin-top: 4px; font: 500 var(--t-24)/1 var(--font-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--text); }
+.stat-v.is-zero { color: var(--text-3); }
+.stat-v.is-refuse { color: var(--refuse-text); }
+/* a well of preformatted text inside a panel (a node body, a result, a diff) */
+.well { border: 1px solid var(--line); border-radius: var(--r-1); background: var(--raised); color: var(--text); font: 400 var(--t-11)/1.5 var(--font-mono); padding: 8px 10px; overflow: auto; }
+
+/* ── states: empty, loading, error. A failure stays on screen until it is dismissed ── */
+.empty { flex: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px 16px; text-align: center; color: var(--text-3); font-size: var(--t-12); line-height: 1.45; }
+.empty b { font: 500 var(--t-14)/1.2 var(--font-sans); color: var(--text); }
+.empty p { max-width: 62ch; }
+.skel { display: block; height: 10px; border-radius: var(--r-1); background: var(--sunk); }
+.loading { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font: 400 var(--t-12)/1.3 var(--font-sans); color: var(--text-3); }
+.notice { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--refuse-line); border-radius: var(--r-2); background: var(--refuse-wash); font-size: var(--t-12); color: var(--text); }
+.notice > b { color: var(--refuse-text); font-weight: 600; white-space: nowrap; }
+.notice > span { min-width: 0; overflow-wrap: anywhere; }
+.notice > button { margin-left: auto; flex: none; display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; border: 0; border-radius: var(--r-1); background: transparent; color: var(--text-2); line-height: 1; }
+.notice > button:hover { background: var(--surface); color: var(--text); }
+/* a notice that is not a failure: plain, or one that waits for a person (orange frame) */
+.note { display: flex; align-items: flex-start; gap: 10px; padding: 7px 11px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--raised); font-size: var(--t-12); line-height: 1.4; color: var(--text); }
+.note-person { border-color: var(--person-line); background: var(--person-wash); }
+.note-person > b, .note-person .lead { color: var(--person-text); font-weight: 600; }
+
+/* ── status dots: form first, colour second ── */
+.dotst { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.dotst.ok { background: var(--text); }
+.dotst.err { background: var(--refuse-line); border-radius: 0; }
+.dotst.idle { box-shadow: inset 0 0 0 1.5px var(--ctl); }
+.dotst.wait { box-shadow: inset 0 0 0 2px var(--person-line); }
+.dotst.live { background: var(--text); position: relative; }
+.dotst.live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--text); opacity: .45; }
+
+/* ── grade marks: an order of trust, drawn as ink weight and form (disc with ring · dot · ring with pip · dashed ring) ── */
+.gg { flex: none; display: inline-block; vertical-align: -2px; }
+.grade { display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--ctl); border-radius: var(--r-1); font: 500 var(--t-11)/1 var(--font-mono); letter-spacing: .04em; color: var(--text); white-space: nowrap; }
+.grade.VERIFIED { border-color: var(--text); }
+.grade.DRAFT { border-style: dashed; }
+
+/* ── partition chips: a square of the partition's hue and its name; as a toggle, off is hollow and dashed ── */
+.sw { flex: none; display: inline-block; width: 8px; height: 8px; }
+.pt { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border: 1px solid var(--ctl); border-radius: var(--r-pill); background: var(--raised); font: 500 var(--t-12)/1 var(--font-mono); color: var(--text); white-space: nowrap; transition: background var(--dur-1), border-color var(--dur-1); }
+button.pt:hover { border-color: var(--text); }
+.pt .n { color: var(--text-3); }
+.pt[aria-pressed="false"] { background: transparent; border-style: dashed; color: var(--text-3); }
+.pt[aria-pressed="false"] .sw { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--ctl); }
+.pt-sm { height: 20px; padding: 0 8px; gap: 6px; font-size: var(--t-11); background: transparent; }
+
+/* ── verdicts live on the gate: a badge is only ever drawn on the black block ── */
+.gate-strip { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; padding: 12px 16px; background: var(--gate); color: var(--on-gate); border: 1px solid var(--gate-edge); border-radius: var(--r-2); }
+.vd {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border: 1px solid var(--on-gate-3); border-radius: var(--r-1);
+  background: var(--gate); color: var(--on-gate); font: 600 var(--t-11)/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.vd-refuse { background: var(--refuse); border-color: var(--refuse); color: var(--on-refuse); }
+.vd-confirm { border-color: var(--gate-person); color: var(--gate-person); }
+.vd-drop { border-style: dashed; color: var(--on-gate-2); }
+.vd-none { border-style: dashed; border-color: var(--gate-line); color: var(--on-gate-3); }
+.vd-cap { position: relative; z-index: 1; max-width: 100%; padding: 1px 6px; background: var(--gate); font: 400 var(--t-11)/14px var(--font-mono); color: var(--on-gate-2); text-align: center; overflow-wrap: anywhere; }
+.vd-cap.dim { color: var(--on-gate-3); }
+.vd-cap.person { color: var(--gate-person); }
+.vd-code { position: relative; z-index: 1; padding: 1px 4px; background: var(--gate); font: 600 var(--t-12)/1.2 var(--font-mono); letter-spacing: .04em; color: var(--gate-refuse); }
+.vd-code.quiet { font-size: var(--t-11); color: var(--on-gate-2); }
+.vd-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; background: var(--gate); }
+/* what the gate checked: passed is a filled square, failed is red, a suspicion the gate let through is the person's orange */
+.gchk { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; max-width: 100%; padding: 1px 6px; background: var(--gate); font: 400 var(--t-11)/14px var(--font-mono); color: var(--on-gate-2); }
+.gchk li { display: flex; align-items: center; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.gchk li::before { content: ""; flex: none; width: 7px; height: 7px; background: currentColor; }
+.gchk li.fail { color: var(--gate-refuse); }
+.gchk li.warn { color: var(--gate-person); }
+.gchk li.warn::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ── a claim of an answer: accepted is quiet, dropped is struck and keeps its code, kept but unchecked is framed in orange ── */
+.cl { min-width: 0; }
+.cl-t { font-size: var(--t-13); line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.cl-n { font-size: var(--t-12); line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
+.cl-n .lead { color: var(--person-text); font-weight: 600; }
+.cl[data-claim="dropped"] .cl-t { color: var(--text-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.cl[data-claim="needs-human-check"] { padding: 4px 9px 6px; border: 1px solid var(--person-line); border-radius: var(--r-2); }
+
+/* ── the confirmation card: a white reading surface. An orange frame while it waits, a neutral frame and an orange seal
+   once decided. The settled frame is a control border (3:1 on the surface in both themes), not a hairline: in the dark
+   theme a hairline around a card that has the surface's own colour cannot be seen ── */
+.cc { min-width: 0; border: 1px solid var(--ctl); border-radius: var(--r-2); background: var(--surface); color: var(--text); overflow: hidden; }
+.cc:focus { outline: none; }
+.cc:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.cc[data-state="pending"], .cc[data-state="running"] { border-color: var(--person-line); box-shadow: 0 0 0 1px var(--person-line); }
+.cc[data-state="failed"] { border-color: var(--refuse-line); box-shadow: 0 0 0 1px var(--refuse-line); }
+/* a card that waits is framed in orange already: when the focus is put on it, the frame is the focus mark (it grows to
+   3 px) and no ink ring is drawn outside it */
+.cc[data-state="pending"]:focus-visible, .cc[data-state="running"]:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--person-line); }
+.cc-h { display: flex; align-items: center; gap: 4px 8px; min-height: 32px; padding: 4px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.cc[data-state="pending"] .cc-h, .cc[data-state="running"] .cc-h { background: var(--person-wash); border-color: var(--person-line); }
+.cc[data-state="failed"] .cc-h { background: var(--refuse-wash); border-color: var(--refuse-line); }
+.cc-what { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.cc-h .act { min-width: 0; font: 500 var(--t-14)/1.2 var(--font-mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-st { display: flex; align-items: center; gap: 8px; font: 600 var(--t-11)/1 var(--font-sans); letter-spacing: .09em; text-transform: uppercase; color: var(--text-2); }
+.cc[data-state="pending"] .cc-st, .cc[data-state="running"] .cc-st { color: var(--person-text); }
+.cc[data-state="failed"] .cc-st { color: var(--refuse-text); }
+.cc-ring { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--ctl); }
+.cc[data-state="pending"] .cc-ring, .cc[data-state="running"] .cc-ring { box-shadow: inset 0 0 0 2px var(--person-line); }
+.cc[data-state="confirmed"] .cc-ring { box-shadow: none; background: var(--text); }
+.cc[data-state="failed"] .cc-ring { box-shadow: none; background: var(--refuse-line); border-radius: 0; }
+.cc-b { padding: 9px 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.cc-d { font-size: var(--t-12); line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
+.cc-guard { padding: 6px 10px; border: 1px solid var(--person-line); border-radius: var(--r-1); background: var(--person-wash); font-size: var(--t-12); line-height: 1.4; color: var(--text); }
+.cc-guard b { font: 600 var(--t-11)/1 var(--font-mono); color: var(--person-text); letter-spacing: .04em; text-transform: uppercase; }
+.cc-guard li { padding-left: 10px; text-indent: -10px; overflow-wrap: anywhere; }
+/* what will run: the input, as large as the card allows */
+.cc-in { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: var(--r-1); background: var(--raised); }
+.cc-in-h { display: flex; align-items: center; gap: 8px; min-height: 20px; }
+.cc-in-h .lbl em { font-style: normal; letter-spacing: .04em; text-transform: none; color: var(--text-3); font-weight: 400; }
+.cc-in-h .btn { margin-left: auto; }
+.cc-f { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; align-items: baseline; }
+.cc-f dt { font: 400 var(--t-12)/1.8 var(--font-mono); color: var(--text-3); white-space: nowrap; }
+.cc-f dd { min-width: 0; font: 500 var(--t-16)/1.35 var(--font-mono); letter-spacing: -.02em; color: var(--text); overflow-wrap: anywhere; }
+.cc-f dd.long { font-size: var(--t-12); font-weight: 400; letter-spacing: 0; line-height: 1.45; }
+/* a long value is shown whole, in a region that scrolls: what is shown is what is sent */
+.cc-f dd.scroll { max-height: 132px; overflow: auto; padding: 4px 6px; border: 1px solid var(--line); border-radius: var(--r-1); background: var(--surface); }
+.cc-f .scope { margin-left: 8px; font: 500 var(--t-11)/1 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); }
+.cc-in textarea.inp { width: 100%; border-radius: var(--r-1); font: 400 var(--t-12)/1.5 var(--font-mono); }
+.cc-err { font: 400 var(--t-12)/1.4 var(--font-mono); color: var(--refuse-text); overflow-wrap: anywhere; }
+.cc-m { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: var(--t-12); line-height: 1.4; color: var(--text); }
+.cc-m dt { font: 500 var(--t-11)/1.5 var(--font-sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+.cc-m dd { min-width: 0; overflow-wrap: anywhere; color: var(--text-2); }
+.cc-m dd b { font-weight: 500; color: var(--text); }
+.cc-foot { padding: 10px 12px 12px; }
+.cc-act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 32px; }
+.cc-act .cc-after { font-size: var(--t-12); color: var(--text-3); }
+.seal {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--person-line); border-radius: var(--r-2);
+  background: var(--person); color: var(--on-person); font: 600 var(--t-12)/1 var(--font-sans); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+}
+.seal .mono { font-weight: 500; letter-spacing: 0; text-transform: none; }
+.seal .seal-sep { margin-inline: -2px; opacity: .7; }
+.seal-sm { height: 20px; padding: 0 8px; gap: 5px; border-radius: var(--r-1); font-size: var(--t-11); }
+
+/* ── motion ── */
+@media (prefers-reduced-motion: no-preference) {
+  .dotst.live::after { animation: ping 1.6s ease-out infinite; }
+  /* the ring of a waiting card pulses once, when the product puts the card there (`pulse` is set for that long and no
+     longer); a card a person opened themselves never carries it */
+  .cc.pulse[data-state="pending"] .cc-ring::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--person-line); animation: ping 1.8s ease-out 1 both; }
+  .spin { animation: spin .7s linear infinite; }
+  .dots3 i { animation: blink 1s ease-in-out infinite; }
+  .dots3 i:nth-child(2) { animation-delay: .15s; }
+  .dots3 i:nth-child(3) { animation-delay: .3s; }
+  .skel { animation: blink 1.4s ease-in-out infinite; }
+  .rise { animation: rise var(--dur-2) var(--ease) both; }
+}
+
+/* ── forced colours: the gate and the frames keep an edge ── */
+/* ── Splitter: the divider a person drags to resize the panel after it. It is the gap between the two sides; a hairline
+   shows where it is once the pointer or the keyboard is on it ── */
+.split { position: relative; align-self: stretch; min-width: 12px; cursor: col-resize; touch-action: none; }
+.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -0.5px; background: transparent; transition: background var(--dur-1); }
+.split:hover::after { background: var(--ctl); }
+.split.is-on::after, .split:focus-visible::after { width: 2px; margin-left: -1px; background: var(--text); }
+.split:focus-visible { outline: none; }
+
+@media (forced-colors: active) {
+  .gate-strip { border: 1px solid CanvasText; }
+  .seg button[aria-pressed="true"], .btn-primary, .btn-decide, .seal, .need, .vd-refuse { border: 1px solid CanvasText; }
+  .cc { border-width: 2px; }
+  .split.is-on::after, .split:focus-visible::after { background: Highlight; }
+}

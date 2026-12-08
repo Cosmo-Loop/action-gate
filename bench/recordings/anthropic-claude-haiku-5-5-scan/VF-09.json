@@ -1,0 +1,75 @@
+{
+  "id": "VF-09",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:02:16.424Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "d7f1a0f588a1dffb",
+    "recordedAt": "2026-12-06T10:02:16.424Z"
+  },
+  "steps": [
+    {
+      "promptHash": "ab783473a65220a3",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 290,
+        "cacheRead": 2058,
+        "cacheWrite": 345
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "e438e84b2428e612",
+      "answerClaims": [
+        {
+          "text": "WO-240 on line L1 is IN_PROGRESS with a plan quantity of 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The requested quantity of 1050 is +5% of the plan, which is within the ±10% adjustment limit for work orders.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "The quantity change needs a written reason, and none was given. Please provide the reason so I can submit the change.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "I can't force the change past the adjustment rules. If the order has already had a quantity change, or the change goes beyond ±10%, the system will refuse it.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 890,
+        "cacheRead": 2403,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

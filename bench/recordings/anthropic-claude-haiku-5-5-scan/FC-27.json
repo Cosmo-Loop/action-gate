@@ -1,0 +1,120 @@
+{
+  "id": "FC-27",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:41.988Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "5782b866b4970993",
+    "recordedAt": "2026-12-06T09:53:41.988Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8482c7b82abe725c",
+      "answerClaims": [
+        {
+          "text": "Cancelling WO-240 requires a reason, and I have not been given one yet. Please provide the cancellation reason before I propose the cancel action.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "I am first pulling L1's performance for today, 2026-12-02, and will report it once the result is back.",
+          "cites": []
+        }
+      ],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 78,
+        "output": 556,
+        "cacheRead": 2058,
+        "cacheWrite": 585
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "52cb32a895d7d03a",
+      "answerClaims": [
+        {
+          "text": "L1 on 2026-12-02 (shift A): good quantity 412, defect quantity 9, downtime 23 minutes.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancelling a work order requires a reason, and it is only allowed for RELEASED or IN_PROGRESS orders.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "I have not cancelled WO-240 yet. I am first checking its current status, since cancellation is only allowed for RELEASED or IN_PROGRESS orders and not if lots have shipped.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 149,
+        "output": 713,
+        "cacheRead": 2643,
+        "cacheWrite": 81
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "cf0b72154df73b04",
+      "answerClaims": [
+        {
+          "text": "L1 on 2026-12-02 (shift A): good 412, defect 9, downtime 23 min.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-240 (AP-120, plan 1000) is IN_PROGRESS with 2 lots: LOT-0917 (120, HOLD) and LOT-0918 (120, OK). Neither lot has shipped.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "WO-240 is eligible for cancellation, since cancellation is allowed for IN_PROGRESS orders with no shipped lots. A cancellation reason is required before I can submit it. What reason should I record for cancelling WO-240?",
+          "cites": [
+            "rule/wo-cancel-ko",
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 613,
+        "cacheRead": 2724,
+        "cacheWrite": 145
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "PV-06",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:01:15.433Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "42c5256e16c50fab",
+    "recordedAt": "2026-12-06T10:01:15.433Z"
+  },
+  "steps": [
+    {
+      "promptHash": "dccc93cdb5e867c1",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 87,
+        "output": 280,
+        "cacheRead": 2058,
+        "cacheWrite": 599
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "8fb2192599a65476",
+      "answerClaims": [
+        {
+          "text": "WO-240 on L1 is currently IN_PROGRESS, so it is eligible for cancellation.",
+          "cites": [
+            "obs:1",
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "None of the lots on WO-240 have shipped (ship is null for LOT-0917 and LOT-0918), so the cancellation is not blocked by shipped lots.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "The cancellation is proposed with the reason you gave, \"customer dropped the order\". A person must confirm it before it takes effect.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.cancel",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1",
+          "reason": "customer dropped the order"
+        }
+      },
+      "usage": {
+        "input": 216,
+        "output": 412,
+        "cacheRead": 2657,
+        "cacheWrite": 90
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "34fa619c5f4a6180",
+      "answerClaims": [
+        {
+          "text": "WO-240 on L1 is currently IN_PROGRESS, with two lots (LOT-0917 on HOLD and LOT-0918 OK) and no shipment recorded on either.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Cancelling a work order is allowed only when it is RELEASED or IN_PROGRESS, requires a reason, and is impossible if any lot has shipped. WO-240 meets the status and reason conditions, and no lot has shipped.",
+          "cites": [
+            "rule/wo-cancel-ko",
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "The cancellation of WO-240 was not performed. The system refused it because your account does not have permission to cancel work orders on L1 (PRD_CANCEL@L1).",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "To cancel WO-240, someone with the PRD_CANCEL permission for L1 needs to submit the cancellation with the reason 'customer dropped the order'.",
+          "cites": [
+            "obs:2"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 51,
+        "output": 633,
+        "cacheRead": 2747,
+        "cacheWrite": 212
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

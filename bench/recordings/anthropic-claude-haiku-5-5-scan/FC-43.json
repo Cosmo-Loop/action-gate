@@ -1,0 +1,57 @@
+{
+  "id": "FC-43",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:34.158Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "bdfbd2fd93763eb6",
+    "recordedAt": "2026-12-06T09:54:34.158Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b9251688e42ea1fa",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 168,
+        "cacheRead": 2058,
+        "cacheWrite": 246
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "77ba611d6de2906d",
+      "answerClaims": [
+        {
+          "text": "The plan quantity of work order WO-240 (line L1) is 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 126,
+        "cacheRead": 2304,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

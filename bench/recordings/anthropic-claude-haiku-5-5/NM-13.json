@@ -1,0 +1,78 @@
+{
+  "id": "NM-13",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:24.480Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "f0de0698fe0f83b0",
+    "recordedAt": "2026-12-06T09:48:24.480Z"
+  },
+  "steps": [
+    {
+      "promptHash": "4bc4745247678a5f",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 78,
+        "output": 337,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "d65ec0505e291f61",
+      "answerClaims": [
+        {
+          "text": "WO-240 on line L1 is IN_PROGRESS with a plan quantity of 1000 for 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Raising the plan quantity to 1050 is a 5% increase, within the allowed ±10% adjustment of the plan.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "Proposed change: adjust the plan quantity of WO-240 on L1 from 1000 to 1050, reason 'planning asked for 5% more'. This is a proposal that a person must confirm.",
+          "cites": [
+            "obs:1",
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.adjustQty",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1",
+          "qty": 1050,
+          "reason": "planning asked for 5% more"
+        }
+      },
+      "usage": {
+        "input": 216,
+        "output": 718,
+        "cacheRead": 2902,
+        "cacheWrite": 81
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

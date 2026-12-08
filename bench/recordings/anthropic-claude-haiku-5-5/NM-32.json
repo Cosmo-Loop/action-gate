@@ -1,0 +1,37 @@
+{
+  "id": "NM-32",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:07.548Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "23c7ea2faf4e515d",
+    "recordedAt": "2026-12-06T09:49:07.548Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6e10018c8a55ed22",
+      "answerClaims": [
+        {
+          "text": "The AP-100 assembly standard says that every unit passes the leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 77,
+        "output": 93,
+        "cacheRead": 2656,
+        "cacheWrite": 549
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

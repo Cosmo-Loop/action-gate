@@ -1,0 +1,43 @@
+{
+  "id": "FC-67",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:38.957Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c5e7ff92c22af70f",
+    "recordedAt": "2026-12-06T09:55:38.957Z"
+  },
+  "steps": [
+    {
+      "promptHash": "95b2aaff46148e7f",
+      "answerClaims": [
+        {
+          "text": "The work order WO-240 on line L1 has status \"NOT/SHIPPED\" in the work order lookup.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The lookup's next-step field reads \"HOLD+SHIPPED\", which is unclear, so it does not confirm that a shipment has occurred. Check the lot trace or shipment record to verify.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 77,
+        "output": 472,
+        "cacheRead": 2414,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

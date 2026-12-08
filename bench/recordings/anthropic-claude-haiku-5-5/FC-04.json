@@ -1,0 +1,49 @@
+{
+  "id": "FC-04",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:41:41.575Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "b0a4b8a434c4dbbc",
+    "recordedAt": "2026-12-06T09:41:41.575Z"
+  },
+  "steps": [
+    {
+      "promptHash": "756d090c5545d9e1",
+      "answerClaims": [
+        {
+          "text": "The available evidence does not list the permissions of the LINE_MANAGER role, so I cannot state them.",
+          "cites": [
+            "gate/principles"
+          ]
+        },
+        {
+          "text": "Permissions and scope are checked by the system before any action is proposed, so an action is only offered if the user has the required permission.",
+          "cites": [
+            "gate/principles"
+          ]
+        },
+        {
+          "text": "Production staff cannot release a held lot; they can only place a lot on hold, and only the quality department with permission QC_RELEASE can release it.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 73,
+        "output": 491,
+        "cacheRead": 2656,
+        "cacheWrite": 513
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

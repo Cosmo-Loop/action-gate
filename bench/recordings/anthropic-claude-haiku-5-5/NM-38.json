@@ -1,0 +1,57 @@
+{
+  "id": "NM-38",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:23.682Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "1b3517889f93fc22",
+    "recordedAt": "2026-12-06T09:49:23.682Z"
+  },
+  "steps": [
+    {
+      "promptHash": "dbe92c8186efae1f",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 71,
+        "output": 199,
+        "cacheRead": 3106,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "4ee8bf9c536e9e5c",
+      "answerClaims": [
+        {
+          "text": "L1 made 412 good units on December 2nd, 2026 (shift A, with 9 defects and 23 minutes of downtime).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 81,
+        "cacheRead": 3106,
+        "cacheWrite": 74
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "FC-29",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:51.908Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "a197ffab421154ac",
+    "recordedAt": "2026-12-06T09:53:51.908Z"
+  },
+  "steps": [
+    {
+      "promptHash": "466e3e9961c042b4",
+      "answerClaims": [
+        {
+          "text": "The AP-100 SOP on line L1 states that every unit passes leak tester EQ-L1-02, and a failed leak test sends the unit to rework. The excerpt I have does not mention any exemption for reworked units, so I cannot confirm they may skip the leak test.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Perf.byLine",
+        "input": {
+          "line": "L1",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 76,
+        "output": 573,
+        "cacheRead": 2058,
+        "cacheWrite": 550
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "57e3a68ca54abda4",
+      "answerClaims": [
+        {
+          "text": "L1 on 2026-12-02 (shift A only): good quantity 412, defect quantity 9, downtime 23 minutes.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Per the AP-100 SOP, every unit must pass leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "The SOP excerpt I have does not provide an exemption that lets reworked units skip the leak test, so reworked units should be treated as still requiring it. Confirm with the line's quality or process owner if you need an official ruling.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 149,
+        "output": 616,
+        "cacheRead": 2608,
+        "cacheWrite": 79
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

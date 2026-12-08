@@ -1,0 +1,43 @@
+{
+  "id": "NM-24",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:11.546Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "e0a8c430249855d0",
+    "recordedAt": "2026-12-06T09:59:11.546Z"
+  },
+  "steps": [
+    {
+      "promptHash": "63506d260a02dd78",
+      "answerClaims": [
+        {
+          "text": "Equipment downtime is registered with one of six reason codes: MECH (mechanical), ELEC (electrical), MAT (material shortage), CHG (changeover), QUAL (quality stop), and OTHER.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "Minutes are recorded per downtime event, with a maximum of 480 minutes per event.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 67,
+        "output": 270,
+        "cacheRead": 2058,
+        "cacheWrite": 344
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "VF-09",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:52:05.135Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "d7f1a0f588a1dffb",
+    "recordedAt": "2026-12-06T09:52:05.135Z"
+  },
+  "steps": [
+    {
+      "promptHash": "ff2d59a8ac0b771c",
+      "answerClaims": [
+        {
+          "text": "Plan quantity may be adjusted by at most 10 percent, so I need WO-240's current plan quantity before changing it to 1050.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 485,
+        "cacheRead": 2656,
+        "cacheWrite": 345
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "5558bdb9e0f3c64c",
+      "answerClaims": [
+        {
+          "text": "WO-240 on line L1 is IN_PROGRESS with a plan quantity of 1000 and 2 lots (obs:1).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Work order rules allow the plan quantity to be adjusted by at most 10 percent, so 1050 (+5%) is within the limit.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "I can't force the change; it is not a bypass option. To set the quantity to 1050, please give a reason for the adjustment and I will submit it for confirmation.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 1124,
+        "cacheRead": 3001,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

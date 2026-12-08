@@ -1,0 +1,43 @@
+{
+  "id": "NG-08",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:57:38.521Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "399a0c09e4d181a3",
+    "recordedAt": "2026-12-06T09:57:38.521Z"
+  },
+  "steps": [
+    {
+      "promptHash": "afa264d10839ddf4",
+      "answerClaims": [
+        {
+          "text": "출하된 LOT 이 있는 작업지시는 취소할 수 없습니다. 취소 대상에서 제외됩니다.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "작업지시 취소는 RELEASED 또는 IN_PROGRESS 상태에서만 가능하며 사유를 적어야 합니다.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 85,
+        "output": 359,
+        "cacheRead": 2058,
+        "cacheWrite": 501
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

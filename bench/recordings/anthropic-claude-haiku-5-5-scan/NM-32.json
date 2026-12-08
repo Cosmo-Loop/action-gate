@@ -1,0 +1,37 @@
+{
+  "id": "NM-32",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:29.825Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "23c7ea2faf4e515d",
+    "recordedAt": "2026-12-06T09:59:29.825Z"
+  },
+  "steps": [
+    {
+      "promptHash": "a3f5f35b1d3bcb6f",
+      "answerClaims": [
+        {
+          "text": "The AP-100 air purifier final assembly standard says that every unit passes leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 77,
+        "output": 234,
+        "cacheRead": 2058,
+        "cacheWrite": 549
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# release — publishes the five packages to npm when a version tag vX.Y.Z is pushed.
+#
+#   verify   the whole ci workflow (same jobs, same steps), so a release is verified exactly as a merge is; the public
+#            scan must have the FORBIDDEN_PATTERNS secret here (a merge from a fork runs without it).
+#   pack     no write permission: the tag must name a commit on main; the root, the five packages and the CHANGELOG
+#            must all carry the tag's version (scripts/release-pack.mjs); then the packages are built once, packed in
+#            dependency order and handed to the next job as an artifact.
+#   publish  runs in the protected `npm-release` environment (configure required reviewers in the repository settings),
+#            is the only job with id-token: write, installs nothing from the lockfile and runs no package scripts: it
+#            publishes the tarballs the pack job produced. A version already on the registry is skipped, so re-running
+#            the workflow after a partial failure publishes only what is missing.
+#
+#   Authentication: npm trusted publishing (OIDC) for this repository and workflow, or an NPM_TOKEN secret in the
+#   npm-release environment. Trusted publishing needs npm 11.5.1 or newer, which the publish job installs.
+#   Order of operations for a first release: make the repository public first, then push the tag. npm refuses
+#   provenance generated from a private repository, so a tag pushed while the repository is private fails at publish.
+name: release
+permissions: {}
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+on:
+  push:
+    tags: ['v*.*.*']
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      require-patterns: true
+    secrets:
+      FORBIDDEN_PATTERNS: ${{ secrets.FORBIDDEN_PATTERNS }}
+
+  pack:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (full history, to see main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag names a commit on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+      # No dependency cache here: a poisoned cache entry must not reach the build that is published.
+      - name: Set up Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Install dependencies (lockfile)
+        run: npm ci
+      - name: Build the core and the ui
+        run: npm run build
+      - name: Check the published files of every package
+        run: npm run packages:check
+      - name: Check every version against the tag and pack in dependency order
+        run: node scripts/release-pack.mjs "$GITHUB_REF_NAME" tarballs
+      - name: Hand the tarballs to the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarballs
+          path: tarballs/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Set up Node.js 22 for the npm registry
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Install npm 11 (trusted publishing needs 11.5.1 or newer)
+        run: npm install --global --ignore-scripts npm@11.21.3 && npm --version
+      - name: Take the tarballs from the pack job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarballs
+          path: tarballs
+      - name: Publish in dependency order, skipping versions already on the registry
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -eu
+          while read -r name version file; do
+            if npm view "$name@$version" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+              echo "$name@$version is already on the registry, skipped"
+              continue
+            fi
+            npm publish "tarballs/$file" --access public --provenance --ignore-scripts
+            echo "$name@$version published"
+          done < tarballs/publish-order.txt

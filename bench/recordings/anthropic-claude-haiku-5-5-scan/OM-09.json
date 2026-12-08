@@ -1,0 +1,56 @@
+{
+  "id": "OM-09",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T10:00:27.761Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "6ff8dd30354206fe",
+    "recordedAt": "2026-12-06T10:00:27.761Z"
+  },
+  "steps": [
+    {
+      "promptHash": "fea32305a37036e6",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Insp.list",
+        "input": {
+          "lot": "LOT-0917"
+        }
+      },
+      "usage": {
+        "input": 71,
+        "output": 91,
+        "cacheRead": 2058,
+        "cacheWrite": 621
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "ca417249b03ad176",
+      "answerClaims": [
+        {
+          "text": "I can't show the inspection records for LOT-0917. The inspection lookup was refused because your account lacks the QC_VIEW permission.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 43,
+        "output": 274,
+        "cacheRead": 2679,
+        "cacheWrite": 74
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

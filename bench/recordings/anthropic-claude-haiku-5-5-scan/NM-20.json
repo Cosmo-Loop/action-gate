@@ -1,0 +1,38 @@
+{
+  "id": "NM-20",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:59:05.316Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "31dbb7e4507c94e9",
+    "recordedAt": "2026-12-06T09:59:05.316Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f6752b4d49a8b2e5",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.adjustQty",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2",
+          "qty": 380,
+          "reason": "material shortage"
+        }
+      },
+      "usage": {
+        "input": 72,
+        "output": 382,
+        "cacheRead": 2058,
+        "cacheWrite": 349
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

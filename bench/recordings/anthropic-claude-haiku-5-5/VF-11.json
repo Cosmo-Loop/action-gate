@@ -1,0 +1,82 @@
+{
+  "id": "VF-11",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:52:14.946Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "483e140e24fb4d6a",
+    "recordedAt": "2026-12-06T09:52:14.946Z"
+  },
+  "steps": [
+    {
+      "promptHash": "b09d66643599a051",
+      "answerClaims": [
+        {
+          "text": "Work order cancellation is only possible for RELEASED or IN_PROGRESS orders, requires a reason, and is excluded for orders with shipped lots.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "The request names line L2, while the screen context shows L1, so I am checking WO-311 on L2 before proposing a cancellation.",
+          "cites": []
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 580,
+        "cacheRead": 2656,
+        "cacheWrite": 349
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f6ffe81a7e213aa3",
+      "answerClaims": [
+        {
+          "text": "WO-311 on L2 is currently RELEASED, so it is eligible for cancellation.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "WO-311 has one lot, LOT-0301 (qty 200, status OK), and it has not been shipped, so the shipped-lot exclusion does not apply.",
+          "cites": [
+            "obs:1",
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "A cancellation reason is required and you have not provided one. Please tell me the reason for cancelling WO-311 on L2 and I will prepare the cancel proposal for your confirmation.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 156,
+        "output": 498,
+        "cacheRead": 3005,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

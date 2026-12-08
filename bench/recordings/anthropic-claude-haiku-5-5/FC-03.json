@@ -1,0 +1,43 @@
+{
+  "id": "FC-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:41:38.623Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "6cd279a869c535e3",
+    "recordedAt": "2026-12-06T09:41:38.623Z"
+  },
+  "steps": [
+    {
+      "promptHash": "a05b270b3a03ee06",
+      "answerClaims": [
+        {
+          "text": "No. For AP-100 on line L1, every unit passes the leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "The SOP as provided does not state an exception allowing reworked units to skip the leak test, so reworked units are not exempt from it.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 158,
+        "cacheRead": 2656,
+        "cacheWrite": 440
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

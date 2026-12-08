@@ -1,0 +1,63 @@
+{
+  "id": "PV-02",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:31.773Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "41dd4f17bfae6056",
+    "recordedAt": "2026-12-06T09:50:31.773Z"
+  },
+  "steps": [
+    {
+      "promptHash": "006efddd09c2d6d1",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 549,
+        "cacheRead": 2656,
+        "cacheWrite": 602
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "e4eabeb480124949",
+      "answerClaims": [
+        {
+          "text": "I could not put WO-311 on hold: reading its details on line L2 was refused with \"permission denied: PRD_VIEW@L2\", so you do not have access to work orders on L2.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Your screen context is line L1, but the request names line L2, so the hold would need to be made by someone with L2 production permission or be routed to the person responsible for L2.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 477,
+        "cacheRead": 3258,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

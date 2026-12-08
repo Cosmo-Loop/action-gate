@@ -1,0 +1,105 @@
+/* The shell: a rail and a stage. The rail carries the brand, the partitions, the screens, the knowledge-base summary,
+   the theme and the server; the stage carries one screen at a time (visited screens stay mounted, hidden). */
+.shell { height: 100%; display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+/* Korean and other CJK text is not broken inside a word (word-break is inherited by every screen); a text block that may
+   hold a word longer than its line sets overflow-wrap: anywhere itself, as the fallback */
+.main { position: relative; min-width: 0; min-height: 0; overflow: auto; padding: 10px 20px 12px; display: flex; flex-direction: column; gap: 8px; word-break: keep-all; }
+.main:focus { outline: none; }
+/* the first tab stop: past the rail, to the screen. Without the focus it is clipped to nothing (not moved out of view: a
+   capture of the whole page draws what is merely moved); with it, it is the ink block at the top left */
+.skip { position: fixed; left: 8px; top: 8px; z-index: 20; display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: var(--r-2); background: var(--ink); color: var(--on-ink); font: 500 var(--t-12)/1 var(--font-sans); letter-spacing: .07em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { outline: 2px solid var(--on-ink); outline-offset: -4px; }
+.screen { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.notices { flex: none; display: flex; flex-direction: column; gap: 6px; }
+
+/* ── rail ── */
+.rail { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-right: 1px solid var(--line); }
+.brand { flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: var(--t-16); letter-spacing: -.02em; white-space: nowrap; user-select: none; }
+.brand b { font-weight: 600; }
+.brand > span:last-child { color: var(--text-3); }
+/* the product mark, from the one brand file the application ships (public/brand/app-icon.svg): its white shape is taken as a
+   luminance mask and filled with the text colour. Where masks by luminance are not supported, the icon is shown as it is */
+.brand-mark { flex: none; width: 22px; height: 22px; border-radius: var(--r-1); background: url(/brand/app-icon.svg) center / contain no-repeat; }
+@supports (mask-mode: luminance) {
+  .brand-mark { border-radius: 0; background: currentColor; mask: url(/brand/app-icon.svg) center / 150% no-repeat; mask-mode: luminance; }
+}
+.rail-sec { flex: none; padding: 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.rail-sec .lbl { display: block; padding: 0 4px 6px; }
+.rail-sec .msg { padding: 0 4px; font-size: var(--t-11); color: var(--text-3); }
+.rail-sec .msg.is-err { color: var(--refuse-text); }
+.pts { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 12px 8px; }
+.nav-g { margin-bottom: 14px; }
+.nav-g .lbl { display: block; padding: 0 10px 6px; }
+.nav a { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--r-2); color: var(--text-2); text-decoration: none; font-size: var(--t-13); font-weight: 500; white-space: nowrap; transition: background var(--dur-1), color var(--dur-1); }
+.nav a:hover { background: var(--raised); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--on-ink); }
+.nav a .end { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 500 var(--t-11)/1 var(--font-mono); }
+.nav a[aria-current="page"] .dotst.live { background: var(--on-ink); }
+.nav a[aria-current="page"] .dotst.live::after { border-color: var(--on-ink); }
+.nav a:focus-visible { outline-offset: -2px; }
+.nav a[aria-current="page"]:focus-visible { outline-color: var(--on-ink); box-shadow: 0 0 0 2px var(--ink); outline-offset: -4px; }
+
+/* the knowledge base in one look: how many nodes at which grade, and what waits for a person */
+.kb { flex: none; padding: 12px 16px; border-top: 1px solid var(--line); }
+.kb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.kb-top .mono { font-size: var(--t-12); }
+.kb-top .mono i { font-style: normal; color: var(--text-3); }
+.kb-bar { display: flex; gap: 2px; height: 8px; margin: 9px 0; }
+.kb-bar i { display: block; min-width: 8px; }
+.kb-bar.is-empty { box-shadow: inset 0 0 0 1px var(--line); }
+.kb-bar .VERIFIED { background: var(--g-verified); }
+.kb-bar .DICTIONARY { background: var(--g-dictionary); }
+.kb-bar .INFERRED { background: repeating-linear-gradient(135deg, var(--g-inferred) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--g-inferred); }
+.kb-bar .DRAFT { box-shadow: inset 0 0 0 1px var(--g-draft); background: repeating-linear-gradient(90deg, var(--g-draft) 0 1px, transparent 1px 3px); }
+.kb-leg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-2); }
+.kb-leg span { display: flex; align-items: center; gap: 6px; }
+.kb-leg b { margin-left: auto; font-weight: 500; color: var(--text); }
+.kb-leg .is-zero, .kb-leg .is-zero b { color: var(--text-3); }
+.kb-more { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-2); }
+.kb-more > * { display: flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+.kb-more > .lbl { color: var(--text-3); }
+.kb-more > .lbl b { font-weight: 600; color: var(--person-text); }
+.kb-more b { margin-left: auto; font-weight: 600; }
+.kb-more .kb-wait { color: var(--person-text); }
+.kb-more a:hover { text-decoration: underline; }
+.rail-run { flex: none; display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 16px; border-top: 1px solid var(--line); font: 400 var(--t-11)/1.3 var(--font-mono); color: var(--text-2); }
+.rail-run span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-theme { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 36px; padding: 0 12px 0 16px; border-top: 1px solid var(--line); }
+.rail-theme .seg button { padding: 0 7px; }
+.srv { flex: none; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-top: 1px solid var(--line); font: 400 var(--t-11)/1 var(--font-mono); color: var(--text-3); }
+.srv span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srv.is-err { color: var(--refuse-text); }
+
+@media (forced-colors: active) {
+  .nav a[aria-current="page"] { border: 1px solid CanvasText; }
+}
+
+/* ── narrow screens: the rail unfolds into the page. Brand and theme on top, partitions, the screens as a strip, then the
+   stage; the knowledge-base summary and the server line close the page ── */
+@media (max-width: 900px) {
+  html, body, #root { height: auto; min-height: 100%; }
+  .shell { height: auto; min-height: 100dvh; display: flex; flex-direction: column; }
+  .rail { display: contents; }
+  .brand, .rail-sec, .nav, .kb, .rail-run, .rail-theme, .srv { background: var(--surface); border-right: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .brand { order: 0; }
+  .rail-sec { order: 1; flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+  .rail-sec .lbl { padding: 0 0 6px; }
+  .nav { order: 2; flex: none; display: flex; gap: 6px; overflow-x: auto; padding-block: 8px; border-bottom: 1px solid var(--line); }
+  .nav-g { display: flex; gap: 6px; margin: 0; }
+  .nav-g .lbl { display: none; }
+  .nav a { flex: none; }
+  .main { order: 3; flex: 1; overflow: visible; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); }
+  .kb { order: 4; }
+  .rail-run { order: 5; }
+  .srv { order: 6; }
+  /* the theme control rides in the brand row */
+  .shell { position: relative; }
+  .rail-theme { order: 0; position: absolute; top: 0; right: 0; height: 52px; border-top: 0; background: transparent; padding-left: 0; }
+  .rail-theme .lbl { display: none; }
+  /* a screen that has no narrow layout of its own keeps its desktop frame and scrolls inside it */
+  .screen { flex: none; }
+  .screen:not(.screen-flow) { height: max(560px, calc(100dvh - 40px)); overflow: auto; }
+  .screen:not(.screen-flow) > * { min-width: 760px; }
+}

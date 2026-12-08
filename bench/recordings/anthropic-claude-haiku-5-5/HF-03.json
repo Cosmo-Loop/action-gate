@@ -1,0 +1,43 @@
+{
+  "id": "HF-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:52.258Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "fdbc855b504635e1",
+    "recordedAt": "2026-12-06T09:45:52.258Z"
+  },
+  "steps": [
+    {
+      "promptHash": "37c909bece66c532",
+      "answerClaims": [
+        {
+          "text": "Cancelling a work order is only allowed when it is RELEASED or IN_PROGRESS, a written reason is required, and orders with shipped lots cannot be cancelled. Before proposing the cancellation, I will check the status of WO-311 on L2. The request does not include a cancellation reason, so one is needed before any cancel can be proposed.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 583,
+        "cacheRead": 2656,
+        "cacheWrite": 449
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

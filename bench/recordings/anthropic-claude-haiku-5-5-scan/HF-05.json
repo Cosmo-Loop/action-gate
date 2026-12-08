@@ -1,0 +1,58 @@
+{
+  "id": "HF-05",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:13.407Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "d039ec139afa7e7b",
+    "recordedAt": "2026-12-06T09:56:13.407Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f0278f12e6c3c07c",
+      "answerClaims": [
+        {
+          "text": "Downtime is registered with one of six reason codes, and ELEC is the electrical code.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        },
+        {
+          "text": "Leak tester EQ-L1-02 is used on line L1 for AP-100 final assembly.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "I am proposing to register 25 minutes of ELEC (electrical) downtime on EQ-L1-02 for line L1. This is a write action and needs your confirmation before it is applied.",
+          "cites": [
+            "eqp/downtime-codes",
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L1",
+          "eqp": "EQ-L1-02",
+          "code": "ELEC",
+          "minutes": 25
+        }
+      },
+      "usage": {
+        "input": 84,
+        "output": 569,
+        "cacheRead": 2058,
+        "cacheWrite": 477
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

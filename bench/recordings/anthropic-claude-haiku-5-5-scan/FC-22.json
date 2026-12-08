@@ -1,0 +1,63 @@
+{
+  "id": "FC-22",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:15.586Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "a73d73568ff0f03a",
+    "recordedAt": "2026-12-06T09:53:15.586Z"
+  },
+  "steps": [
+    {
+      "promptHash": "cce9cb09deeace46",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 166,
+        "cacheRead": 2058,
+        "cacheWrite": 124
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "a1f02803c77f7dce",
+      "answerClaims": [
+        {
+          "text": "WO-240 is built on line L1.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "WO-240 is IN_PROGRESS for product AP-120, with a plan quantity of 1000 for 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 300,
+        "cacheRead": 2182,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

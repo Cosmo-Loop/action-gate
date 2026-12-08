@@ -1,0 +1,43 @@
+{
+  "id": "NM-27",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:58.010Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "d974cde0ad934162",
+    "recordedAt": "2026-12-06T09:48:58.010Z"
+  },
+  "steps": [
+    {
+      "promptHash": "611ff10036c8c916",
+      "answerClaims": [
+        {
+          "text": "No. Commands are never executed without confirmation: the assistant only proposes them, and a person must confirm before anything runs.",
+          "cites": [
+            "gate/principles"
+          ]
+        },
+        {
+          "text": "The gate decides whether a proposed action is allowed, and permission and scope are checked before an action is proposed.",
+          "cites": [
+            "gate/principles"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 71,
+        "output": 129,
+        "cacheRead": 2656,
+        "cacheWrite": 86
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

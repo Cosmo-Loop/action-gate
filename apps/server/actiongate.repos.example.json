@@ -1,0 +1,112 @@
+{
+  "_note": "Repositories the Dev adapter may propose changes to. Copy to actiongate.repos.json (git-ignored) and replace the paths. pr.kind is \"gitea\" (pr.base = the Gitea URL), \"github\" (pr.base optional, default https://api.github.com) or \"stub\" (no network; local runs and tests); the token is read from the environment variable named in tokenEnv. allow is required; deny narrows it; protected names files the agent never writes even inside allow — package manifests, lock files, git and CI definitions are protected by default, so add whatever your gates execute or read as configuration (test runners, tsconfig, build scripts).",
+  "repos": [
+    {
+      "id": "actiongate",
+      "path": "/path/to/action-gate",
+      "base": "main",
+      "allow": [
+        "packages/**",
+        "apps/**",
+        "examples/**",
+        "docs/**",
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "deny": [
+        "**/.env",
+        "**/.env.*",
+        "apps/server/actiongate.db.json",
+        "apps/server/actiongate.providers.json",
+        "apps/server/actiongate.repos.json",
+        ".kb-local/**",
+        ".kb-src/**",
+        ".kb-work/**",
+        "**/node_modules/**",
+        "**/dist/**"
+      ],
+      "protected": [
+        "**/tsconfig*.json",
+        "**/vite.config.*",
+        "scripts/**"
+      ],
+      "gates": [
+        {
+          "id": "build",
+          "cmd": "npm run build",
+          "timeoutMs": 300000
+        },
+        {
+          "id": "tsc-server",
+          "cmd": "cd apps/server && npx tsc --noEmit -p tsconfig.json",
+          "timeoutMs": 300000
+        },
+        {
+          "id": "test",
+          "cmd": "node scripts/test-all.mjs dev-path studio-agent ingest hospital-authoring library-authoring",
+          "timeoutMs": 900000
+        }
+      ],
+      "pr": {
+        "kind": "gitea",
+        "base": "https://git.example.com",
+        "owner": "your-org",
+        "repo": "action-gate",
+        "tokenEnv": "GITEA_TOKEN"
+      },
+      "maxActive": 3
+    },
+    {
+      "id": "host-backend",
+      "path": "/path/to/host-backend",
+      "base": "main",
+      "allow": [
+        "src/**",
+        "test/**",
+        "migrations/**",
+        "seed/**",
+        "docs/**",
+        "README.md",
+        "CHANGELOG.md"
+      ],
+      "deny": [
+        "**/.env",
+        "**/.env.*",
+        "**/node_modules/**",
+        "**/dist/**",
+        "legacy/**",
+        "scripts/out/**"
+      ],
+      "protected": [
+        "**/tsconfig*.json",
+        "**/vitest.config.*",
+        "scripts/**"
+      ],
+      "gates": [
+        {
+          "id": "typecheck",
+          "cmd": "npm run typecheck",
+          "timeoutMs": 300000
+        },
+        {
+          "id": "boundary",
+          "cmd": "npm run verify:boundary",
+          "timeoutMs": 120000
+        },
+        {
+          "id": "test",
+          "cmd": "npx vitest run",
+          "timeoutMs": 600000
+        }
+      ],
+      "pr": {
+        "kind": "gitea",
+        "base": "https://git.example.com",
+        "owner": "your-org",
+        "repo": "host-backend",
+        "tokenEnv": "GITEA_TOKEN"
+      },
+      "maxActive": 2
+    }
+  ]
+}

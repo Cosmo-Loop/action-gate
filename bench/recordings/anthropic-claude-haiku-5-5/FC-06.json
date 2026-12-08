@@ -1,0 +1,56 @@
+{
+  "id": "FC-06",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:41:47.873Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "bd50a0641f8fc3e8",
+    "recordedAt": "2026-12-06T09:41:47.873Z"
+  },
+  "steps": [
+    {
+      "promptHash": "06444ee1dfcd1b77",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Sop.get",
+        "input": {
+          "id": "sop/AP-100-assembly"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 439,
+        "cacheRead": 2656,
+        "cacheWrite": 468
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "282402149986ee43",
+      "answerClaims": [
+        {
+          "text": "The noise limit for AP-100 at final inspection is 45.0 dB(A).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 211,
+        "output": 65,
+        "cacheRead": 3124,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

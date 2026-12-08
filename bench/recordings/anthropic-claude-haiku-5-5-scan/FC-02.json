@@ -1,0 +1,37 @@
+{
+  "id": "FC-02",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:52:19.887Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "b62b4d301a5f41fa",
+    "recordedAt": "2026-12-06T09:52:19.887Z"
+  },
+  "steps": [
+    {
+      "promptHash": "16af3933e0425ba9",
+      "answerClaims": [
+        {
+          "text": "The torque for the AP-100 housing screws is 1.2 Nm.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 72,
+        "output": 69,
+        "cacheRead": 2058,
+        "cacheWrite": 247
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

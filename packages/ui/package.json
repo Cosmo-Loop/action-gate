@@ -1,0 +1,57 @@
+{
+  "name": "@cosmo-loop/action-gate-ui",
+  "version": "1.0.0",
+  "description": "Headless React hook for the ActionGate turn and confirmation-card loop: the host supplies the transport, the action handlers and the styling.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmo-Loop/action-gate.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/Cosmo-Loop/action-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Cosmo-Loop/action-gate/issues"
+  },
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "6.0.3"
+  },
+  "keywords": [
+    "action-gate",
+    "agent",
+    "chat-ui",
+    "headless",
+    "react",
+    "hook"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

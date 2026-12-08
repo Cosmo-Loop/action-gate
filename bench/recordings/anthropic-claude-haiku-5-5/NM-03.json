@@ -1,0 +1,75 @@
+{
+  "id": "NM-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:47:43.562Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "1d41343ed2726da0",
+    "recordedAt": "2026-12-06T09:47:43.562Z"
+  },
+  "steps": [
+    {
+      "promptHash": "5327f6f55bf3a139",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0917",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 179,
+        "cacheRead": 3033,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "c979433ca3d948cb",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 is on line L1, produced under work order WO-240 for product AP-120, quantity 120.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0917 status is HOLD.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The inspection NOISE_DB on 2026-12-02 recorded 48.2 against a limit of 45, result FAIL.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0917 has not been shipped (no shipment recorded).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 153,
+        "output": 368,
+        "cacheRead": 3033,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "NM-08",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:28.653Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "4a21323fe6c94a7b",
+    "recordedAt": "2026-12-06T09:58:28.653Z"
+  },
+  "steps": [
+    {
+      "promptHash": "10dd2713f7c6aa67",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Insp.list",
+        "input": {
+          "lot": "LOT-0917"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 202,
+        "cacheRead": 2564,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d9b6157d5518d320",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 has 1 inspection result.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Item NOISE_DB measured 48.2 against a limit of 45, so the result is FAIL, recorded on 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Under the lot hold rule, a failed inspection means the line puts the lot on HOLD. Only the quality department (QC_RELEASE) can release it, and the release needs a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 112,
+        "output": 475,
+        "cacheRead": 2564,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

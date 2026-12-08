@@ -1,0 +1,43 @@
+{
+  "id": "NM-40",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:29.513Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "c21f4a163ebf76b6",
+    "recordedAt": "2026-12-06T09:49:29.513Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f928f40d7e9995f9",
+      "answerClaims": [
+        {
+          "text": "WO-102 was not cancelled because its status is PLANNED, and the cancel attempt failed with: \"execution failed ERROR: status PLANNED cannot be cancelled\".",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Work orders can only be cancelled when they are RELEASED or IN_PROGRESS, and a cancellation requires a reason.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 69,
+        "output": 289,
+        "cacheRead": 3089,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

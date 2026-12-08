@@ -1,0 +1,62 @@
+{
+  "id": "NM-08",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:03.719Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "4a21323fe6c94a7b",
+    "recordedAt": "2026-12-06T09:48:03.719Z"
+  },
+  "steps": [
+    {
+      "promptHash": "817102bec5c2574b",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Insp.list",
+        "input": {
+          "lot": "LOT-0917"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 216,
+        "cacheRead": 3162,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "87928e681066888f",
+      "answerClaims": [
+        {
+          "text": "LOT-0917 has 1 inspection result.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Item NOISE_DB measured 48.2 against a limit of 45, with result FAIL, recorded on 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 112,
+        "output": 256,
+        "cacheRead": 3162,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

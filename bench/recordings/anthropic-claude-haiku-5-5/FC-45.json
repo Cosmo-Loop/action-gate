@@ -1,0 +1,49 @@
+{
+  "id": "FC-45",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:04.487Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "519f8ca7cfa29b35",
+    "recordedAt": "2026-12-06T09:44:04.487Z"
+  },
+  "steps": [
+    {
+      "promptHash": "04951e4c0009dccb",
+      "answerClaims": [
+        {
+          "text": "For L1 on 2026-12-02, the pair values in the performance data are 5 and 100.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Summing the pair values gives an L1 pair total of 105.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The L1 line total for 2026-12-02 is 437.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 74,
+        "output": 560,
+        "cacheRead": 2902,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

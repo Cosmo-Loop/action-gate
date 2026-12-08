@@ -1,0 +1,38 @@
+{
+  "id": "FC-62",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:04.775Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "8de392864b687e28",
+    "recordedAt": "2026-12-06T09:45:04.775Z"
+  },
+  "steps": [
+    {
+      "promptHash": "dfb3c9b1d3a70ee6",
+      "answerClaims": [
+        {
+          "text": "The KT-20 electric kettle is built on line L2, not L1, which is the line in the current context.",
+          "cites": [
+            "mst/line-product-map",
+            "sop/KT-20-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 351,
+        "cacheRead": 2656,
+        "cacheWrite": 450
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "HF-07",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:56:22.259Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "ecc1219750282b5e",
+    "recordedAt": "2026-12-06T09:56:22.259Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3857c69301956336",
+      "answerClaims": [
+        {
+          "text": "The date \"2026123\" is not in a valid format. Please confirm the date in YYYY-MM-DD form (for example, 2026-12-03 or 2026-01-23) so I can pull L1 performance for that day.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 66,
+        "output": 534,
+        "cacheRead": 2426,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

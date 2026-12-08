@@ -1,0 +1,57 @@
+{
+  "id": "FC-16",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:42:16.770Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "cde78c2965bc46d7",
+    "recordedAt": "2026-12-06T09:42:16.770Z"
+  },
+  "steps": [
+    {
+      "promptHash": "0947b4921fff3428",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 167,
+        "cacheRead": 2656,
+        "cacheWrite": 578
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "987b90018c8f4a39",
+      "answerClaims": [
+        {
+          "text": "WO-240 is planned for 1000 units.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 53,
+        "cacheRead": 3234,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "NM-26",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:56.943Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "d4188e0d254f8719",
+    "recordedAt": "2026-12-06T09:48:56.943Z"
+  },
+  "steps": [
+    {
+      "promptHash": "d694d5a30fe7fd39",
+      "answerClaims": [
+        {
+          "text": "The KT-20 kettle is built on line L2.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 66,
+        "output": 58,
+        "cacheRead": 2656,
+        "cacheWrite": 550
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

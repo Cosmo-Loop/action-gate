@@ -1,0 +1,132 @@
+/* ActionGate Studio design tokens.
+   Imported once (index.css); components read the tokens and never a literal colour.
+   Light values sit on :root. The same dark values appear twice, so that the operating system's setting
+   (no data-theme attribute) and an explicit data-theme="dark" both reach them, and data-theme="light" wins over a dark system.
+   lib/theme.ts sets the attribute; test/ui-logic.test.mjs measures the contrast and the distances stated below. */
+:root{
+  color-scheme:light;
+
+  /* ── typography ── self-hosted: the files come from the @fontsource-variable packages (main.tsx), whose family names end in
+     "Variable"; a locally installed Geist is the second choice, then the system stack ── */
+  --font-sans:"Geist Variable","Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Geist Mono Variable","Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  /* UI scale: a dense console. 12 is the working size, 11 the floor, nothing smaller */
+  --t-11:.6875rem;--t-12:.75rem;--t-13:.8125rem;--t-14:.875rem;--t-16:1rem;--t-20:1.25rem;--t-24:1.5rem;
+  /* display scale: screen titles and hero moments; uppercase, tight tracking */
+  --d-32:2rem;--d-48:3rem;--d-72:4.5rem;--d-112:7rem;
+  --w-regular:400;--w-medium:500;--w-semibold:600;--w-bold:700; /* 700 only for the largest heading and the verb of a lane title */
+  --track-display:-.045em;--track-title:-.035em;--track-caps:.08em;
+
+  /* ── colour: the reference ramp (never themed; use the roles below, not these) ── */
+  --orange:#FF6600;--red:#FF483C;
+  --grey-01:#FFFFFF;--grey-02:#EBEBEB;--grey-03:#B8B8B8;--grey-04:#7A7A7A;--grey-05:#1F1F1F;--grey-06:#191919;
+
+  /* ── colour: surfaces and lines ── */
+  --bg:#EBEBEB;          /* the page */
+  --surface:#FFFFFF;     /* panels, cards, the rail */
+  --raised:#F5F5F5;      /* hover, wells inside a panel */
+  --sunk:#E0E0E0;        /* pressed, tracks */
+  --field:#FFFFFF;       /* inputs */
+  --canvas:#FFFFFF;      /* the graph ground */
+  --line:#D4D4D4;        /* hairlines between regions (decorative) */
+  --line-soft:#E6E6E6;   /* hairlines inside a region (decorative) */
+  --ctl:#7A7A7A;         /* control borders: 3:1 on every surface */
+  --wire:#888888;        /* flow lines and graph links: 3:1 on surface, canvas and partition tint */
+  --grid:#E3E3E3;        /* the dot grid of the graph (decorative) */
+  --hatch:#DBDBDB;       /* the hatch of a lane a step never reached (decorative; the cell also says so in words) */
+
+  /* ── colour: text and ink ── */
+  --text:#191919;--text-2:#4A4A4A;--text-3:#616161;--text-off:#858585; /* off: disabled only */
+  --ink:#191919;--on-ink:#FFFFFF;--ink-hover:#3A3A3A;--ink-active:#000000; /* the primary button, the current screen, the selected row */
+
+  /* ── semantic colour: the gate (the one solid block of a screen). In the dark theme the gate's ground is almost the
+        surface's (1.2:1), so --gate-edge is what tells the block from it: a line of 8.3:1 on the surface there. In the
+        light theme the ground itself does that, and the edge has the gate's own colour ── */
+  --gate:#191919;--gate-edge:#191919;--gate-line:#444444;
+  --on-gate:#FFFFFF;--on-gate-2:#B8B8B8;--on-gate-3:#8F8F8F;
+  --gate-person:#FF6600; /* orange on the gate, same in both themes */
+  --gate-refuse:#FF6B61; /* red text on the gate, same in both themes */
+  --gate-head:#191919;--on-gate-head:#FFFFFF; /* the gate's lane title block */
+
+  /* ── semantic colour: a person (the human decision). Raw orange is a fill that carries dark text;
+        lines and small text take the darker steps, because #FF6600 on white is 2.94:1 ── */
+  --person:#FF6600;--on-person:#191919;--person-hover:#FF7F2A;
+  --person-line:#E05200;  /* frames, rings, marks: 3:1 */
+  --person-text:#A64100;  /* small text: 4.5:1 */
+  --person-wash:#FFF0E5;  /* the ground of a notice that waits for a person */
+
+  /* ── semantic colour: a refusal (always shown with its reason code) ── */
+  --refuse:#FF483C;--on-refuse:#191919;
+  --refuse-line:#D92B1F;--refuse-text:#B3211A;--refuse-wash:#FFEDEB;
+
+  /* ── semantic colour: knowledge grades. An order of trust, drawn as ink weight and form, never as hue ── */
+  --g-verified:#191919;   /* solid disc with a ring   · a person promoted it */
+  --g-dictionary:#7A7A7A; /* solid dot                · deterministic parser */
+  --g-inferred:#4A4A4A;   /* open ring with a pip     · observed */
+  --g-draft:#7A7A7A;      /* dashed ring              · written by a model */
+
+  /* ── semantic colour: partitions. The only categorical hues; drawn as squares and as area tints.
+        A partition takes the hue of its place in the server's order (lib/partitions.ts), never of its name.
+        --p-1 to --p-4 are the concept's. --p-5 and --p-6 were added by measurement, in both themes: 3:1 or more on the canvas
+        and on every surface a chip sits on; OKLab distance (x100) of 15 or more to every other partition hue, 6 or more under
+        simulated protanopia and deuteranopia, 20 or more to the person and refusal colours; and no hue between red and
+        yellow, which belongs to those two. The only seventh candidate in the light theme is a second blue at that floor
+        (15.5 from its neighbours), so the set stops at six: a seventh partition starts again at --p-1, and the name beside
+        the square tells it apart ── */
+  --p-1:#6A52E0;--p-2:#0B8573;--p-3:#0B5865;--p-4:#732C96;--p-5:#002AC0;--p-6:#C25EC6;
+  --p-tint:.07; /* opacity of a partition's area on the graph */
+
+  /* ── spacing (4 px base) ── */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;
+
+  /* ── radius: three and no others ── */
+  --r-1:4px;     /* badges, fields inside a card */
+  --r-2:8px;     /* buttons, inputs, panels */
+  --r-pill:999px;/* tags, toggles */
+
+  /* ── elevation: none. Depth is tone (bg → surface → raised) and a hairline; nothing casts a shadow or glows ── */
+
+  /* ── motion: only for an event the product emits; all of it is off under prefers-reduced-motion ── */
+  --dur-1:120ms; /* hover, press */
+  --dur-2:240ms; /* an event line or a step arrives */
+  --dur-3:480ms; /* a wire draws across the gate */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#191919;--surface:#1F1F1F;--raised:#262626;--sunk:#141414;--field:#141414;--canvas:#141414;
+    --line:#333333;--line-soft:#292929;--ctl:#7A7A7A;--wire:#6E6E6E;--grid:#242424;--hatch:#303030;
+    --text:#FFFFFF;--text-2:#B8B8B8;--text-3:#8F8F8F;--text-off:#6E6E6E;
+    --ink:#FFFFFF;--on-ink:#191919;--ink-hover:#EBEBEB;--ink-active:#B8B8B8;
+    --gate:#0A0A0A;--gate-edge:#B8B8B8;--gate-line:#444444;
+    --on-gate:#FFFFFF;--on-gate-2:#B8B8B8;--on-gate-3:#8F8F8F;
+    --gate-person:#FF6600;--gate-refuse:#FF6B61;
+    --gate-head:#FFFFFF;--on-gate-head:#191919;
+    --person:#FF6600;--on-person:#191919;--person-hover:#FF7F2A;
+    --person-line:#FF6600;--person-text:#FF7A1F;--person-wash:#2A1C12;
+    --refuse:#FF483C;--on-refuse:#191919;
+    --refuse-line:#FF483C;--refuse-text:#FF6B61;--refuse-wash:#2B1715;
+    --g-verified:#FFFFFF;--g-dictionary:#8F8F8F;--g-inferred:#C9C9C9;--g-draft:#8F8F8F;
+    --p-1:#A594FF;--p-2:#35C9B0;--p-3:#2C9678;--p-4:#D369B2;--p-5:#0D69F2;--p-6:#FFC7ED;
+    --p-tint:.08;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#191919;--surface:#1F1F1F;--raised:#262626;--sunk:#141414;--field:#141414;--canvas:#141414;
+  --line:#333333;--line-soft:#292929;--ctl:#7A7A7A;--wire:#6E6E6E;--grid:#242424;--hatch:#303030;
+  --text:#FFFFFF;--text-2:#B8B8B8;--text-3:#8F8F8F;--text-off:#6E6E6E;
+  --ink:#FFFFFF;--on-ink:#191919;--ink-hover:#EBEBEB;--ink-active:#B8B8B8;
+  --gate:#0A0A0A;--gate-edge:#B8B8B8;--gate-line:#444444;
+  --on-gate:#FFFFFF;--on-gate-2:#B8B8B8;--on-gate-3:#8F8F8F;
+  --gate-person:#FF6600;--gate-refuse:#FF6B61;
+  --gate-head:#FFFFFF;--on-gate-head:#191919;
+  --person:#FF6600;--on-person:#191919;--person-hover:#FF7F2A;
+  --person-line:#FF6600;--person-text:#FF7A1F;--person-wash:#2A1C12;
+  --refuse:#FF483C;--on-refuse:#191919;
+  --refuse-line:#FF483C;--refuse-text:#FF6B61;--refuse-wash:#2B1715;
+  --g-verified:#FFFFFF;--g-dictionary:#8F8F8F;--g-inferred:#C9C9C9;--g-draft:#8F8F8F;
+  --p-1:#A594FF;--p-2:#35C9B0;--p-3:#2C9678;--p-4:#D369B2;--p-5:#0D69F2;--p-6:#FFC7ED;
+  --p-tint:.08;
+}

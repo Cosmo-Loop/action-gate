@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@cosmo-loop/action-gate": [
+        "../../packages/core/src/index.ts"
+      ],
+      "@cosmo-loop/action-gate-authoring": [
+        "../../packages/authoring/index.d.ts"
+      ],
+      "@cosmo-loop/action-gate-adapter-dev": [
+        "../../packages/adapter-dev/index.d.ts"
+      ],
+      "@cosmo-loop/action-gate-adapter-dev/workspace": [
+        "../../packages/adapter-dev/workspace.d.ts"
+      ],
+      "@cosmo-loop/action-gate-adapter-studio": [
+        "../../packages/adapter-studio/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "consumer.ts"
+  ]
+}

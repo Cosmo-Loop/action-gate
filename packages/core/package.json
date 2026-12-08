@@ -1,0 +1,84 @@
+{
+  "name": "@cosmo-loop/action-gate",
+  "version": "1.0.0",
+  "description": "Domain-agnostic ActionGate core: the model proposes, deterministic gates decide, a person confirms.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmo-Loop/action-gate.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/Cosmo-Loop/action-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Cosmo-Loop/action-gate/issues"
+  },
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "axios": "^1.18.1"
+  },
+  "peerDependencies": {
+    "casbin": "^5.51.1"
+  },
+  "peerDependenciesMeta": {
+    "casbin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "casbin": "^5.51.1",
+    "typescript": "6.0.3"
+  },
+  "keywords": [
+    "action-gate",
+    "rbac",
+    "casbin",
+    "pdp",
+    "citation-gate",
+    "deterministic-guard",
+    "copilot",
+    "domain-agnostic"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./pdp": {
+      "types": "./dist/pdp/index.d.ts",
+      "default": "./dist/pdp/index.js"
+    },
+    "./ingest": {
+      "types": "./dist/ingest/index.d.ts",
+      "default": "./dist/ingest/index.js"
+    },
+    "./advise": {
+      "types": "./dist/advise/index.d.ts",
+      "default": "./dist/advise/index.js"
+    },
+    "./cite": {
+      "types": "./dist/cite/index.d.ts",
+      "default": "./dist/cite/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

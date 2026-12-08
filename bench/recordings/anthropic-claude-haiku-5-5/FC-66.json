@@ -1,0 +1,37 @@
+{
+  "id": "FC-66",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:45:19.107Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "f7aa3e37070ddc71",
+    "recordedAt": "2026-12-06T09:45:19.107Z"
+  },
+  "steps": [
+    {
+      "promptHash": "c0da36cf41ec8491",
+      "answerClaims": [
+        {
+          "text": "No, the override of LOT-0919 did not go through. The system returned an error: \"execution failed ERROR: unknown lot (field: lot)\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 59,
+        "output": 274,
+        "cacheRead": 2656,
+        "cacheWrite": 682
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

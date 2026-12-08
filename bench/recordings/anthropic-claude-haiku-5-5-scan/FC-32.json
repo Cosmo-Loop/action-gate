@@ -1,0 +1,43 @@
+{
+  "id": "FC-32",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:02.468Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "6cd279a869c535e3",
+    "recordedAt": "2026-12-06T09:54:02.468Z"
+  },
+  "steps": [
+    {
+      "promptHash": "80c6a3cd26d28d0b",
+      "answerClaims": [
+        {
+          "text": "The AP-100 SOP states that every unit passes the leak tester EQ-L1-02, and a failed leak test sends the unit to rework.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        },
+        {
+          "text": "The SOP excerpt available to me does not say that reworked units may skip the leak test, so the requirement to pass EQ-L1-02 appears to apply to every unit. Confirm the full SOP or ask the quality department before making an exception.",
+          "cites": [
+            "sop/AP-100-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 405,
+        "cacheRead": 2498,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

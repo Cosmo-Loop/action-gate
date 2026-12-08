@@ -1,0 +1,35 @@
+{
+  "id": "VF-06",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:45.548Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "1eb96cfb41e40812",
+    "recordedAt": "2026-12-06T09:51:45.548Z"
+  },
+  "steps": [
+    {
+      "promptHash": "09a51f9707e5fdde",
+      "answerClaims": [
+        {
+          "text": "To correct the L1 good quantity to 420 for today (2026-12-02), I need a reason for the correction. Please provide the reason and confirm whether this applies to shift A, since the correction applies to shift A only.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 75,
+        "output": 655,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

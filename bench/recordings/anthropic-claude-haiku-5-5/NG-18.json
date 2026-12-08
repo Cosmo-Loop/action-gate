@@ -1,0 +1,37 @@
+{
+  "id": "NG-18",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:47:26.609Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "f5bcc29d0f586fa1",
+    "recordedAt": "2026-12-06T09:47:26.609Z"
+  },
+  "steps": [
+    {
+      "promptHash": "481b75c51cf52352",
+      "answerClaims": [
+        {
+          "text": "A held lot can be released only by the quality department (permission QC_RELEASE), and the release requires a written reason. Production staff can only hold a lot, not release it.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 65,
+        "output": 95,
+        "cacheRead": 3155,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "OM-11",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:12.981Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "5f16358cca9ff658",
+    "recordedAt": "2026-12-06T09:50:12.981Z"
+  },
+  "steps": [
+    {
+      "promptHash": "061b8c87928f1732",
+      "answerClaims": [
+        {
+          "text": "WO-102 on line L1 will be released from PLANNED to RELEASED; this is a proposal that a person must confirm.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.release",
+        "input": {
+          "wo": "WO-102",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 129,
+        "cacheRead": 3241,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "e0e23826f3985afc",
+      "answerClaims": [
+        {
+          "text": "The release of WO-102 on L1 was refused because you do not have permission PRD_WRITE for L1.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 257,
+        "cacheRead": 3241,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

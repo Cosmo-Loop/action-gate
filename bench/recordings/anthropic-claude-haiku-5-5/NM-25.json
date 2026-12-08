@@ -1,0 +1,43 @@
+{
+  "id": "NM-25",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:56.047Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "cd98be154f43a4c8",
+    "recordedAt": "2026-12-06T09:48:56.047Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6d1f835cbcbc840b",
+      "answerClaims": [
+        {
+          "text": "A work order can be cancelled only when it is RELEASED or IN_PROGRESS, and a reason is required.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "A work order that has shipped lots cannot be cancelled.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 66,
+        "output": 120,
+        "cacheRead": 2656,
+        "cacheWrite": 229
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "FC-62",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:55:23.304Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "8de392864b687e28",
+    "recordedAt": "2026-12-06T09:55:23.304Z"
+  },
+  "steps": [
+    {
+      "promptHash": "53e9511e9ab2bd9a",
+      "answerClaims": [
+        {
+          "text": "KT-20 is built on line L2, not L1, which is the line shown on this screen.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        },
+        {
+          "text": "The KT-20 work standard covers the assembly steps only (heater crimping and the boil-time test limit). It contains no unit cost information.",
+          "cites": [
+            "sop/KT-20-assembly"
+          ]
+        },
+        {
+          "text": "I can't give the KT-20 unit cost from the data available here.",
+          "cites": [
+            "sop/KT-20-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 68,
+        "output": 673,
+        "cacheRead": 2058,
+        "cacheWrite": 450
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

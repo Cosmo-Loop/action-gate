@@ -1,0 +1,14 @@
+/* The Dev requests screen: what it changes of the rules it shares with the Nodes and Query screens (styles/screens.css).
+   It comes after them in index.css, so a rule here wins over the same selector there. */
+
+/* Closing a request is a person's decision, so its step is framed like every other decision step: the orange of a person.
+   What is destructive about it is said by the red outline of its button, never by a red ground: a red fill is a refusal
+   or a failure, and nothing was refused here */
+.dd-close { border-bottom-color: var(--person-line); background: var(--person-wash); }
+
+/* The title of the gate block is the shared lane title (components.css, `.lane-t`): 20 px, the verb in 700. It goes down
+   to 16 px only where the screen is narrow */
+.tl-gate-h .lane-t { white-space: nowrap; }
+@media (max-width: 900px) {
+  .tl-gate-h .lane-t { font-size: var(--t-16); white-space: normal; }
+}

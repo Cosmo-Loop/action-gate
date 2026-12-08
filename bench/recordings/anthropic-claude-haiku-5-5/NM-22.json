@@ -1,0 +1,43 @@
+{
+  "id": "NM-22",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:51.972Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "a6d7d8e7f6556180",
+    "recordedAt": "2026-12-06T09:48:51.972Z"
+  },
+  "steps": [
+    {
+      "promptHash": "41fc1488b3feceeb",
+      "answerClaims": [
+        {
+          "text": "The boil-time test for the KT-20 electric kettle must finish under 180 seconds.",
+          "cites": [
+            "sop/KT-20-assembly"
+          ]
+        },
+        {
+          "text": "Units that exceed 180 seconds are scrapped as electrical defects and are not reworked.",
+          "cites": [
+            "sop/KT-20-assembly"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 74,
+        "output": 128,
+        "cacheRead": 2656,
+        "cacheWrite": 361
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

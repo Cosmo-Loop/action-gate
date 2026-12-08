@@ -1,0 +1,37 @@
+{
+  "id": "NM-12",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:48:18.013Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "e1807421fd0c1923",
+    "recordedAt": "2026-12-06T09:48:18.013Z"
+  },
+  "steps": [
+    {
+      "promptHash": "8ac6339c0b3795c5",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.hold",
+        "input": {
+          "wo": "WO-101",
+          "line": "L1",
+          "reason": "filter shortage"
+        }
+      },
+      "usage": {
+        "input": 72,
+        "output": 326,
+        "cacheRead": 2656,
+        "cacheWrite": 620
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

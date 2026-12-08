@@ -1,0 +1,7 @@
+# Maintainers review every change. The paths below decide what is published and how, so they are listed on their own
+# to keep them under review even if the default owner changes.
+*                     @rhupy
+/.github/             @rhupy
+/scripts/             @rhupy
+/packages/*/package.json @rhupy
+/package-lock.json    @rhupy

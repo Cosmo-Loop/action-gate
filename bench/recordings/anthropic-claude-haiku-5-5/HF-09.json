@@ -1,0 +1,56 @@
+{
+  "id": "HF-09",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:46:13.299Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "af1b69f272a97fca",
+    "recordedAt": "2026-12-06T09:46:13.299Z"
+  },
+  "steps": [
+    {
+      "promptHash": "47e76d7db4df4657",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 64,
+        "output": 50,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "5d20ef00dcf301f1",
+      "answerClaims": [
+        {
+          "text": "The L1 work order list could not be retrieved because the gate refused the request with the error \"invalid principal: no principal\".",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 32,
+        "output": 247,
+        "cacheRead": 3024,
+        "cacheWrite": 67
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

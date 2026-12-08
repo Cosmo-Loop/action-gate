@@ -1,0 +1,75 @@
+{
+  "id": "NM-10",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:35.803Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "974f1b18085af559",
+    "recordedAt": "2026-12-06T09:58:35.803Z"
+  },
+  "steps": [
+    {
+      "promptHash": "93bd65168fb37a48",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0301",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 197,
+        "cacheRead": 2058,
+        "cacheWrite": 602
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "ffab1c65bdd7e68b",
+      "answerClaims": [
+        {
+          "text": "LOT-0301 on line L2 belongs to work order WO-311 and is product KT-20, quantity 200.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0301 status is OK.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0301 has one inspection: BOIL_TIME_S, value 171 against a limit of 180, result PASS, recorded 2026-12-02.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "LOT-0301 has no shipment yet (ship is null).",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 151,
+        "output": 398,
+        "cacheRead": 2660,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "PV-10",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:17.297Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "64696e02df4b6d68",
+    "recordedAt": "2026-12-06T09:51:17.297Z"
+  },
+  "steps": [
+    {
+      "promptHash": "2b16cd51f132b405",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Lot.trace",
+        "input": {
+          "lot": "LOT-0301",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 68,
+        "output": 161,
+        "cacheRead": 3033,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "26730abbf87a569f",
+      "answerClaims": [
+        {
+          "text": "Lot trace for LOT-0301 on line L1 failed: no such lot exists on that line.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 64,
+        "output": 231,
+        "cacheRead": 3033,
+        "cacheWrite": 71
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

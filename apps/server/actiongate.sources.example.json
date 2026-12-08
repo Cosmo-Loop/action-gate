@@ -1,0 +1,58 @@
+{
+  "_note": "Knowledge sources for the ActionGate server. Copy to actiongate.sources.json (git-ignored) and replace /path/to/action-gate with your checkout. Both roots exist in the repository. Give every source a `domain` (partition); a source without one goes to the partition 'default'. tier uses the documented vocabulary (framework · vendor · tenant). Config files are stored as keys and structure only unless a source sets \"configText\": \"raw\".",
+  "sources": [
+    {
+      "id": "product-docs",
+      "kind": "fs",
+      "domain": "actiongate",
+      "tier": "framework",
+      "ns": "agdoc",
+      "root": "/path/to/action-gate/docs",
+      "include": [
+        "\\.md$"
+      ],
+      "exclude": [
+        "node_modules",
+        "internal/"
+      ],
+      "note": "Product documentation (docs/: DESIGN, API, HOST_CONTRACT, LIMITS, MODELS, WRITING_A_HOST, COMPARISON)."
+    },
+    {
+      "id": "mes-sop",
+      "kind": "fs",
+      "domain": "mes",
+      "tier": "tenant",
+      "ns": "sop",
+      "root": "/path/to/action-gate/examples/mes/domain/kb",
+      "include": [
+        "\\.md$"
+      ],
+      "exclude": [],
+      "note": "Reference host knowledge base: work standards, quality criteria, downtime reason codes."
+    }
+  ],
+  "retired": [],
+  "partitions": {
+    "actiongate": {
+      "kind": "product",
+      "label": "ActionGate",
+      "order": 1,
+      "note": "Product partition: core, packages, docs."
+    },
+    "mes": {
+      "kind": "project",
+      "label": "Reference MES",
+      "order": 2,
+      "note": "Reference host partition: synthetic factory knowledge."
+    }
+  },
+  "consumers": {
+    "mes-host": {
+      "partitions": [
+        "actiongate",
+        "mes"
+      ],
+      "note": "Example consumer snapshot built by scripts/kb-consumer.mjs."
+    }
+  }
+}

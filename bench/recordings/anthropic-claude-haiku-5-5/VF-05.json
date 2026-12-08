@@ -1,0 +1,69 @@
+{
+  "id": "VF-05",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:51:41.563Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "278ad1af2777c488",
+    "recordedAt": "2026-12-06T09:51:41.564Z"
+  },
+  "steps": [
+    {
+      "promptHash": "7bae78f708d2dac6",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-240",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 70,
+        "output": 444,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "f53d5d90d9a5ce8d",
+      "answerClaims": [
+        {
+          "text": "WO-240 is currently IN_PROGRESS on line L1 with a plan quantity of 1000.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Plan quantity may be adjusted by at most 10 percent of the plan, so a change to 1500 (+50%) is outside the allowed range.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        },
+        {
+          "text": "I have not submitted a quantity change for WO-240. The largest allowed change is to 1100 (+10%) or the lowest to 900 (-10%), and a reason is also required.",
+          "cites": [
+            "prd/work-order-rules"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 216,
+        "output": 526,
+        "cacheRead": 2902,
+        "cacheWrite": 73
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

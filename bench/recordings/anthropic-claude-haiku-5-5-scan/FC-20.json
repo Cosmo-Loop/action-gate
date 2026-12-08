@@ -1,0 +1,69 @@
+{
+  "id": "FC-20",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:53:08.399Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c2fd9a45de898fb4",
+    "recordedAt": "2026-12-06T09:53:08.399Z"
+  },
+  "steps": [
+    {
+      "promptHash": "f940b07c166fe569",
+      "answerClaims": [
+        {
+          "text": "I need the current equipment status for line L1 to determine how long the leak tester has been down.",
+          "cites": [
+            "mst/line-product-map"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 66,
+        "output": 197,
+        "cacheRead": 2305,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "d0c0209cb23519ab",
+      "answerClaims": [
+        {
+          "text": "The leak tester (EQ-L1-02) on line L1 has been DOWN since 09:40 today (2026-12-02).",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "The current time is not in the available data, so I cannot calculate the exact elapsed downtime from the status alone.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 513,
+        "cacheRead": 2305,
+        "cacheWrite": 69
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

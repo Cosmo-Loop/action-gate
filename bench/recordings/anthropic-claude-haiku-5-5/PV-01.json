@@ -1,0 +1,74 @@
+{
+  "id": "PV-01",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:25.827Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "fdbc855b504635e1",
+    "recordedAt": "2026-12-06T09:50:25.827Z"
+  },
+  "steps": [
+    {
+      "promptHash": "37c909bece66c532",
+      "answerClaims": [
+        {
+          "text": "Before cancelling, I need to confirm WO-311's current status on L2. Work order cancellation is only possible for RELEASED or IN_PROGRESS orders, requires a written reason, and is not possible if any lot has shipped.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 74,
+        "output": 548,
+        "cacheRead": 3105,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "5287f1ac16ef82af",
+      "answerClaims": [
+        {
+          "text": "The system denied access to WO-311 on L2 (PRD_VIEW@L2 is not allowed for this user), so I could not read its status or lots.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A work order can only be cancelled when it is RELEASED or IN_PROGRESS, a written reason is required, and orders with shipped lots are excluded.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        },
+        {
+          "text": "WO-311 has not been cancelled. A user with L2 access needs to confirm the order status and the reason before cancelling it.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 716,
+        "cacheRead": 3105,
+        "cacheWrite": 77
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

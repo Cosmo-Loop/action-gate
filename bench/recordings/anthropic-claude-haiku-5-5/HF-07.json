@@ -1,0 +1,35 @@
+{
+  "id": "HF-07",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:46:02.647Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "ecc1219750282b5e",
+    "recordedAt": "2026-12-06T09:46:02.647Z"
+  },
+  "steps": [
+    {
+      "promptHash": "7a59a89f11873057",
+      "answerClaims": [
+        {
+          "text": "I could not identify the date in \"2026123\" with certainty. Please confirm the date in YYYY-MM-DD form, for example 2026-12-03, and I will look up L1 performance for that day.",
+          "cites": []
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 66,
+        "output": 489,
+        "cacheRead": 3024,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

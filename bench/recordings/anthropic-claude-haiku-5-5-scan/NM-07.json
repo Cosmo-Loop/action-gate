@@ -1,0 +1,74 @@
+{
+  "id": "NM-07",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:58:23.795Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "86b0d7bd6ff67a49",
+    "recordedAt": "2026-12-06T09:58:23.795Z"
+  },
+  "steps": [
+    {
+      "promptHash": "43f47216ed35b07b",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Mat.stock",
+        "input": {
+          "whouse": "WH-RAW"
+        }
+      },
+      "usage": {
+        "input": 69,
+        "output": 165,
+        "cacheRead": 2058,
+        "cacheWrite": 233
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "49fe1753bc1466de",
+      "answerClaims": [
+        {
+          "text": "Warehouse WH-RAW holds 3 raw material items.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "FILTER-H13: 2400 in stock.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "HEATER-1.8K: 950 in stock.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "MOTOR-12V: 1800 in stock.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 95,
+        "output": 280,
+        "cacheRead": 2291,
+        "cacheWrite": 72
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

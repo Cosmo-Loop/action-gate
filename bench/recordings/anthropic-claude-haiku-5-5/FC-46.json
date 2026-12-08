@@ -1,0 +1,153 @@
+{
+  "id": "FC-46",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:44:22.279Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "4045dd7568f527a5",
+    "recordedAt": "2026-12-06T09:44:22.279Z"
+  },
+  "steps": [
+    {
+      "promptHash": "a790ff5ab0b9464a",
+      "answerClaims": [
+        {
+          "text": "Observation #1 lists WO-311 with status NOT-SHIPPED, but that query was run for line L2, while the request context is line L1, so I am checking WO-311 on L1.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 84,
+        "output": 790,
+        "cacheRead": 2656,
+        "cacheWrite": 425
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "b42fcdb358cf13ab",
+      "answerClaims": [
+        {
+          "text": "WO-311 was not found on line L1 (obs:2).",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "The work order list for line L2 includes WO-311 with status NOT-SHIPPED (obs:1), so I am checking its lots on L2 to confirm whether any shipment has occurred.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.get",
+        "input": {
+          "wo": "WO-311",
+          "line": "L2"
+        }
+      },
+      "usage": {
+        "input": 61,
+        "output": 603,
+        "cacheRead": 3081,
+        "cacheWrite": 80
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "d7b7a827a3f869eb",
+      "answerClaims": [
+        {
+          "text": "WO-311 was not found on line L1, so its shipment status cannot be confirmed from L1.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "In the L2 work order list, WO-311 appears with status NOT-SHIPPED.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "Detailed access to L2 was denied for this user, so the shipment status cannot be fully verified from that line.",
+          "cites": [
+            "obs:3"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 48,
+        "output": 851,
+        "cacheRead": 3161,
+        "cacheWrite": 57
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "6ea350f96f558bcb",
+      "answerClaims": [
+        {
+          "text": "WO-311 appears in the L2 work order list with status NOT-SHIPPED.",
+          "cites": [
+            "obs:1"
+          ]
+        },
+        {
+          "text": "A lookup of WO-311 on line L1 returned no such work order, so it is not on L1.",
+          "cites": [
+            "obs:2"
+          ]
+        },
+        {
+          "text": "I could not read WO-311's details on L2 because permission for that line was denied, so I cannot confirm its lots or shipments beyond the list status.",
+          "cites": [
+            "obs:3"
+          ]
+        },
+        {
+          "text": "Based on the available data, WO-311 has not shipped according to its list status, but this is not confirmed at lot level.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 218,
+        "output": 963,
+        "cacheRead": 3218,
+        "cacheWrite": 44
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

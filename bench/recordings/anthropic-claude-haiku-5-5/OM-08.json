@@ -1,0 +1,56 @@
+{
+  "id": "OM-08",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:02.454Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "40bbc74fd051f948",
+    "recordedAt": "2026-12-06T09:50:02.455Z"
+  },
+  "steps": [
+    {
+      "promptHash": "6cc538587b262351",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Mat.stock",
+        "input": {
+          "whouse": "WH-RAW"
+        }
+      },
+      "usage": {
+        "input": 73,
+        "output": 154,
+        "cacheRead": 2902,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "cc5fc9f9fad305ad",
+      "answerClaims": [
+        {
+          "text": "The stock query for WH-RAW could not be run because your account does not have the MAT_VIEW permission (observation #1), so I cannot state how many HEPA filters are left in WH-RAW.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 45,
+        "output": 100,
+        "cacheRead": 2902,
+        "cacheWrite": 76
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

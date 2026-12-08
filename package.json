@@ -1,0 +1,57 @@
+{
+  "name": "action-gate",
+  "version": "1.0.0",
+  "description": "A permission-scoped action gate for LLM copilots in business systems: the model proposes, a deterministic gate decides, a person confirms.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cosmo-Loop/action-gate.git"
+  },
+  "homepage": "https://github.com/Cosmo-Loop/action-gate#readme",
+  "bugs": {
+    "url": "https://github.com/Cosmo-Loop/action-gate/issues"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "examples/mes/host/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @cosmo-loop/action-gate && npm run build --workspace @cosmo-loop/action-gate-ui",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts/types-check/tsconfig.json",
+    "test": "node scripts/test-all.mjs",
+    "scan": "node scripts/public-scan.mjs",
+    "scan:history": "node scripts/public-scan.mjs --history",
+    "packages:check": "node scripts/package-files-check.mjs",
+    "packages:consumer": "node scripts/pack-consumer.mjs",
+    "commands:check": "node scripts/script-refs-check.mjs",
+    "build-check": "node scripts/build-check.mjs",
+    "hooks:install": "git config core.hooksPath scripts/git-hooks && echo \"pre-push hook enabled (disable: git config --unset core.hooksPath)\"",
+    "bench": "node --no-warnings=ExperimentalWarning bench/run.mjs --model scripted",
+    "bench:replay": "node --no-warnings=ExperimentalWarning bench/run.mjs --model replay:anthropic-claude-haiku-5-5",
+    "bench:check": "node --no-warnings=ExperimentalWarning bench/run.mjs --model scripted --check bench/results/scripted.json && node --no-warnings=ExperimentalWarning bench/run.mjs --model replay:anthropic-claude-haiku-5-5 --check bench/results/anthropic-claude-haiku-5-5.json && node --no-warnings=ExperimentalWarning bench/run.mjs --model replay:anthropic-claude-haiku-5-5-scan --check bench/results/anthropic-claude-haiku-5-5-scan.json",
+    "bench:test": "node --no-warnings=ExperimentalWarning bench/lib/bench.test.mjs",
+    "mes:seed": "node --no-warnings=ExperimentalWarning examples/mes/domain/seed.mjs --db examples/mes/mes.db",
+    "mes:server": "node --no-warnings=ExperimentalWarning examples/mes/host/server.mjs",
+    "mes:demo": "node --no-warnings=ExperimentalWarning examples/mes/demo.mjs",
+    "mes:demo:live": "node --no-warnings=ExperimentalWarning examples/mes/demo.mjs --live",
+    "mes:test": "node --no-warnings=ExperimentalWarning --test \"examples/mes/test/*.test.mjs\"",
+    "mes:web:dev": "npm run dev --workspace @cosmo-loop/action-gate-mes-web",
+    "mes:web:build": "npm run build --workspace @cosmo-loop/action-gate-ui && npm run build --workspace @cosmo-loop/action-gate-mes-web",
+    "studio:server": "npm run dev --workspace @cosmo-loop/action-gate-server",
+    "studio:ui": "npm run dev --workspace @cosmo-loop/action-gate-studio",
+    "studio:kb-consumer": "node scripts/kb-consumer.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "tsx": "^4.23.15"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "overrides": {
+    "csv-parse": "^7.0.2",
+    "minimatch": "^11.0.8"
+  }
+}

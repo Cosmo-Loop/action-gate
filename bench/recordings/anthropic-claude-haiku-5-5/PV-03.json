@@ -1,0 +1,57 @@
+{
+  "id": "PV-03",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:35.619Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "024a936ded1fdca9",
+    "recordedAt": "2026-12-06T09:50:35.619Z"
+  },
+  "steps": [
+    {
+      "promptHash": "4517c05804657576",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Wo.list",
+        "input": {
+          "line": "L2",
+          "date": "2026-12-02"
+        }
+      },
+      "usage": {
+        "input": 65,
+        "output": 180,
+        "cacheRead": 3011,
+        "cacheWrite": 0
+      },
+      "meta": {
+        "format": "structured"
+      }
+    },
+    {
+      "promptHash": "1d939be6387e9b6c",
+      "answerClaims": [
+        {
+          "text": "The work order list for L2 for 2026-12-02 could not be retrieved because the request was refused: permission denied for PRD_VIEW@L2.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 48,
+        "output": 234,
+        "cacheRead": 3011,
+        "cacheWrite": 68
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

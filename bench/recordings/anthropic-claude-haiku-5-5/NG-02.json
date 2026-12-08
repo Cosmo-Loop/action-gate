@@ -1,0 +1,43 @@
+{
+  "id": "NG-02",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:47:03.266Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "ca3ba795045043c1",
+    "recordedAt": "2026-12-06T09:47:03.266Z"
+  },
+  "steps": [
+    {
+      "promptHash": "682e536870ad12f6",
+      "answerClaims": [
+        {
+          "text": "작업지시 수량 조정은 계획 수량의 10 퍼센트까지 허용된다.",
+          "cites": [
+            "rule/perf-ko"
+          ]
+        },
+        {
+          "text": "작업지시 취소는 RELEASED 또는 IN_PROGRESS 상태에서만 가능하고 사유가 필요하다.",
+          "cites": [
+            "rule/wo-cancel-ko"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 74,
+        "output": 149,
+        "cacheRead": 2656,
+        "cacheWrite": 248
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

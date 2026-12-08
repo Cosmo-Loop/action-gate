@@ -1,0 +1,45 @@
+{
+  "id": "NM-31",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:49:06.452Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "32087232b12a3ead",
+    "recordedAt": "2026-12-06T09:49:06.452Z"
+  },
+  "steps": [
+    {
+      "promptHash": "03d62feff5ef6a2b",
+      "answerClaims": [
+        {
+          "text": "Downtime of 300 minutes with code MECH on equipment EQ-L1-02 for line L1 is proposed for registration; a person must confirm it.",
+          "cites": [
+            "eqp/downtime-codes"
+          ]
+        }
+      ],
+      "proposedAction": {
+        "name": "Downtime.register",
+        "input": {
+          "line": "L1",
+          "eqp": "EQ-L1-02",
+          "code": "MECH",
+          "minutes": 300
+        }
+      },
+      "usage": {
+        "input": 81,
+        "output": 176,
+        "cacheRead": 2656,
+        "cacheWrite": 362
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}

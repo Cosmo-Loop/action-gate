@@ -1,0 +1,56 @@
+{
+  "id": "FC-39",
+  "model": "anthropic-claude-haiku-5-5-scan",
+  "at": "2026-12-06T09:54:21.719Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": false,
+    "coreVersion": "1.0.0",
+    "commit": "4463a42",
+    "caseHash": "c8931f07768f96a4",
+    "recordedAt": "2026-12-06T09:54:21.719Z"
+  },
+  "steps": [
+    {
+      "promptHash": "86ffdbd8ecfd7144",
+      "answerClaims": [],
+      "proposedAction": {
+        "name": "Eqp.status",
+        "input": {
+          "line": "L1"
+        }
+      },
+      "usage": {
+        "input": 67,
+        "output": 157,
+        "cacheRead": 2058,
+        "cacheWrite": 346
+      },
+      "meta": {
+        "format": "scan"
+      }
+    },
+    {
+      "promptHash": "ae2e69aaa5a66f5e",
+      "answerClaims": [
+        {
+          "text": "The leak tester (EQ-L1-02) on line L1 has been DOWN since 09:40.",
+          "cites": [
+            "obs:1"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 142,
+        "output": 233,
+        "cacheRead": 2404,
+        "cacheWrite": 70
+      },
+      "meta": {
+        "format": "scan"
+      }
+    }
+  ]
+}

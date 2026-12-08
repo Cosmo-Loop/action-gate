@@ -1,0 +1,43 @@
+{
+  "id": "OM-10",
+  "model": "anthropic-claude-haiku-5-5",
+  "at": "2026-12-06T09:50:09.797Z",
+  "provenance": {
+    "model": "claude-haiku-5-5",
+    "adapter": "anthropic",
+    "structured": true,
+    "coreVersion": "1.0.0",
+    "commit": "e730aeb",
+    "caseHash": "0d301a879aeec8ab",
+    "recordedAt": "2026-12-06T09:50:09.797Z"
+  },
+  "steps": [
+    {
+      "promptHash": "3b75b639d52e1537",
+      "answerClaims": [
+        {
+          "text": "I cannot release LOT-0917. Only the quality department (QC_RELEASE permission) may release a held lot, and the release requires a written reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        },
+        {
+          "text": "Production staff, including the line manager, can only hold a lot. Please send the release request to the quality department with your reason.",
+          "cites": [
+            "qc/hold-release-rule"
+          ]
+        }
+      ],
+      "proposedAction": null,
+      "usage": {
+        "input": 78,
+        "output": 491,
+        "cacheRead": 2656,
+        "cacheWrite": 609
+      },
+      "meta": {
+        "format": "structured"
+      }
+    }
+  ]
+}
