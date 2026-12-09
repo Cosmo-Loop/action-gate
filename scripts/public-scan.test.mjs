@@ -48,19 +48,28 @@ test('a binary file is scanned, not skipped', () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('the conduct contact is allowed on its line of the root CODE_OF_CONDUCT.md, and nowhere else', () => {
+test('the conduct contact is allowed on its line of the root CODE_OF_CONDUCT.md and in the root README files, and nowhere else', () => {
   const contact = `- **Privately, to the maintainers:** write to ${MAIL}.\n`;
   const ok = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n${contact}` });
-  const elsewhere = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n${contact}`, 'README.md': `ask ${MAIL}\n`, 'docs/CODE_OF_CONDUCT.md': contact });
+  const elsewhere = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n${contact}`, 'docs/GUIDE.md': `ask ${MAIL}\n`, 'docs/CODE_OF_CONDUCT.md': contact, 'docs/README.md': `ask ${MAIL}\n` });
+  // the two root README files give the declared contact as the project's contact; any other address there is still a hit,
+  // and so is the address when no CODE_OF_CONDUCT.md declares it
+  const OTHER = ['john.roe', 'corp-mail.com'].join('@');
+  const readme = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n${contact}`, 'README.md': `Contact: ${MAIL}\n`, 'README.ko.md': `contact ${MAIL}\n` });
+  const readmeOther = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n${contact}`, 'README.md': `Contact: ${MAIL} or ${OTHER}\n` });
+  const undeclared = tree({ 'README.md': `Contact: ${MAIL}\n` });
   const otherLine = tree({ 'CODE_OF_CONDUCT.md': `# Code of Conduct\n\n- **Privately, to the maintainers:** see the repository.\nmail ${MAIL}\n` });
   try {
     assert.equal(scan(['--root', ok]).status, 0);
     const r = scan(['--root', elsewhere]);
     assert.equal(r.status, 1);
-    assert.ok(r.stderr.includes('README.md:1') && r.stderr.includes('docs/CODE_OF_CONDUCT.md:1'), r.stderr);
+    assert.ok(r.stderr.includes('docs/GUIDE.md:1') && r.stderr.includes('docs/CODE_OF_CONDUCT.md:1') && r.stderr.includes('docs/README.md:1'), r.stderr);
+    assert.equal(scan(['--root', readme]).status, 0, 'the declared contact in the root README files');
+    const o = scan(['--root', readmeOther]); assert.equal(o.status, 1); assert.ok(o.stderr.includes('README.md:1'), o.stderr);
+    assert.equal(scan(['--root', undeclared]).status, 1, 'an address in a README that no CODE_OF_CONDUCT.md declares');
     assert.ok(!/^CODE_OF_CONDUCT\.md:/m.test(r.stderr), r.stderr);
     assert.equal(scan(['--root', otherLine]).status, 1, 'an address that is not the declared contact is still a hit');
-  } finally { for (const d of [ok, elsewhere, otherLine]) rmSync(d, { recursive: true, force: true }); }
+  } finally { for (const d of [ok, elsewhere, otherLine, readme, readmeOther, undeclared]) rmSync(d, { recursive: true, force: true }); }
 });
 
 test('Hangul, Han and kana are refused in files that must be English, allowed in README.ko.md, docs/ko/, fixtures and Markdown code spans', () => {

@@ -10,7 +10,7 @@
 //               The English-only rule applies to the tree only. Identities are listed for review (an e-mail address in a commit is published with it) but do not fail the scan.
 //  Patterns
 //    built in   private IPv4 ranges; home-directory paths (Linux, macOS and Windows user profiles); e-mail
-//               addresses outside reserved example domains (the contact the root CODE_OF_CONDUCT.md gives the maintainers is allowed there); Hangul, Han or kana in files that must be English (workflows, scripts,
+//               addresses outside reserved example domains (the contact the root CODE_OF_CONDUCT.md gives the maintainers is allowed there, and in the root README.md and README.ko.md, which give it as the project's contact); Hangul, Han or kana in files that must be English (workflows, scripts,
 //               package manifests, licence files, contributor documents, docs/ and README.md; README.ko.md and docs/ko/ are the Korean
 //               mirror, and a line that links to either may name it in Korean; in Markdown a code span may quote a literal in another script)
 //    private    one regex per line (`#` comments) from a git-ignored `.forbidden-patterns` file at the repository root, or, in CI,
@@ -90,16 +90,26 @@ function scanBuffer(where, path, buf, { english = true } = {}) {
     return;
   }
   const text = buf.toString('utf8');
-  scanText(where, text, { english: english && ENGLISH_ONLY.test(path), published: path === 'CODE_OF_CONDUCT.md' ? conductContact(text) : [] });
+  scanText(where, text, { english: english && ENGLISH_ONLY.test(path), published: path === 'CODE_OF_CONDUCT.md' ? conductContact(text) : CONTACT_ALSO_IN.test(path) ? declaredContact() : [] });
 }
 // The conduct contact is an address published on purpose. The one the root CODE_OF_CONDUCT.md writes on its "to the maintainers"
-// line is allowed in that file, and nowhere else: the same address in any other file is still a hit.
+// line is allowed in that file and in the two root README files, which give the same address as the project's contact, and
+// nowhere else: the same address in any other file is still a hit, and so is any other address in a README.
+const CONTACT_ALSO_IN = /^README(\.ko)?\.md$/;
 function conductContact(text) {
   const line = text.split('\n').find((l) => /^- \*\*Privately, to the maintainers:\*\*/.test(l)) ?? '';
   return line.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g) ?? [];
 }
 
 const git = (argv, opts = {}) => execFileSync('git', ['-C', ROOT, ...argv], { encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'ignore'], ...opts });
+// What the tree declares as its contact: read from the root CODE_OF_CONDUCT.md (the one at HEAD when the history is scanned).
+let declared;
+function declaredContact() {
+  if (declared === undefined) {
+    try { declared = conductContact(history ? git(['show', 'HEAD:CODE_OF_CONDUCT.md']) : readFileSync(join(ROOT, 'CODE_OF_CONDUCT.md'), 'utf8')); } catch { declared = []; }
+  }
+  return declared;
+}
 function gitTopLevel() {
   try { return resolve(git(['rev-parse', '--show-toplevel']).trim()); } catch { return null; }
 }
@@ -172,8 +182,7 @@ if (history) {
   // commit messages and identities
   // The address the tree's own CODE_OF_CONDUCT.md gives the maintainers is published on purpose: an identity that carries it is
   // listed like every other, and is not a hit for carrying it.
-  let contact = [];
-  try { contact = conductContact(git(['show', 'HEAD:CODE_OF_CONDUCT.md'])); } catch { /* no such file at HEAD */ }
+  const contact = declaredContact();
   const withoutContact = (id) => contact.reduce((x, addr) => x.split(addr).join(' '), id);
   const log = git(['log', '--all', '--format=%H%x00%an <%ae>%x00%cn <%ce>%x00%B%x1e']);
   const ids = new Map();
