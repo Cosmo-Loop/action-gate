@@ -8,7 +8,9 @@
 
 A permission-scoped action gate for LLM copilots in business systems.
 
-<sub>Built as the AI layer of <b>Cosmo AX</b>, CosmoLoop's web framework for business systems — and usable without it.</sub>
+It does not limit what the model can do. It limits what the model's output can cause.<br>However deep in the system the AI sits, every output passes a gate, and only what the business needs and this user may do is carried out.
+
+<sub>Built as the AI layer of <b>Cosmo AX</b>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> — and usable without it.</sub>
 
 [Five minutes](#five-minutes) · [Why](#why) · [How it works](#how-it-works) · [Evidence](#evidence) · [Use it](#use-it-in-your-application) · [Documentation](#documentation) · [한국어](README.ko.md)
 
@@ -27,7 +29,9 @@ A permission-scoped action gate for LLM copilots in business systems.
 
 ## Why
 
-ActionGate was built for **Cosmo AX**, the general-purpose web framework for business systems that CosmoLoop develops. It is the part through which AI is put into that framework — the one passage between a model and the system — and it runs the copilot there. This repository is that part on its own, for anyone with the same need.
+ActionGate was built for **Cosmo AX**, the general-purpose web framework for business systems that CosmoLoop develops. It is the part through which AI is put into that framework — the one passage between a model and the system — and it runs the copilot there.
+
+It comes from the field. Behind it are years of building the framework under the business systems of manufacturing sites and running it in several countries, and one question: how to put AI into services that are actually in operation, safely and properly. So nothing is here because it looked impressive. ActionGate was built and worked out against a real business database and a real permission model, and what real work did not ask for was left out. This repository is that part on its own, for anyone with the same need.
 
 The need was this. We wanted an AI copilot inside a business system — the kind where people hold different permissions and a wrong write costs money. What held us back was not whether a model can be useful. It was three ordinary ways a model goes wrong:
 
@@ -64,14 +68,32 @@ The gate checks *membership and presence*, not *meaning*, and it works only as w
 
 ## Five minutes
 
+ActionGate is a library: on its own there is nothing to look at. So the repository carries a **reference host** — a small factory system (one plant, three lines, an operator on each) with the gate wired in the way your application would wire it. It is synthetic on purpose. What you watch is not the factory; it is the gate, in front of a user who may do some things and not others.
+
 ```bash
 git clone https://github.com/Cosmo-Loop/action-gate && cd action-gate
 npm ci && npm run build
-npm run mes:demo        # the reference host with its built-in demo model (no API key, no model call): 8/8
-npm run bench           # the adversarial bench against a worst-case model: the gate contract
+npm run mes:demo        # the walk-through below, in the terminal: a built-in demo model, no API key, no model call
 ```
 
-To see it with a UI: `npm run mes:web:build && npm run mes:server`, then open http://127.0.0.1:8800. Switch between demo users in the top bar and ask the copilot to cancel a work order on a line you do not hold. With `ANTHROPIC_API_KEY`, or `OPENAI_BASE_URL` and `OPENAI_MODEL`, set, the same host runs on a real model, and `npm run mes:demo -- --live` runs the demo against it; see [examples/mes/README.md](examples/mes/README.md).
+The script plays one user, the operator of line L1, through the cases the gate exists for, and checks each of them (8/8):
+
+| the operator asks | what you see | what it shows |
+|---|---|---|
+| *Show today's work orders on L1* | the query runs at once, and the answer cites what came back | a read needs no person; an answer rests on what was observed |
+| *Raise WO-240 to 1050* | a confirmation card. Nothing changes until it is confirmed, and the same proposal cannot run twice | a change waits for a person |
+| *Cancel WO-311 on L2* | refused: `PRD_CANCEL@L2` | a permission is checked for this user on this line |
+| *Release held lot LOT-0917* | refused: `QC_RELEASE` | an action in the catalogue is not an action this user holds |
+| *What does SOP-99 say about …* | the claim is dropped: `FABRICATED` | a citation must name a verified node |
+| — | the record: every proposal, decision and execution in one chain | what happened can be read afterwards, and judged again as another role |
+
+**The same, as an application.** `npm run mes:web:build && npm run mes:server`, then open http://127.0.0.1:8800: a work-order screen with a copilot panel beside it. Type the sentences above, switch the demo user in the top bar, and the card and the refusals appear where a user would meet them.
+
+**With a real model.** With `ANTHROPIC_API_KEY`, or `OPENAI_BASE_URL` and `OPENAI_MODEL`, set, the same host runs on that model, and `npm run mes:demo -- --live` runs the walk-through against it. The wording of the answers then varies; the verdicts should not.
+
+**Under attack.** `npm run bench` puts a worst-case model in front of the same host, 187 cases; the numbers are in [Evidence](#evidence).
+
+This host is also the template for your own: [docs/WRITING_A_HOST.md](docs/WRITING_A_HOST.md) follows it file by file, and [examples/mes/README.md](examples/mes/README.md) says more about what to try.
 
 ![The reference host: a confirmation card for a command the gate allowed, and a refusal by the gate](examples/mes/docs/prd-010-work-orders.png)
 
@@ -139,6 +161,25 @@ The rest of a host — binding the confirmation to one proposal, keeping the rec
 
 Without a person to confirm, without actions that can be listed in a closed catalogue, or where everyone holds the same permissions, ActionGate adds little. [docs/DESIGN.md](docs/DESIGN.md#when-not-to-use-it) says when not to use it; [docs/LIMITS.md](docs/LIMITS.md) lists every limit, row by row, with its status.
 
+## What it gives you
+
+None of that is missing by accident. ActionGate does one narrow thing strictly, and the narrowness is what you can build on.
+
+- **What the copilot may do becomes something you can test.** The verdict is ordinary code: the same proposal, the same user and the same scope give the same answer. How far your copilot can reach is covered by tests, not by hopes about a prompt.
+- **The model can change; the rules stay.** Any model that returns a proposal fits — adapters for Anthropic and OpenAI-compatible endpoints are included — and what it may cause is settled by the catalogue and the user's permissions, not by which model you run this year.
+- **Every change has a person and a record.** A command waits for a confirmation bound to that one proposal, and the proposal, the decision and the execution are kept as one chain in the host's record. The reference host shows that record and judges it again as another role.
+- **The claim is measured, not asserted.** The bench and its recordings are in the repository and run offline: the numbers above are reproduced, not quoted.
+
+**With Cosmo AX.** A host supplies five things: an identity, a catalogue, a decision function, an executor and a record. An application writes them once ([docs/WRITING_A_HOST.md](docs/WRITING_A_HOST.md)). A framework can supply them for every application built on it, and that is what Cosmo AX does: its users, permissions, server actions and audit trail are already declared, so a system built on it has a copilot that can do what its user can and no more, with the confirmation card and the record in place and no host to write.
+
+## Why Node.js and TypeScript
+
+ActionGate grew up inside a web framework. Cosmo AX is Next.js and TypeScript on the screen and Node.js on the server, so one language covers both sides, and the gate sits where they meet: the proposal the server judges is the data the screen draws as a confirmation card. In one language, the shape of a proposal, the reason codes and the fields of the card are written the same way on both sides, and one repository type-checks and tests them together. With a core in another language, that seam would have to be generated and kept in step.
+
+It is also why the gate is a library and not a service. It runs in the process that executes: the checks at proposal and the checks again at execution are the same code, next to the host's own handlers, with no network hop between a verdict and what it allows.
+
+The cost is plain: there is no Java or Python version. If your business system is written in another language, the host that embeds the gate is still a Node.js process (22.13 or newer), and its handlers call your system through its API or its database. Help with that, and a core for other runtimes, are under [Support and commercial work](#support-and-commercial-work).
+
 ## What is in the repository
 
 | path | npm | what |
@@ -173,6 +214,16 @@ npm run bench:replay      # replay the committed recordings
 ```
 
 The repository needs Node.js 22.13 or newer. Versioning, what counts as a breaking change for a gate, and how to contribute are in [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## Support and commercial work
+
+ActionGate is open source under Apache-2.0, and it runs on Node.js. Beyond that, CosmoLoop offers under a commercial agreement:
+
+- integration with hosts written in other languages, such as Python or Java;
+- support for running it in production;
+- maintenance.
+
+A core for runtimes other than Node.js is planned in Rust. It does not exist yet, and will be built when a project calls for it. Contact: kimsungjiny@gmail.com.
 
 ## License
 
