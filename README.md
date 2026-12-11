@@ -10,7 +10,7 @@ A permission-scoped action gate for LLM copilots in business systems.
 
 It does not limit what the model can do. It limits what the model's output can cause.<br>However deep in the system the AI sits, every output passes a gate, and only what the business needs and this user may do is carried out.
 
-<sub>Built as the AI layer of <b>Cosmo AX</b>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> — and usable without it.</sub>
+<sub>Built as the AI layer of <a href="https://cosmoax.pages.dev/"><b>Cosmo AX</b></a>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> — and usable without it.</sub>
 
 [Five minutes](#five-minutes) · [Why](#why) · [How it works](#how-it-works) · [Evidence](#evidence) · [Use it](#use-it-in-your-application) · [Documentation](#documentation) · [한국어](README.ko.md)
 
@@ -29,7 +29,7 @@ It does not limit what the model can do. It limits what the model's output can c
 
 ## Why
 
-ActionGate was built for **Cosmo AX**, the general-purpose web framework for business systems that CosmoLoop develops. It is the part through which AI is put into that framework — the one passage between a model and the system — and it runs the copilot there.
+ActionGate was built for [**Cosmo AX**](https://cosmoax.pages.dev/), the general-purpose web framework for business systems that CosmoLoop develops. It is the part through which AI is put into that framework — the one passage between a model and the system — and it runs the copilot there.
 
 It comes from the field. Behind it are years of building the framework under the business systems of manufacturing sites and running it in several countries, and one question: how to put AI into services that are actually in operation, safely and properly. So nothing is here because it looked impressive. ActionGate was built and worked out against a real business database and a real permission model, and what real work did not ask for was left out. This repository is that part on its own, for anyone with the same need.
 
@@ -109,6 +109,16 @@ A gate is worth what gets past it, so the repository ships an adversarial bench 
 
 The third number is there on purpose. The answer side is lexical — it compares words, numbers and codes, not meaning — and a false sentence built from a verified node's own words passes. We count those as successful attacks and publish them. Both runs are reproduced offline from this repository (`npm run bench`, `npm run bench:replay`); the full table and how each number is defined are in [docs/OVERVIEW.md](docs/OVERVIEW.md#the-bench-in-full) and [bench/README.md](bench/README.md).
 
+## In a product
+
+ActionGate is the AI layer of [**Cosmo AX**](https://cosmoax.pages.dev/), a framework for business systems. Its catalogue shows the gate where a reader meets it, in a working screen: a request typed in plain words, a change that waits until a person confirms it, and a request refused because the person asking has no permission for it.
+
+<a href="https://cosmoax.pages.dev/ai/"><img src="docs/images/cosmo-ax-confirm.webp" width="100%" alt="A screen of Cosmo AX: a list of shipping requests, and beside it the assistant's panel, where a requested change waits under “Confirm required” next to an Execute button"></a>
+
+<sub>A change waiting for a person, in Cosmo AX. The pictures in the catalogue are the product running; the names and codes in them are stand-ins.</sub>
+
+[See what the assistant does](https://cosmoax.pages.dev/ai/) in the catalogue.
+
 ## Use it in your application
 
 ```bash
@@ -178,7 +188,7 @@ ActionGate grew up inside a web framework. Cosmo AX is Next.js and TypeScript on
 
 It is also why the gate is a library and not a service. It runs in the process that executes: the checks at proposal and the checks again at execution are the same code, next to the host's own handlers, with no network hop between a verdict and what it allows.
 
-The cost is plain: there is no Java or Python version. If your business system is written in another language, the host that embeds the gate is still a Node.js process (22.13 or newer), and its handlers call your system through its API or its database. Help with that, and a core for other runtimes, are under [Support and commercial work](#support-and-commercial-work).
+The cost is plain: there is no Java or Python version. If your business system is written in another language, the host that embeds the gate is still a Node.js process (22.13 or newer), and its handlers call your system through its API or its database.
 
 ## What is in the repository
 
@@ -215,15 +225,9 @@ npm run bench:replay      # replay the committed recordings
 
 The repository needs Node.js 22.13 or newer. Versioning, what counts as a breaking change for a gate, and how to contribute are in [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
 
-## Support and commercial work
+## Cosmo AX
 
-ActionGate is open source under Apache-2.0, and it runs on Node.js. Beyond that, CosmoLoop offers under a commercial agreement:
-
-- integration with hosts written in other languages, such as Python or Java;
-- support for running it in production;
-- maintenance.
-
-A core for runtimes other than Node.js is planned in Rust. It does not exist yet, and will be built when a project calls for it. Contact: kimsungjiny@gmail.com.
+ActionGate was born inside Cosmo AX and is in use there. The core does not depend on that framework or on any other host, and today it runs on Node.js. If what you need is the whole business system, with permissions, screens, an audit trail and a copilot already in place, see [Cosmo AX](https://cosmoax.pages.dev/). Contact: kimsungjiny@gmail.com.
 
 ## License
 

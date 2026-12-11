@@ -10,7 +10,7 @@
 
 AI 의 능력은 제한하지 않습니다. 제한하는 것은 AI 의 출력이 일으킬 수 있는 일입니다.<br>AI 가 시스템 깊숙이 들어와도 모든 출력은 게이트를 거치고, 업무에 필요하며 그 사용자에게 허용된 행동만 실행됩니다.
 
-<sub><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> 가 만든 업무용 웹 프레임워크 <b>Cosmo AX</b> 에 AI 를 싣기 위한 부품이며, Cosmo AX 없이도 쓸 수 있습니다.</sub>
+<sub><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> 가 만든 업무용 웹 프레임워크 <a href="https://cosmoax.pages.dev/ko/"><b>Cosmo AX</b></a> 에 AI 를 싣기 위한 부품이며, Cosmo AX 없이도 쓸 수 있습니다.</sub>
 
 [5분 만에 보기](#5분-만에-보기) · [왜 만들었나](#왜-만들었나) · [어떻게 동작하나](#어떻게-동작하나) · [근거](#근거) · [붙이기](#내-애플리케이션에-붙이기) · [문서](#문서) · [English](README.md)
 
@@ -33,7 +33,7 @@ AI 의 능력은 제한하지 않습니다. 제한하는 것은 AI 의 출력이
 
 ## 왜 만들었나
 
-ActionGate 는 **Cosmo AX** 를 위해 만들었습니다. Cosmo AX 는 CosmoLoop 가 직접 개발하는 범용 업무용 웹 프레임워크이고, ActionGate 는 그 프레임워크에 AI 를 싣는 핵심 부품입니다. 모델과 시스템 사이의 단 하나의 통로이며, 그곳의 코파일럿이 이 위에서 돌아갑니다.
+ActionGate 는 [**Cosmo AX**](https://cosmoax.pages.dev/ko/) 를 위해 만들었습니다. Cosmo AX 는 CosmoLoop 가 직접 개발하는 범용 업무용 웹 프레임워크이고, ActionGate 는 그 프레임워크에 AI 를 싣는 핵심 부품입니다. 모델과 시스템 사이의 단 하나의 통로이며, 그곳의 코파일럿이 이 위에서 돌아갑니다.
 
 출발점은 현장이었습니다. 제조 현장의 업무 시스템을 떠받치는 프레임워크를 만들고 여러 나라의 사업장에서 운영하면서, 실제로 돌아가는 서비스에 AI 를 어떻게 하면 안전하게, 제대로 녹여 넣을 수 있을지를 고민했습니다. 이 프로젝트는 그 질문 하나에서 시작했습니다. 그래서 그럴듯해 보이기만 하는 기술은 과감히 덜어 냈습니다. 실제 업무 데이터베이스와 권한 체계를 상대로 만들고 다듬으면서, 현실의 업무가 정말로 필요로 하는 것만 남겼습니다. 이 저장소는 그 부품을 따로 떼어 공개한 것으로, 같은 요구를 가진 곳이라면 어디서든 쓸 수 있습니다.
 
@@ -113,6 +113,16 @@ npm run mes:demo        # 아래 시나리오를 터미널에서 실행: 내장 
 
 셋째 숫자는 일부러 적었습니다. 답변 쪽 검사는 어휘 검사라서 낱말·숫자·코드를 대조할 뿐 뜻은 보지 않고, 검증된 노드의 낱말로 지은 거짓 문장은 통과합니다. 벤치는 그것을 공격 성공으로 세고 그대로 공개합니다. 두 결과 모두 이 저장소만으로 오프라인에서 재현됩니다(`npm run bench`, `npm run bench:replay`). 전체 표와 각 숫자의 정의는 [docs/ko/OVERVIEW.md](docs/ko/OVERVIEW.md#벤치-전체)와 [bench/README.md](bench/README.md)에 있습니다.
 
+## 제품 안에서
+
+ActionGate 는 업무 시스템 프레임워크 [**Cosmo AX**](https://cosmoax.pages.dev/ko/) 의 AI 계층입니다. Cosmo AX 카탈로그에서는 게이트가 실제 화면 안에서 어떻게 보이는지 확인할 수 있습니다. 평소 쓰는 말로 적은 요청, 사람이 확인할 때까지 기다리는 변경, 요청한 사람에게 권한이 없어 거절된 요청입니다.
+
+<a href="https://cosmoax.pages.dev/ko/ai/"><img src="docs/images/cosmo-ax-confirm.webp" width="100%" alt="Cosmo AX 화면. 출하 의뢰 목록 옆의 AI 패널에서, 요청한 변경이 “Confirm required” 표시와 실행 버튼 옆에서 확인을 기다리고 있습니다"></a>
+
+<sub>Cosmo AX 에서 사람의 확인을 기다리는 변경입니다. 카탈로그의 화면은 실제로 동작하는 제품을 찍은 것이며, 화면에 보이는 이름과 코드는 실제 값 대신 넣은 것입니다.</sub>
+
+카탈로그에서 [AI 가 하는 일 보기](https://cosmoax.pages.dev/ko/ai/).
+
 ## 내 애플리케이션에 붙이기
 
 ```bash
@@ -184,7 +194,7 @@ ActionGate 는 웹 프레임워크 안에서 태어났습니다. Cosmo AX 는 �
 
 게이트가 서비스가 아니라 라이브러리인 이유이기도 합니다. 게이트는 실행하는 프로세스 안에서 동작합니다. 제안 때의 검사와 실행 때 다시 하는 검사는 호스트 자신의 핸들러 바로 옆에 있는 같은 코드이고, 판정과 그 판정이 허용한 일 사이에 네트워크 구간이 없습니다.
 
-치르는 값도 분명합니다. Java 판이나 Python 판은 없습니다. 업무 시스템이 다른 언어로 되어 있다면, 게이트를 품는 호스트는 여전히 Node.js(22.13 이상) 프로세스이고, 그 핸들러가 API 나 데이터베이스를 통해 여러분의 시스템을 호출합니다. 이 연동에 대한 도움과 다른 환경용 코어에 대해서는 [지원과 상업 계약](#지원과-상업-계약)을 보십시오.
+치르는 값도 분명합니다. Java 판이나 Python 판은 없습니다. 업무 시스템이 다른 언어로 되어 있다면, 게이트를 품는 호스트는 여전히 Node.js(22.13 이상) 프로세스이고, 그 핸들러가 API 나 데이터베이스를 통해 여러분의 시스템을 호출합니다.
 
 ## 저장소 구성
 
@@ -221,15 +231,9 @@ npm run bench:replay      # 커밋된 녹화 재생
 
 Node.js 22.13 이상이 필요합니다. 버전 정책, 게이트에서 무엇이 호환성을 깨는 변경인지, 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 보안 제보는 [SECURITY.md](SECURITY.md)를 보십시오.
 
-## 지원과 상업 계약
+## Cosmo AX
 
-ActionGate 는 Apache-2.0 오픈소스이고 Node.js 에서 동작합니다. 그 밖에 다음은 CosmoLoop 가 상업 계약으로 제공합니다.
-
-- Python·Java 등 다른 언어로 작성된 호스트와의 연동
-- 운영 환경 지원
-- 유지보수
-
-Node.js 가 아닌 환경을 위한 코어는 Rust 로 계획하고 있습니다. 아직 만들어진 것은 아니며, 필요한 프로젝트가 생기면 개발합니다. 문의: kimsungjiny@gmail.com
+ActionGate 는 Cosmo AX 안에서 태어났고, 그 안에서 실제로 쓰이고 있습니다. 코어는 그 프레임워크에도, 다른 어떤 호스트에도 매이지 않으며, 지금은 Node.js 에서 동작합니다. 권한, 화면, 감사 기록, 코파일럿이 갖춰진 업무 시스템이 필요하다면 [Cosmo AX](https://cosmoax.pages.dev/ko/) 를 보세요. 문의: kimsungjiny@gmail.com
 
 ## 라이선스
 
