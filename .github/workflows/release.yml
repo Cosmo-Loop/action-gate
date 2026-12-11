@@ -60,6 +60,20 @@ jobs:
         run: npm run packages:check
       - name: Check every version against the tag and pack in dependency order
         run: node scripts/release-pack.mjs "$GITHUB_REF_NAME" tarballs
+      # The publish job runs once, behind an approval, and cannot be tried beforehand. So the command line it uses is
+      # run here first as a dry run, with the same npm and the same path form, for every tarball not yet on the registry.
+      # Keep the two in step (a dry run takes no provenance: that needs the publish job's id-token).
+      - name: Dry run of the publish command with the npm that will publish
+        run: |
+          set -eu
+          npm install --global --ignore-scripts npm@11.21.3 && npm --version
+          while read -r name version file; do
+            if npm view "$name@$version" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+              echo "$name@$version is already on the registry, skipped"
+              continue
+            fi
+            npm publish "./tarballs/$file" --access public --ignore-scripts --dry-run --registry https://registry.npmjs.org
+          done < tarballs/publish-order.txt
       - name: Hand the tarballs to the publish job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -99,6 +113,7 @@ jobs:
               echo "$name@$version is already on the registry, skipped"
               continue
             fi
-            npm publish "tarballs/$file" --access public --provenance --ignore-scripts
+            # "./" matters: npm reads a bare "tarballs/x.tgz" as a GitHub shorthand (user/repository) and tries to clone it.
+            npm publish "./tarballs/$file" --access public --provenance --ignore-scripts
             echo "$name@$version published"
           done < tarballs/publish-order.txt
