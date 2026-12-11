@@ -38,7 +38,11 @@
     "chat-ui",
     "headless",
     "react",
-    "hook"
+    "hook",
+    "llm",
+    "ai",
+    "copilot",
+    "human-in-the-loop"
   ],
   "engines": {
     "node": ">=22.13"

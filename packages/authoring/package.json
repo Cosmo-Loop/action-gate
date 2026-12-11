@@ -26,7 +26,10 @@
     "code-generation",
     "deterministic-gate",
     "parameterized-sql",
-    "domain-agnostic"
+    "domain-agnostic",
+    "llm",
+    "ai-agents",
+    "guardrails"
   ],
   "engines": {
     "node": ">=22.13"

@@ -25,7 +25,9 @@
     "action-gate",
     "adapter",
     "studio",
-    "dogfooding"
+    "dogfooding",
+    "llm",
+    "ai-agents"
   ],
   "peerDependencies": {
     "@cosmo-loop/action-gate": "^1.0.0"

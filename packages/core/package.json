@@ -45,7 +45,17 @@
     "citation-gate",
     "deterministic-guard",
     "copilot",
-    "domain-agnostic"
+    "domain-agnostic",
+    "llm",
+    "ai",
+    "ai-agents",
+    "agent",
+    "guardrails",
+    "ai-safety",
+    "human-in-the-loop",
+    "authorization",
+    "access-control",
+    "grounding"
   ],
   "engines": {
     "node": ">=22.13"

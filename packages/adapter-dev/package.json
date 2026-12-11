@@ -38,7 +38,10 @@
     "adapter",
     "dev",
     "pull-request",
-    "sandbox"
+    "sandbox",
+    "llm",
+    "ai-agents",
+    "guardrails"
   ],
   "peerDependencies": {
     "@cosmo-loop/action-gate": "^1.0.0"
