@@ -101,6 +101,7 @@ export const SUITES = [
   { name: 'mes-server',          domain: 'MES',      kind: 'test', file: 'examples/mes/test/server.test.mjs', needs: ['core'] },
   { name: 'mes-web',             domain: 'MES',      kind: 'test', file: 'examples/mes/test/web.test.mjs', needs: ['core', 'ui'] },
   { name: 'mes-demo',            domain: 'MES',      kind: 'node', file: 'examples/mes/demo.mjs', needs: ['core'] },  // the five-minute demo (demo model)
+  { name: 'quickstart',          domain: 'core',     kind: 'node', file: 'examples/quickstart/quickstart.mjs', needs: ['core'] }, // the README's usage code as one runnable file
   // Studio: adapters, server, ui, MCP
   { name: 'studio-agent',        domain: 'studio',   kind: 'node', file: 'examples/studio/agent.mjs', needs: ['core'] }, // Studio operations adapter declarations
   { name: 'dev-path',            domain: 'studio',   kind: 'node', file: 'examples/studio/dev-path.mjs', needs: ['core'] }, // adapter-dev: temp git repo + stub PR

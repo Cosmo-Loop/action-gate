@@ -162,6 +162,8 @@ const out = await runAgent({ request: 'Cancel order SO-1042 at site A' }, princi
 const result = await runHandler(catalog.get(out.pendingAction.name), out.pendingAction.input, principal, deps);
 ```
 
+The same code runs as one file with no key and no database, in a clone after `npm ci && npm run build`: `node examples/quickstart/quickstart.mjs`. A scripted model stands in for a real one and an array for the table, and it prints a read, a change waiting for a person, a refusal, and the one thing the package leaves to you.
+
 The rest of a host — binding the confirmation to one proposal, keeping the record, holding the turn's observations on the server — is in [docs/WRITING_A_HOST.md](docs/WRITING_A_HOST.md), which follows the reference host file by file. The obligations are stated normatively in [docs/HOST_CONTRACT.md](docs/HOST_CONTRACT.md).
 
 ## What it is not

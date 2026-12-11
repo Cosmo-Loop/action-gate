@@ -166,6 +166,8 @@ const out = await runAgent({ request: 'Cancel order SO-1042 at site A' }, princi
 const result = await runHandler(catalog.get(out.pendingAction.name), out.pendingAction.input, principal, deps);
 ```
 
+같은 코드를 키도 데이터베이스도 없이 파일 하나로 실행해 볼 수 있습니다. 클론한 폴더에서 `npm ci && npm run build` 뒤에 `node examples/quickstart/quickstart.mjs` 를 실행하면 됩니다. 실제 모델 자리에는 대본 모델이, 테이블 자리에는 배열이 들어가며, 조회, 사람을 기다리는 변경, 거절, 그리고 패키지가 호스트에게 맡기는 한 가지를 차례로 출력합니다.
+
 호스트의 나머지(확인을 하나의 제안에 묶기, 기록 남기기, 턴의 관측을 서버가 쥐기)는 참조 호스트를 파일 단위로 따라가는 [docs/WRITING_A_HOST.md](docs/WRITING_A_HOST.md)에 있습니다. 의무를 규범으로 적은 문서는 [docs/HOST_CONTRACT.md](docs/HOST_CONTRACT.md)입니다.
 
 ## ActionGate 가 아닌 것

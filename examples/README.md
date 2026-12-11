@@ -8,6 +8,7 @@ with its file.
 | directory | what it is | what it checks | needs |
 |---|---|---|---|
 | [mes](mes/README.md) | **the reference host**: a synthetic manufacturing system with a web UI and a copilot panel | the five things a host supplies (identity, catalogue, decision function, executor, record) end to end; `npm run mes:demo` is the five-minute demo | `npm run build` |
+| [quickstart](quickstart/quickstart.mjs) | the README's "Use it in your application" code as one file that runs as it stands: a scripted model, an array for a table | a read runs and its answer is checked; a change waits and is judged again at execution; a refusal; what is left to the host | `npm run build` |
 | [copilot](copilot/README.md) | core suites | proposal path (runCopilot, runHandler), agent loop (runAgent), observation grounding, the two model adapters against local stubs | nothing |
 | [guard](guard/README.md) | core suites | input guard profiles and scoring, open-set values, the permission and scope engine (PDP), advice and labels | nothing |
 | [knowledge](knowledge/README.md) | core suites + fixture knowledge bases | the knowledge loader, retrieval, the claim gate (negation, Hangul tokens), the retriever seam, citations | nothing |
