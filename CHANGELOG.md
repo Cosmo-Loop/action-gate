@@ -4,7 +4,7 @@ All notable changes to the published packages are recorded here. The format foll
 
 The five packages (`@cosmo-loop/action-gate`, `-ui`, `-authoring`, `-adapter-dev`, `-adapter-studio`) are released in lockstep under one repository tag `vX.Y.Z`.
 
-## [1.0.0] - 2026-12-06
+## [1.0.0] - 2026-12-11
 
 The first public release: the model proposes, a deterministic gate decides, a person confirms. The words below are those of [README.md](README.md) and [docs/HOST_CONTRACT.md](docs/HOST_CONTRACT.md); the limits of every part are listed in [docs/LIMITS.md](docs/LIMITS.md).
 
