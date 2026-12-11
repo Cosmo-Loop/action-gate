@@ -4,11 +4,11 @@
 
 # ActionGate
 
-**모델은 제안하고, 게이트가 판정하고, 사람이 의사결정합니다.**
+**AI 의 실수가 시스템의 사고가 되지 않게.**
 
-업무 시스템의 LLM 코파일럿을 위한 권한·스코프 기반 액션 게이트.
+ActionGate 는 AI 의 출력이 사고로 이어지지 않게 막아, 업무 시스템에도 AI 를 안심하고 들일 수 있게 하는 오픈소스 AI 하네스입니다.
 
-AI 의 능력은 제한하지 않습니다. 제한하는 것은 AI 의 출력이 일으킬 수 있는 일입니다.<br>AI 가 시스템 깊숙이 들어와도 모든 출력은 게이트를 거치고, 업무에 필요하며 그 사용자에게 허용된 행동만 실행됩니다.
+모델은 제안하고, 게이트가 판정하고, 사람이 의사결정합니다.<br>AI 의 능력은 제한하지 않습니다. 제한하는 것은 AI 의 출력이 일으킬 수 있는 일입니다.<br>AI 가 시스템 깊숙이 들어와도 모든 출력은 게이트를 거치고, 업무에 필요하며 그 사용자에게 허용된 행동만 실행됩니다.
 
 <sub><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> 가 만든 업무용 웹 프레임워크 <a href="https://cosmoax.pages.dev/ko/"><b>Cosmo AX</b></a> 에 AI 를 싣기 위한 부품이며, Cosmo AX 없이도 쓸 수 있습니다.</sub>
 

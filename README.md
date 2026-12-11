@@ -4,11 +4,11 @@
 
 # ActionGate
 
-**The model proposes. A gate decides. A person confirms.**
+**An AI's mistake should never become your system's incident.**
 
-A permission-scoped action gate for LLM copilots in business systems.
+ActionGate is an open-source AI harness built to keep an AI's output from causing incidents, so that business systems can adopt AI safely.
 
-It does not limit what the model can do. It limits what the model's output can cause.<br>However deep in the system the AI sits, every output passes a gate, and only what the business needs and this user may do is carried out.
+The model proposes. A gate decides. A person confirms.<br>It does not limit what the model can do. It limits what the model's output can cause.<br>However deep in the system the AI sits, every output passes a gate, and only what the business needs and this user may do is carried out.
 
 <sub>Built as the AI layer of <a href="https://cosmoax.pages.dev/"><b>Cosmo AX</b></a>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> — and usable without it.</sub>
 

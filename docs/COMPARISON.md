@@ -10,7 +10,7 @@ The ActionGate column says where each behaviour lives: **core** (the npm package
 - LangGraph — "Low-level orchestration framework and runtime for long-running, stateful agents" [10]; LangChain agents (tools, middleware) are documented on the same site and the cells draw on both.
 - NeMo Guardrails — "an open-source library for applying programmable safety and security controls to LLM and agentic applications" [21]
 - Cline — "The open source coding agent in your IDE, terminal, & desktop!" [30]
-- ActionGate — a permission-scoped action gate for LLM copilots in business systems: the model proposes, a deterministic gate decides, a person confirms (README).
+- ActionGate — a permission-scoped action gate for LLM copilots in business systems: the model proposes, a deterministic gate decides, a person confirms (the package's description).
 
 | | ActionGate | Pydantic AI | LangGraph / LangChain agents | NeMo Guardrails | Cline |
 |---|---|---|---|---|---|
