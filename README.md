@@ -10,7 +10,7 @@ ActionGate is an open-source AI harness built to keep an AI's output from causin
 
 The model proposes. A gate decides. A person confirms.<br>It does not limit what the model can do. It limits what the model's output can cause.<br>However deep in the system the AI sits, every output passes a gate, and only what the business needs and this user may do is carried out.
 
-<sub>Built as the AI layer of <a href="https://cosmoax.pages.dev/"><b>Cosmo AX</b></a>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> — and usable without it.</sub>
+<sub>ActionGate is the layer of <a href="https://cosmoax.pages.dev/"><b>Cosmo AX</b></a>, the web framework for business systems made by <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture>, that decides what an AI may do.<br>We think a layer like that should be open to read and to test, so it is. It is the same code that runs inside the product, and it works without it.</sub>
 
 [Five minutes](#five-minutes) · [Why](#why) · [How it works](#how-it-works) · [Evidence](#evidence) · [Use it](#use-it-in-your-application) · [Documentation](#documentation) · [한국어](README.ko.md)
 
@@ -46,6 +46,8 @@ So ActionGate does not try to make the model behave. It makes the model's output
 **It does not need Cosmo AX.** Nothing in the core knows that framework: the catalogue, the decision function, the knowledge base, the scope dimension and the model are arguments, and a check in `npm test` fails when the core imports anything but its own files, its declared dependencies and Node built-ins. The reference host and the three example domains in this repository run on the same core, each with a different scope dimension.
 
 ## How it works
+
+In the field's usual words: role- and scope-based access control (RBAC) on every tool call, human-in-the-loop approval before any change, answers grounded in what the tools returned, and an audit trail.
 
 ```mermaid
 flowchart LR

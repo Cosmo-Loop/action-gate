@@ -10,7 +10,7 @@ ActionGate 는 AI 의 출력이 사고로 이어지지 않게 막아, 업무 시
 
 모델은 제안하고, 게이트가 판정하고, 사람이 의사결정합니다.<br>AI 의 능력은 제한하지 않습니다. 제한하는 것은 AI 의 출력이 일으킬 수 있는 일입니다.<br>AI 가 시스템 깊숙이 들어와도 모든 출력은 게이트를 거치고, 업무에 필요하며 그 사용자에게 허용된 행동만 실행됩니다.
 
-<sub><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> 가 만든 업무용 웹 프레임워크 <a href="https://cosmoax.pages.dev/ko/"><b>Cosmo AX</b></a> 에 AI 를 싣기 위한 부품이며, Cosmo AX 없이도 쓸 수 있습니다.</sub>
+<sub>ActionGate 는 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cosmoloop-wordmark-white.svg"><img src="docs/images/cosmoloop-wordmark.svg" width="60" height="16" align="absmiddle" alt="CosmoLoop"></picture> 가 만든 업무용 웹 프레임워크 <a href="https://cosmoax.pages.dev/ko/"><b>Cosmo AX</b></a> 에서 ‘AI 가 무엇을 해도 되는지’를 판정하는 층입니다.<br>그런 층은 누구나 읽고 시험해 볼 수 있어야 한다고 생각해 공개합니다. 제품 안에서 도는 것과 같은 코드이며, 제품 없이도 쓸 수 있습니다.</sub>
 
 [5분 만에 보기](#5분-만에-보기) · [왜 만들었나](#왜-만들었나) · [어떻게 동작하나](#어떻게-동작하나) · [근거](#근거) · [붙이기](#내-애플리케이션에-붙이기) · [문서](#문서) · [English](README.md)
 
@@ -50,6 +50,8 @@ ActionGate 는 [**Cosmo AX**](https://cosmoax.pages.dev/ko/) 를 위해 만들�
 **Cosmo AX 가 없어도 됩니다.** 코어는 그 프레임워크를 알지 못합니다. 카탈로그, 결정 함수, 지식 베이스, 스코프 차원, 모델은 모두 인자로 받고, 코어가 자기 파일·선언된 의존성·Node 내장 모듈 밖의 것을 import 하면 `npm test` 의 검사가 실패합니다. 이 저장소의 참조 호스트와 예제 도메인 셋은 같은 코어 위에서 저마다 다른 스코프 차원으로 돌아갑니다.
 
 ## 어떻게 동작하나
+
+흔히 쓰는 말로 옮기면 이렇습니다. 모든 도구 호출에 역할·범위 기반 접근 제어(RBAC), 변경 전에 사람의 승인(human-in-the-loop), 도구가 돌려준 데이터에 근거한 답(grounding), 그리고 감사 기록입니다.
 
 ```mermaid
 flowchart LR

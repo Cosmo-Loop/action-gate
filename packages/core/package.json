@@ -1,7 +1,7 @@
 {
   "name": "@cosmo-loop/action-gate",
   "version": "1.0.0",
-  "description": "Domain-agnostic ActionGate core: the model proposes, deterministic gates decide, a person confirms.",
+  "description": "ActionGate core, a harness for LLM copilots and AI agents: RBAC-scoped tool calls, human-in-the-loop approval before any change, grounded answers. The model proposes, deterministic gates decide, a person confirms.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
