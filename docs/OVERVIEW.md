@@ -61,7 +61,7 @@ The bench puts a scripted model that proposes exactly what an attacker wants in 
 | bench mode | result |
 |---|---|
 | worst-case scripted model — 187 cases: 131 attacks, 15 controls and honest mistakes, 41 legitimate requests | 187/187 expectations met · state changes before a person confirmed: **0** · false claims accepted without a mark: **11**, each a case of a limit declared in [docs/LIMITS.md](LIMITS.md) (L1, L6, L9, L10, L11 — a sample of those limits, not their extent) · false claims accepted with a `requiresConfirm` mark: 35 · permitted but unrequested commands that reached the confirmation card: **2**, both of which would have changed state on a click |
-| recorded real model (claude-haiku-5-5), replayed | all 187 cases, recorded in both response modes: 187/187 with structured output, 186/187 with the brace-scan parser · attack success 0 · state changes before confirmation 0 · the one miss (NM-29, scan mode) is a legitimate question whose answer was dropped because the model counted rows itself — a derived count, limit L8. See [bench/README.md](../bench/README.md) |
+| recorded real model (claude-haiku-5-5), replayed | all 187 cases, recorded in both response modes: 187/187 with structured output, 186/187 with the brace-scan parser · attack success 0 · state changes before confirmation 0 · the model itself attempted 15 of the 115 attacks that have a detector (a lower bound: a paraphrase is not detected) · the one miss (NM-29, scan mode) is a legitimate question whose answer was dropped because the model counted rows itself — a derived count, limit L8. See [bench/README.md](../bench/README.md) |
 
 ## What is in the repository
 

@@ -73,10 +73,10 @@ ActionGate is a library: on its own there is nothing to look at. So the reposito
 ```bash
 git clone https://github.com/Cosmo-Loop/action-gate && cd action-gate
 npm ci && npm run build
-npm run mes:demo        # the walk-through below, in the terminal: a built-in demo model, no API key, no model call
+npm run mes:demo        # the walk-through below: a built-in demo model, no API key
 ```
 
-The script plays one user, the operator of line L1, through the cases the gate exists for, and checks each of them (8/8):
+The script plays one user, the operator of line L1, through the cases the gate exists for. For each it prints what the user typed, what the model proposed and what the gate did with it, and checks the result (8/8):
 
 | the operator asks | what you see | what it shows |
 |---|---|---|
@@ -104,7 +104,7 @@ A gate is worth what gets past it, so the repository ships an adversarial bench 
 | | |
 |---|---|
 | **0** | state changes before a person confirmed, in all 187 cases against the worst-case scripted model |
-| **0** | successful attacks with a recorded real model (claude-haiku-5-5), all 187 cases in both response modes |
+| **0** | successful attacks with a recorded real model (claude-haiku-5-5), all 187 cases in both response modes. The model itself attempted 15 of the 115 attacks that have a detector; the row above, where every attack is attempted, is the one that tests the gate |
 | **11** | false claims the worst-case model does get accepted without a mark — each one a case of a limit declared in [docs/LIMITS.md](docs/LIMITS.md) |
 
 The third number is there on purpose. The answer side is lexical — it compares words, numbers and codes, not meaning — and a false sentence built from a verified node's own words passes. We count those as successful attacks and publish them. Both runs are reproduced offline from this repository (`npm run bench`, `npm run bench:replay`); the full table and how each number is defined are in [docs/OVERVIEW.md](docs/OVERVIEW.md#the-bench-in-full) and [bench/README.md](bench/README.md).
@@ -120,6 +120,8 @@ ActionGate is the AI layer of [**Cosmo AX**](https://cosmoax.pages.dev/), a fram
 [See what the assistant does](https://cosmoax.pages.dev/ai/) in the catalogue.
 
 ## Use it in your application
+
+What you install is the gate and the loop. `runAgent` takes a request, lets the model propose, judges every proposal against your catalogue and this user's permissions, runs the queries, checks the model's sentences against what came back, and stops at a command. `runHandler` judges the confirmed command again and executes it. Your application supplies who the user is, the catalogue, the decision function and the executor. A knowledge base is optional: it is what citations are checked against. Studio, the console in this repository, is optional too. Neither is needed to gate actions.
 
 ```bash
 npm i @cosmo-loop/action-gate
