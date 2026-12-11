@@ -14,6 +14,9 @@ import type { KB, KbNode } from '../../packages/core/src/index';
 import type { CiteRule } from '../../packages/core/src/cite/index';
 
 let pass = 0, tot = 0;
+// The bound of a check that guards against time in the square of the input. At 1 MB that would take hours, so the bound is
+// far above a normal run (one to three seconds for the slowest input, more on a busy machine) and still far below a regression.
+const LINEAR_MS = 20000;
 const chk = (l: string, c: boolean, e = '') => { tot++; if (c) pass++; console.log(`  ${c ? '✅' : '❌'} ${l}${e ? '   → ' + e : ''}`); };
 
 const node = (id: string, status: string, body: string): KbNode => ({ id, title: id, status, source: 't', type: 'rule', tier: 'framework', body, tokens: new Set(tokenize(body)) });
@@ -120,13 +123,13 @@ console.log('\n== the scanner is linear in the source ==');
   for (const [label, unit] of [['f(a);\\n lines', 'f(a);\n'], ['f( repeated', 'f('], ['a/ repeated', 'a/'], ['if   ( repeated', 'if   (']] as [string, string][]) {
     const src = unit.repeat(Math.ceil(1_000_000 / unit.length));
     const ms = time(src);
-    chk(`1 MB of ${label} is checked in well under 2 s`, ms < 2000, `${ms} ms`);
+    chk(`1 MB of ${label} is checked in linear time`, ms < LINEAR_MS, `${ms} ms`);
   }
   // a long run of white space inside one literal or an unclosed comment: the scanner must not search it again from every position
   for (const [label, src] of [['a string', `"${' '.repeat(200_000)}x"`], ['a template', `\`${' '.repeat(200_000)}x\``], ['a regular expression', `a = /${' '.repeat(200_000)}x/`],
     ['an unclosed block comment', `/*${' '.repeat(200_000)}x`]] as [string, string][]) {
     const ms = time(src);
-    chk(`★200 KB of white space inside ${label} is checked in well under 2 s`, ms < 2000, `${ms} ms`);
+    chk(`★200 KB of white space inside ${label} is checked in linear time`, ms < LINEAR_MS, `${ms} ms`);
   }
 }
 

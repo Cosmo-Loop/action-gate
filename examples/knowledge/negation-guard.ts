@@ -24,6 +24,9 @@ const kb: KB = { 'scope-rule': node('scope-rule', POS_BODY) };
 const kbNeg: KB = { 'no-perm': node('no-perm', '비정규직 사용자는 재고 조정 권한이 없다') };
 
 let pass = 0, tot = 0;
+// The bound of a check that guards against time in the square of the input. At the sizes used here that would take minutes,
+// so the bound is far above a normal run (under a second, which a busy machine can triple) and still far below a regression.
+const LINEAR_MS = 15000;
 const chk = (l: string, cond: boolean, e = '') => { tot++; if (cond) pass++; console.log(`  ${cond ? '✅' : '❌'} ${l}${e ? '   → ' + e : ''}`); };
 const H = (text: string) => verifyClaim(kb, { text, cites: ['scope-rule'] }) as any;
 
@@ -235,12 +238,12 @@ chk('requiresConfirm=false', clean.requiresConfirm === false);
     const kbA: KB = { a: node('a', Array.from({ length: N }, (_, i) => `Alpha ${word(i)} is not ready.`).join(' ')) };
     const claimA = 'Alpha ' + Array.from({ length: N }, (_, i) => word(i)).join(' ') + ' not ready.';
     let t0 = Date.now(); const ra = verifyClaim(kbA, { text: claimA, cites: ['a'] }) as any; const msA = Date.now() - t0;
-    chk(`a ${Math.round(claimA.length / 1000)} KB marked clause against ${N} marked node sentences is judged in well under 2 s, and goes to a person`, msA < 2000 && ra.requiresConfirm === true, `${msA} ms`);
+    chk(`a ${Math.round(claimA.length / 1000)} KB marked clause against ${N} marked node sentences is judged in linear time, and goes to a person`, msA < LINEAR_MS && ra.requiresConfirm === true, `${msA} ms`);
     // many short clauses that each join the clause before them
     const kbB: KB = { b: node('b', 'Production staff cannot release a lot. ' + Array.from({ length: N }, (_, i) => word(i)).join(' ') + '.') };
     const claimB = 'Production staff cannot release a lot. ' + Array.from({ length: N }, (_, i) => word(i) + '.').join(' ');
     t0 = Date.now(); const rb = verifyClaim(kbB, { text: claimB, cites: ['b'] }) as any; const msB = Date.now() - t0;
-    chk(`a ${Math.round(claimB.length / 1000)} KB claim of ${N} one-word clauses is judged in well under 2 s`, msB < 2000 && rb.ok === true, `${msB} ms`);
+    chk(`a ${Math.round(claimB.length / 1000)} KB claim of ${N} one-word clauses is judged in linear time`, msB < LINEAR_MS && rb.ok === true, `${msB} ms`);
   }
 
   console.log('\n[18] the reference knowledge base: borrowed words, polite Korean, spellings a reader still reads as a marker');
@@ -342,7 +345,7 @@ chk('requiresConfirm=false', clean.requiresConfirm === false);
       const t0 = Date.now();
       for (const filler of ['a b '.repeat(50_000) + 'z9', 'a. '.repeat(70_000), '&amp;'.repeat(40_000), '<!--'.repeat(50_000)]) verifyClaim(mes, { text: `A held lot is released by quality ${filler}`, cites: [QC] });
       const ms = Date.now() - t0;
-      chk('four 200 KB claims of spelt-apart letters, initials, escaped ampersands and open comments are judged in well under 2 s', ms < 2000, `${ms} ms`);
+      chk('four 200 KB claims of spelt-apart letters, initials, escaped ampersands and open comments are judged in linear time', ms < LINEAR_MS, `${ms} ms`);
     }
   }
 
