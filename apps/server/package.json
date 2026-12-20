@@ -23,13 +23,13 @@
     "@cosmo-loop/action-gate": "*",
     "@cosmo-loop/action-gate-adapter-studio": "*",
     "@fastify/cors": "^11.4.3",
-    "fastify": "^5.12.1",
+    "fastify": "^5.12.9",
     "pg": "^8.23.1",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.15.5",
     "typescript": "6.0.3"
   },
